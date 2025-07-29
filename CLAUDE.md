@@ -89,9 +89,42 @@ hand-edit `companies` or `lists`.
 
 See `tools/NOTES-SPEC.md`. Solver agents do NOT write notes.md.
 
+## Committing: after every edit, no exceptions
+
+This repo is committed at the finest granularity. Not "when the batch is done", not "when the problem
+is done". After each edit or tight group of edits that leaves a file in a coherent state, commit it.
+
+```bash
+tools/commit.sh "<message>" <path> [path...]
+```
+
+Never call `git commit`, `git add`, `git stash`, or `git checkout` directly. Many agents share this
+repo. `tools/commit.sh` takes an flock and does a pathspec commit, so your paths go in and nobody
+else's half-finished work rides along. Direct git calls race on `.git/index.lock` and lose work.
+
+What a commit looks like in practice, solving one problem:
+
+```bash
+tools/commit.sh "coin-change: bottom-up DP, O(amount * coins)" bank/coin-change/solution.cpp
+tools/commit.sh "coin-change: tests for the sample, no-solution, and amount 0" bank/coin-change/solution.cpp
+tools/commit.sh "coin-change: fix the base case, dp[0] is 0 not INT_MAX" bank/coin-change/solution.cpp
+tools/commit.sh "coin-change: add the top-down memo variant" bank/coin-change/solution.cpp
+tools/commit.sh "coin-change: mark done, cpp only" bank/coin-change/meta.json
+```
+
+Five commits for one problem is correct, not excessive. A one-line fix to a failing test is its own
+commit. Rules:
+
+- Commit only your own paths. Never `tools/commit.sh "..." .` or a bare `bank/`.
+- Message format: `<slug>: <what changed>`, imperative, lowercase after the colon, no trailing period.
+  For non-problem files use a `tools:`, `docs:`, or `lists:` prefix.
+- Say what changed, not that something changed. "fix the base case, dp[0] is 0 not INT_MAX" beats
+  "fix bug".
+- Commit the broken-then-fixed sequence honestly. Do not squash a failure out of the history.
+- Never `git push`, `git rebase`, `git reset`, or amend someone else's commit.
+
 ## Rules
 
 - Terse. No preamble, no "In this problem we are asked to". The reader knows the problem.
 - Never fabricate a LeetCode id, acceptance rate, or constraint. Pull it from meta.json or the problem page.
 - ASCII punctuation only. No em dashes, no smart quotes, no emoji.
-- Commit nothing unless asked.

@@ -76,6 +76,20 @@ rg -n -P "\x{2014}|\x{2013}|\x{2026}|\x{201C}|\x{201D}|\x{2018}|\x{2019}" bank/<
 Fix every hit. Then read the file top to bottom and delete any line that does not teach something.
 Roughly one line in four should go.
 
+## Commit each note as you finish it
+
+Read the committing section of `CLAUDE.md`. One commit per note, plus a separate commit for any
+later edit:
+
+```bash
+tools/commit.sh "coin-change: notes on the base case and why greedy fails" bank/coin-change/notes.md
+tools/commit.sh "coin-change: cut the restated complexity line" bank/coin-change/notes.md
+tools/commit.sh "coin-change: mark notes done" bank/coin-change/meta.json
+```
+
+Never call raw `git`. Set `notes_status` to `done` in `bank/<slug>/meta.json` and touch nothing else
+in that file.
+
 ## Before you write
 
 Read `bank/<slug>/solution.cpp` (and any `.py`/`.java`) plus `meta.json`. The notes must match the

@@ -4,6 +4,14 @@ You own a batch of problem slugs. For each one you produce working, tested solut
 Read `CLAUDE.md` in the repo root first; it has the file format and the language rules. This brief is
 the process.
 
+## Commit as you go
+
+Read the committing section of `CLAUDE.md` before you start. Every step below that changes a file
+ends in a `tools/commit.sh` call. Do not batch up a problem's work and commit it at the end, and do
+not wait until the batch is finished. Solution written: commit. Tests added: commit. Test failed and
+you fixed one line: commit that fix on its own. Alternate approach added: commit. meta.json updated:
+commit. A ten-problem batch should leave 30 to 50 commits behind.
+
 ## Per problem
 
 1. **Get the real problem.** `bank/<slug>/meta.json` has the id, title, difficulty, and URL. If you do
@@ -41,7 +49,7 @@ operation sequence from the statement and assert each return value.
 - Do not write `notes.md`. A separate pass owns it.
 - Do not edit files outside `bank/<your slugs>/`. Other agents are working in parallel.
 - Do not edit `views/`, `lists/`, `legacy/`, or another problem's directory.
-- Do not run `git commit`.
+- Do not run raw `git` commands. Commit through `tools/commit.sh` only.
 - Do not mark a problem `done` that verify.py does not pass.
 
 ## Report back (short)
