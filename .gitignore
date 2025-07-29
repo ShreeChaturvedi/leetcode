@@ -1,0 +1,6 @@
+scratch/
+.playwright-cli/
+*.o
+build/
+__pycache__/
+.verify-cache/
