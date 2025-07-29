@@ -24,8 +24,13 @@
   "Meta": 36,
   "Microsoft": 55.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "rolling vars fibonacci",
+  "top-down memo"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
