@@ -1,0 +1,563 @@
+{
+ "Arrays & Hashing": [
+  {
+   "problem": "Contains Duplicate",
+   "pattern": "Arrays & Hashing",
+   "difficulty": "Easy",
+   "link": "contains-duplicate/",
+   "n150": true
+  },
+  {
+   "problem": "Valid Anagram",
+   "pattern": "Arrays & Hashing",
+   "difficulty": "Easy",
+   "link": "valid-anagram/",
+   "n150": true
+  },
+  {
+   "problem": "Two Sum",
+   "pattern": "Arrays & Hashing",
+   "difficulty": "Easy",
+   "link": "two-sum/",
+   "n150": true
+  },
+  {
+   "problem": "Group Anagrams",
+   "pattern": "Arrays & Hashing",
+   "difficulty": "Medium",
+   "link": "group-anagrams/",
+   "n150": true
+  },
+  {
+   "problem": "Top K Frequent Elements",
+   "pattern": "Arrays & Hashing",
+   "difficulty": "Medium",
+   "link": "top-k-frequent-elements/",
+   "n150": true
+  },
+  {
+   "problem": "Encode and Decode Strings",
+   "pattern": "Arrays & Hashing",
+   "difficulty": "Medium",
+   "link": "encode-and-decode-strings/",
+   "n150": true
+  },
+  {
+   "problem": "Product of Array Except Self",
+   "pattern": "Arrays & Hashing",
+   "difficulty": "Medium",
+   "link": "product-of-array-except-self/",
+   "n150": true
+  },
+  {
+   "problem": "Longest Consecutive Sequence",
+   "pattern": "Arrays & Hashing",
+   "difficulty": "Medium",
+   "link": "longest-consecutive-sequence/",
+   "n150": true
+  }
+ ],
+ "Two Pointers": [
+  {
+   "problem": "Valid Palindrome",
+   "pattern": "Two Pointers",
+   "difficulty": "Easy",
+   "link": "valid-palindrome/",
+   "n150": true
+  },
+  {
+   "problem": "3Sum",
+   "pattern": "Two Pointers",
+   "difficulty": "Medium",
+   "link": "3sum/",
+   "n150": true
+  },
+  {
+   "problem": "Container With Most Water",
+   "pattern": "Two Pointers",
+   "difficulty": "Medium",
+   "link": "container-with-most-water/",
+   "n150": true
+  }
+ ],
+ "Sliding Window": [
+  {
+   "problem": "Best Time to Buy And Sell Stock",
+   "pattern": "Sliding Window",
+   "difficulty": "Easy",
+   "link": "best-time-to-buy-and-sell-stock/",
+   "n150": true
+  },
+  {
+   "problem": "Longest Substring Without Repeating Characters",
+   "pattern": "Sliding Window",
+   "difficulty": "Medium",
+   "link": "longest-substring-without-repeating-characters/",
+   "n150": true
+  },
+  {
+   "problem": "Longest Repeating Character Replacement",
+   "pattern": "Sliding Window",
+   "difficulty": "Medium",
+   "link": "longest-repeating-character-replacement/",
+   "n150": true
+  },
+  {
+   "problem": "Minimum Window Substring",
+   "pattern": "Sliding Window",
+   "difficulty": "Hard",
+   "link": "minimum-window-substring/",
+   "n150": true
+  }
+ ],
+ "Binary Search": [
+  {
+   "problem": "Find Minimum In Rotated Sorted Array",
+   "pattern": "Binary Search",
+   "difficulty": "Medium",
+   "link": "find-minimum-in-rotated-sorted-array/",
+   "n150": true
+  },
+  {
+   "problem": "Search In Rotated Sorted Array",
+   "pattern": "Binary Search",
+   "difficulty": "Medium",
+   "link": "search-in-rotated-sorted-array/",
+   "n150": true
+  }
+ ],
+ "Linked List": [
+  {
+   "problem": "Reverse Linked List",
+   "pattern": "Linked List",
+   "difficulty": "Easy",
+   "link": "reverse-linked-list/",
+   "n150": true
+  },
+  {
+   "problem": "Merge Two Sorted Lists",
+   "pattern": "Linked List",
+   "difficulty": "Easy",
+   "link": "merge-two-sorted-lists/",
+   "n150": true
+  },
+  {
+   "problem": "Linked List Cycle",
+   "pattern": "Linked List",
+   "difficulty": "Easy",
+   "link": "linked-list-cycle/",
+   "n150": true
+  },
+  {
+   "problem": "Reorder List",
+   "pattern": "Linked List",
+   "difficulty": "Medium",
+   "link": "reorder-list/",
+   "n150": true
+  },
+  {
+   "problem": "Remove Nth Node From End of List",
+   "pattern": "Linked List",
+   "difficulty": "Medium",
+   "link": "remove-nth-node-from-end-of-list/",
+   "n150": true
+  },
+  {
+   "problem": "Merge K Sorted Lists",
+   "pattern": "Linked List",
+   "difficulty": "Hard",
+   "link": "merge-k-sorted-lists/",
+   "n150": true
+  }
+ ],
+ "Stack": [
+  {
+   "problem": "Valid Parentheses",
+   "pattern": "Stack",
+   "difficulty": "Easy",
+   "link": "valid-parentheses/",
+   "n150": true
+  }
+ ],
+ "Trees": [
+  {
+   "problem": "Invert Binary Tree",
+   "pattern": "Trees",
+   "difficulty": "Easy",
+   "link": "invert-binary-tree/",
+   "n150": true
+  },
+  {
+   "problem": "Maximum Depth of Binary Tree",
+   "pattern": "Trees",
+   "difficulty": "Easy",
+   "link": "maximum-depth-of-binary-tree/",
+   "n150": true
+  },
+  {
+   "problem": "Same Tree",
+   "pattern": "Trees",
+   "difficulty": "Easy",
+   "link": "same-tree/",
+   "n150": true
+  },
+  {
+   "problem": "Subtree of Another Tree",
+   "pattern": "Trees",
+   "difficulty": "Easy",
+   "link": "subtree-of-another-tree/",
+   "n150": true
+  },
+  {
+   "problem": "Lowest Common Ancestor of a Binary Search Tree",
+   "pattern": "Trees",
+   "difficulty": "Medium",
+   "link": "lowest-common-ancestor-of-a-binary-search-tree/",
+   "n150": true
+  },
+  {
+   "problem": "Binary Tree Level Order Traversal",
+   "pattern": "Trees",
+   "difficulty": "Medium",
+   "link": "binary-tree-level-order-traversal/",
+   "n150": true
+  },
+  {
+   "problem": "Validate Binary Search Tree",
+   "pattern": "Trees",
+   "difficulty": "Medium",
+   "link": "validate-binary-search-tree/",
+   "n150": true
+  },
+  {
+   "problem": "Kth Smallest Element In a Bst",
+   "pattern": "Trees",
+   "difficulty": "Medium",
+   "link": "kth-smallest-element-in-a-bst/",
+   "n150": true
+  },
+  {
+   "problem": "Construct Binary Tree From Preorder And Inorder Traversal",
+   "pattern": "Trees",
+   "difficulty": "Medium",
+   "link": "construct-binary-tree-from-preorder-and-inorder-traversal/",
+   "n150": true
+  },
+  {
+   "problem": "Binary Tree Maximum Path Sum",
+   "pattern": "Trees",
+   "difficulty": "Hard",
+   "link": "binary-tree-maximum-path-sum/",
+   "n150": true
+  },
+  {
+   "problem": "Serialize And Deserialize Binary Tree",
+   "pattern": "Trees",
+   "difficulty": "Hard",
+   "link": "serialize-and-deserialize-binary-tree/",
+   "n150": true
+  }
+ ],
+ "Tries": [
+  {
+   "problem": "Implement Trie Prefix Tree",
+   "pattern": "Tries",
+   "difficulty": "Medium",
+   "link": "implement-trie-prefix-tree/",
+   "n150": true
+  },
+  {
+   "problem": "Design Add And Search Words Data Structure",
+   "pattern": "Tries",
+   "difficulty": "Medium",
+   "link": "design-add-and-search-words-data-structure/",
+   "n150": true
+  },
+  {
+   "problem": "Word Search II",
+   "pattern": "Tries",
+   "difficulty": "Hard",
+   "link": "word-search-ii/",
+   "n150": true
+  }
+ ],
+ "Backtracking": [
+  {
+   "problem": "Combination Sum",
+   "pattern": "Backtracking",
+   "difficulty": "Medium",
+   "link": "combination-sum/",
+   "n150": true
+  },
+  {
+   "problem": "Word Search",
+   "pattern": "Backtracking",
+   "difficulty": "Medium",
+   "link": "word-search/",
+   "n150": true
+  }
+ ],
+ "Heap / Priority Queue": [
+  {
+   "problem": "Find Median From Data Stream",
+   "pattern": "Heap / Priority Queue",
+   "difficulty": "Hard",
+   "link": "find-median-from-data-stream/",
+   "n150": true
+  }
+ ],
+ "Graphs": [
+  {
+   "problem": "Number of Islands",
+   "pattern": "Graphs",
+   "difficulty": "Medium",
+   "link": "number-of-islands/",
+   "n150": true
+  },
+  {
+   "problem": "Clone Graph",
+   "pattern": "Graphs",
+   "difficulty": "Medium",
+   "link": "clone-graph/",
+   "n150": true
+  },
+  {
+   "problem": "Pacific Atlantic Water Flow",
+   "pattern": "Graphs",
+   "difficulty": "Medium",
+   "link": "pacific-atlantic-water-flow/",
+   "n150": true
+  },
+  {
+   "problem": "Course Schedule",
+   "pattern": "Graphs",
+   "difficulty": "Medium",
+   "link": "course-schedule/",
+   "n150": true
+  },
+  {
+   "problem": "Graph Valid Tree",
+   "pattern": "Graphs",
+   "difficulty": "Medium",
+   "link": "graph-valid-tree/",
+   "n150": true
+  },
+  {
+   "problem": "Number of Connected Components In An Undirected Graph",
+   "pattern": "Graphs",
+   "difficulty": "Medium",
+   "link": "number-of-connected-components-in-an-undirected-graph/",
+   "n150": true
+  }
+ ],
+ "Advanced Graphs": [
+  {
+   "problem": "Alien Dictionary",
+   "pattern": "Advanced Graphs",
+   "difficulty": "Hard",
+   "link": "alien-dictionary/",
+   "n150": true
+  }
+ ],
+ "1-D Dynamic Programming": [
+  {
+   "problem": "Climbing Stairs",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Easy",
+   "link": "climbing-stairs/",
+   "n150": true
+  },
+  {
+   "problem": "House Robber",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "house-robber/",
+   "n150": true
+  },
+  {
+   "problem": "House Robber II",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "house-robber-ii/",
+   "n150": true
+  },
+  {
+   "problem": "Longest Palindromic Substring",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "longest-palindromic-substring/",
+   "n150": true
+  },
+  {
+   "problem": "Palindromic Substrings",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "palindromic-substrings/",
+   "n150": true
+  },
+  {
+   "problem": "Decode Ways",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "decode-ways/",
+   "n150": true
+  },
+  {
+   "problem": "Coin Change",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "coin-change/",
+   "n150": true
+  },
+  {
+   "problem": "Maximum Product Subarray",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "maximum-product-subarray/",
+   "n150": true
+  },
+  {
+   "problem": "Word Break",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "word-break/",
+   "n150": true
+  },
+  {
+   "problem": "Longest Increasing Subsequence",
+   "pattern": "1-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "longest-increasing-subsequence/",
+   "n150": true
+  }
+ ],
+ "2-D Dynamic Programming": [
+  {
+   "problem": "Unique Paths",
+   "pattern": "2-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "unique-paths/",
+   "n150": true
+  },
+  {
+   "problem": "Longest Common Subsequence",
+   "pattern": "2-D Dynamic Programming",
+   "difficulty": "Medium",
+   "link": "longest-common-subsequence/",
+   "n150": true
+  }
+ ],
+ "Greedy": [
+  {
+   "problem": "Maximum Subarray",
+   "pattern": "Greedy",
+   "difficulty": "Medium",
+   "link": "maximum-subarray/",
+   "n150": true
+  },
+  {
+   "problem": "Jump Game",
+   "pattern": "Greedy",
+   "difficulty": "Medium",
+   "link": "jump-game/",
+   "n150": true
+  }
+ ],
+ "Intervals": [
+  {
+   "problem": "Insert Interval",
+   "pattern": "Intervals",
+   "difficulty": "Medium",
+   "link": "insert-interval/",
+   "n150": true
+  },
+  {
+   "problem": "Merge Intervals",
+   "pattern": "Intervals",
+   "difficulty": "Medium",
+   "link": "merge-intervals/",
+   "n150": true
+  },
+  {
+   "problem": "Non Overlapping Intervals",
+   "pattern": "Intervals",
+   "difficulty": "Medium",
+   "link": "non-overlapping-intervals/",
+   "n150": true
+  },
+  {
+   "problem": "Meeting Rooms",
+   "pattern": "Intervals",
+   "difficulty": "Easy",
+   "link": "meeting-rooms/",
+   "n150": true
+  },
+  {
+   "problem": "Meeting Rooms II",
+   "pattern": "Intervals",
+   "difficulty": "Medium",
+   "link": "meeting-rooms-ii/",
+   "n150": true
+  }
+ ],
+ "Bit Manipulation": [
+  {
+   "problem": "Number of 1 Bits",
+   "pattern": "Bit Manipulation",
+   "difficulty": "Easy",
+   "link": "number-of-1-bits/",
+   "n150": true
+  },
+  {
+   "problem": "Counting Bits",
+   "pattern": "Bit Manipulation",
+   "difficulty": "Easy",
+   "link": "counting-bits/",
+   "n150": true
+  },
+  {
+   "problem": "Reverse Bits",
+   "pattern": "Bit Manipulation",
+   "difficulty": "Easy",
+   "link": "reverse-bits/",
+   "n150": true
+  },
+  {
+   "problem": "Missing Number",
+   "pattern": "Bit Manipulation",
+   "difficulty": "Easy",
+   "link": "missing-number/",
+   "n150": true
+  },
+  {
+   "problem": "Sum of Two Integers",
+   "pattern": "Bit Manipulation",
+   "difficulty": "Medium",
+   "link": "sum-of-two-integers/",
+   "n150": true
+  }
+ ],
+ "Math & Geometry": [
+  {
+   "problem": "Rotate Image",
+   "pattern": "Math & Geometry",
+   "difficulty": "Medium",
+   "link": "rotate-image/",
+   "n150": true
+  },
+  {
+   "problem": "Spiral Matrix",
+   "pattern": "Math & Geometry",
+   "difficulty": "Medium",
+   "link": "spiral-matrix/",
+   "n150": true
+  },
+  {
+   "problem": "Set Matrix Zeroes",
+   "pattern": "Math & Geometry",
+   "difficulty": "Medium",
+   "link": "set-matrix-zeroes/",
+   "n150": true
+  }
+ ]
+}
