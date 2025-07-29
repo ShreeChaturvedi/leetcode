@@ -1,0 +1,27 @@
+{
+ "slug": "search-suggestions-system",
+ "id": 1268,
+ "title": "Search Suggestions System",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/search-suggestions-system/",
+ "topics": [
+  "Array",
+  "String",
+  "Binary Search",
+  "Trie",
+  "Sorting",
+  "Heap (Priority Queue)"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

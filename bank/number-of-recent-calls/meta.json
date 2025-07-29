@@ -1,0 +1,24 @@
+{
+ "slug": "number-of-recent-calls",
+ "id": 933,
+ "title": "Number of Recent Calls",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-recent-calls/",
+ "topics": [
+  "Design",
+  "Queue",
+  "Data Stream"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

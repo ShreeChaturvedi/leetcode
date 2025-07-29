@@ -1,0 +1,23 @@
+{
+ "slug": "limit-occurrences-in-sorted-array",
+ "id": 3940,
+ "title": "Limit Occurrences in Sorted Array",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/limit-occurrences-in-sorted-array/",
+ "topics": [
+  "Array",
+  "Two Pointers"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Meta"
+ ],
+ "companies": {
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

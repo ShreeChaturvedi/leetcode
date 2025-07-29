@@ -1,0 +1,25 @@
+{
+ "slug": "longest-happy-prefix",
+ "id": 1392,
+ "title": "Longest Happy Prefix",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/longest-happy-prefix/",
+ "topics": [
+  "String",
+  "Rolling Hash",
+  "String Matching",
+  "Hash Function"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "average-selling-price",
+ "id": 1251,
+ "title": "Average Selling Price",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/average-selling-price/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

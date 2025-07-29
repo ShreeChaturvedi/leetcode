@@ -1,0 +1,25 @@
+{
+ "slug": "construct-quad-tree",
+ "id": 427,
+ "title": "Construct Quad Tree",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/construct-quad-tree/",
+ "topics": [
+  "Array",
+  "Divide and Conquer",
+  "Tree",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

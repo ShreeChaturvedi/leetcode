@@ -1,0 +1,25 @@
+{
+ "slug": "first-bad-version",
+ "id": 278,
+ "title": "First Bad Version",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/first-bad-version/",
+ "topics": [
+  "Binary Search",
+  "Interactive"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 34.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

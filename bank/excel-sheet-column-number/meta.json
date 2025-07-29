@@ -1,0 +1,23 @@
+{
+ "slug": "excel-sheet-column-number",
+ "id": 171,
+ "title": "Excel Sheet Column Number",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/excel-sheet-column-number/",
+ "topics": [
+  "Math",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

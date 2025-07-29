@@ -1,0 +1,27 @@
+{
+ "slug": "find-missing-and-repeated-values",
+ "id": 2965,
+ "title": "Find Missing and Repeated Values",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-missing-and-repeated-values/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Math",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

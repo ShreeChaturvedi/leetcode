@@ -1,0 +1,25 @@
+{
+ "slug": "open-the-lock",
+ "id": 752,
+ "title": "Open the Lock",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/open-the-lock/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Breadth-First Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 43.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

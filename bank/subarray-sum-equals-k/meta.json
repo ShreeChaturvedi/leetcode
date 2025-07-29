@@ -1,0 +1,32 @@
+{
+ "slug": "subarray-sum-equals-k",
+ "id": 560,
+ "title": "Subarray Sum Equals K",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 61.9,
+  "Apple": 76.6,
+  "Google": 55.4,
+  "Meta": 70.1,
+  "Microsoft": 59.7
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

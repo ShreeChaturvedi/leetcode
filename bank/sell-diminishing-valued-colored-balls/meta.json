@@ -1,0 +1,27 @@
+{
+ "slug": "sell-diminishing-valued-colored-balls",
+ "id": 1648,
+ "title": "Sell Diminishing-Valued Colored Balls",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sell-diminishing-valued-colored-balls/",
+ "topics": [
+  "Array",
+  "Math",
+  "Binary Search",
+  "Greedy",
+  "Sorting",
+  "Heap (Priority Queue)"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

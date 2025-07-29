@@ -1,0 +1,25 @@
+{
+ "slug": "sum-of-total-strength-of-wizards",
+ "id": 2281,
+ "title": "Sum of Total Strength of Wizards",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sum-of-total-strength-of-wizards/",
+ "topics": [
+  "Array",
+  "Stack",
+  "Monotonic Stack",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 53.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

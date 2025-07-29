@@ -1,0 +1,26 @@
+{
+ "slug": "lowest-common-ancestor-of-a-binary-tree",
+ "id": 236,
+ "title": "Lowest Common Ancestor of a Binary Tree",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+ "topics": [
+  "Tree",
+  "Depth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 51.4,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

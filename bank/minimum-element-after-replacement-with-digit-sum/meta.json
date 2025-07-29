@@ -1,0 +1,25 @@
+{
+ "slug": "minimum-element-after-replacement-with-digit-sum",
+ "id": 3300,
+ "title": "Minimum Element After Replacement With Digit Sum",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-element-after-replacement-with-digit-sum/",
+ "topics": [
+  "Array",
+  "Math"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 25.2,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

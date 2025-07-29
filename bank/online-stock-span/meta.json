@@ -1,0 +1,27 @@
+{
+ "slug": "online-stock-span",
+ "id": 901,
+ "title": "Online Stock Span",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/online-stock-span/",
+ "topics": [
+  "Stack",
+  "Design",
+  "Monotonic Stack",
+  "Data Stream"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 18.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

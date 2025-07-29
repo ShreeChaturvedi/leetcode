@@ -1,0 +1,25 @@
+{
+ "slug": "allocate-mailboxes",
+ "id": 1478,
+ "title": "Allocate Mailboxes",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/allocate-mailboxes/",
+ "topics": [
+  "Array",
+  "Math",
+  "Dynamic Programming",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

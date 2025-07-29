@@ -1,0 +1,27 @@
+{
+ "slug": "copy-list-with-random-pointer",
+ "id": 138,
+ "title": "Copy List with Random Pointer",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+ "topics": [
+  "Hash Table",
+  "Linked List"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 55.5,
+  "Google": 34.2,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

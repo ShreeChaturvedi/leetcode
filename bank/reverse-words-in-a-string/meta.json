@@ -1,0 +1,23 @@
+{
+ "slug": "reverse-words-in-a-string",
+ "id": 151,
+ "title": "Reverse Words in a String",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+ "topics": [
+  "Two Pointers",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

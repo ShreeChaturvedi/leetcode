@@ -1,0 +1,25 @@
+{
+ "slug": "minimum-depth-of-binary-tree",
+ "id": 111,
+ "title": "Minimum Depth of Binary Tree",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-depth-of-binary-tree/",
+ "topics": [
+  "Tree",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

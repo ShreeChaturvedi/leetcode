@@ -1,0 +1,29 @@
+{
+ "slug": "partition-array-into-two-arrays-to-minimize-sum-difference",
+ "id": 2035,
+ "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Binary Search",
+  "Dynamic Programming",
+  "Bit Manipulation",
+  "Sorting",
+  "Ordered Set",
+  "Bitmask"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Meta"
+ ],
+ "companies": {
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

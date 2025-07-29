@@ -1,0 +1,28 @@
+{
+ "slug": "regular-expression-matching",
+ "id": 10,
+ "title": "Regular Expression Matching",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/regular-expression-matching/",
+ "topics": [
+  "String",
+  "Dynamic Programming",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 37.5,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,24 @@
+{
+ "slug": "maximum-twin-sum-of-a-linked-list",
+ "id": 2130,
+ "title": "Maximum Twin Sum of a Linked List",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/",
+ "topics": [
+  "Linked List",
+  "Two Pointers",
+  "Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

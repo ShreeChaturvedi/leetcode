@@ -1,0 +1,28 @@
+{
+ "slug": "find-the-maximum-number-of-elements-in-subset",
+ "id": 3020,
+ "title": "Find the Maximum Number of Elements in Subset",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-the-maximum-number-of-elements-in-subset/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Enumeration"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 18.5,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

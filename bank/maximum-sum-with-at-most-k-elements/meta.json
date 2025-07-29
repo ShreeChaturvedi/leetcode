@@ -1,0 +1,26 @@
+{
+ "slug": "maximum-sum-with-at-most-k-elements",
+ "id": 3462,
+ "title": "Maximum Sum With at Most K Elements",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-sum-with-at-most-k-elements/",
+ "topics": [
+  "Array",
+  "Greedy",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

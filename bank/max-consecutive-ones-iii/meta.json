@@ -1,0 +1,29 @@
+{
+ "slug": "max-consecutive-ones-iii",
+ "id": 1004,
+ "title": "Max Consecutive Ones III",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Sliding Window",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 42.7,
+  "Meta": 60.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

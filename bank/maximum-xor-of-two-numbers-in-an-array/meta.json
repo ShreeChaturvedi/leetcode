@@ -1,0 +1,25 @@
+{
+ "slug": "maximum-xor-of-two-numbers-in-an-array",
+ "id": 421,
+ "title": "Maximum XOR of Two Numbers in an Array",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Bit Manipulation",
+  "Trie"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 42.7
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

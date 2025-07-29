@@ -1,0 +1,29 @@
+{
+ "slug": "powx-n",
+ "id": 50,
+ "title": "Pow(x, n)",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/powx-n/",
+ "topics": [
+  "Math",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 50.2,
+  "Meta": 36,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

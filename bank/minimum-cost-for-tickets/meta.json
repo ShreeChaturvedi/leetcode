@@ -1,0 +1,23 @@
+{
+ "slug": "minimum-cost-for-tickets",
+ "id": 983,
+ "title": "Minimum Cost For Tickets",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-cost-for-tickets/",
+ "topics": [
+  "Array",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

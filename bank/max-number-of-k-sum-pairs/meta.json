@@ -1,0 +1,25 @@
+{
+ "slug": "max-number-of-k-sum-pairs",
+ "id": 1679,
+ "title": "Max Number of K-Sum Pairs",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/max-number-of-k-sum-pairs/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Two Pointers",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

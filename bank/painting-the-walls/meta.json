@@ -1,0 +1,23 @@
+{
+ "slug": "painting-the-walls",
+ "id": 2742,
+ "title": "Painting the Walls",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/painting-the-walls/",
+ "topics": [
+  "Array",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,28 @@
+{
+ "slug": "decode-string",
+ "id": 394,
+ "title": "Decode String",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/decode-string/",
+ "topics": [
+  "String",
+  "Stack",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 42.7,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

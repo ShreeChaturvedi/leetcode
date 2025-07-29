@@ -1,0 +1,30 @@
+{
+ "slug": "valid-sudoku",
+ "id": 36,
+ "title": "Valid Sudoku",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/valid-sudoku/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Apple": 65.4,
+  "Google": 18.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

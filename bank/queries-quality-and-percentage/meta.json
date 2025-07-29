@@ -1,0 +1,22 @@
+{
+ "slug": "queries-quality-and-percentage",
+ "id": 1211,
+ "title": "Queries Quality and Percentage",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/queries-quality-and-percentage/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

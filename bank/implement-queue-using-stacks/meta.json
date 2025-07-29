@@ -1,0 +1,26 @@
+{
+ "slug": "implement-queue-using-stacks",
+ "id": 232,
+ "title": "Implement Queue using Stacks",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+ "topics": [
+  "Stack",
+  "Design",
+  "Queue"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

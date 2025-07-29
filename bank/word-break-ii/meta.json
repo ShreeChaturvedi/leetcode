@@ -1,0 +1,28 @@
+{
+ "slug": "word-break-ii",
+ "id": 140,
+ "title": "Word Break II",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/word-break-ii/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Dynamic Programming",
+  "Backtracking",
+  "Trie",
+  "Memoization"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

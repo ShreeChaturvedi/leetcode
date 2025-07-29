@@ -1,0 +1,29 @@
+{
+ "slug": "remove-k-digits",
+ "id": 402,
+ "title": "Remove K Digits",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/remove-k-digits/",
+ "topics": [
+  "String",
+  "Stack",
+  "Greedy",
+  "Monotonic Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Meta": 36,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

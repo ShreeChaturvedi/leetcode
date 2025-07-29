@@ -1,0 +1,30 @@
+{
+ "slug": "balanced-binary-tree",
+ "id": 110,
+ "title": "Balanced Binary Tree",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/balanced-binary-tree/",
+ "topics": [
+  "Tree",
+  "Depth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 34.2,
+  "Meta": 36,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

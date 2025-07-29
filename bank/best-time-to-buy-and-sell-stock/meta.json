@@ -1,0 +1,32 @@
+{
+ "slug": "best-time-to-buy-and-sell-stock",
+ "id": 121,
+ "title": "Best Time to Buy and Sell Stock",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+ "topics": [
+  "Array",
+  "Dynamic Programming"
+ ],
+ "pattern": "Sliding Window",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 81.5,
+  "Apple": 84.5,
+  "Google": 66.3,
+  "Meta": 67.4,
+  "Microsoft": 63.1
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

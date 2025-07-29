@@ -1,0 +1,20 @@
+{
+ "slug": "maximum-subarray-sum-after-at-most-k-swaps",
+ "id": 3962,
+ "title": "Maximum Subarray Sum After at Most K Swaps",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-subarray-sum-after-at-most-k-swaps/",
+ "topics": [],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

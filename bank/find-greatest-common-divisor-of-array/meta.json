@@ -1,0 +1,24 @@
+{
+ "slug": "find-greatest-common-divisor-of-array",
+ "id": 1979,
+ "title": "Find Greatest Common Divisor of Array",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-greatest-common-divisor-of-array/",
+ "topics": [
+  "Array",
+  "Math",
+  "Number Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

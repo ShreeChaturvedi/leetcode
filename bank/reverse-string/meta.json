@@ -1,0 +1,29 @@
+{
+ "slug": "reverse-string",
+ "id": 344,
+ "title": "Reverse String",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/reverse-string/",
+ "topics": [
+  "Two Pointers",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 49,
+  "Google": 37.5,
+  "Meta": 36,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

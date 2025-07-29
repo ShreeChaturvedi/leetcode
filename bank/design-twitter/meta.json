@@ -1,0 +1,25 @@
+{
+ "slug": "design-twitter",
+ "id": 355,
+ "title": "Design Twitter",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/design-twitter/",
+ "topics": [
+  "Hash Table",
+  "Linked List",
+  "Design",
+  "Heap (Priority Queue)"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

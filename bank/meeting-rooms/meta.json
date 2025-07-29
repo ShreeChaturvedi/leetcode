@@ -1,0 +1,18 @@
+{
+ "slug": "meeting-rooms",
+ "id": 252,
+ "title": "Meeting Rooms",
+ "difficulty": "Easy",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/meeting-rooms/",
+ "topics": [],
+ "pattern": "Intervals",
+ "lists": [
+  "blind75"
+ ],
+ "companies": {},
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

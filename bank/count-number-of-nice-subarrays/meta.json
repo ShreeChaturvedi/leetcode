@@ -1,0 +1,26 @@
+{
+ "slug": "count-number-of-nice-subarrays",
+ "id": 1248,
+ "title": "Count Number of Nice Subarrays",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Math",
+  "Sliding Window",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

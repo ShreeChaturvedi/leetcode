@@ -1,0 +1,25 @@
+{
+ "slug": "substring-with-largest-variance",
+ "id": 2272,
+ "title": "Substring With Largest Variance",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/substring-with-largest-variance/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Dynamic Programming",
+  "Enumeration"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

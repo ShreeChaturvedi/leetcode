@@ -1,0 +1,26 @@
+{
+ "slug": "implement-trie-prefix-tree",
+ "id": 208,
+ "title": "Implement Trie (Prefix Tree)",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Design",
+  "Trie"
+ ],
+ "pattern": "Tries",
+ "lists": [
+  "blind75",
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "sum-of-square-numbers",
+ "id": 633,
+ "title": "Sum of Square Numbers",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sum-of-square-numbers/",
+ "topics": [
+  "Math",
+  "Two Pointers",
+  "Binary Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

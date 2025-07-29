@@ -1,0 +1,27 @@
+{
+ "slug": "word-search-ii",
+ "id": 212,
+ "title": "Word Search II",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/word-search-ii/",
+ "topics": [
+  "Array",
+  "String",
+  "Backtracking",
+  "Trie",
+  "Matrix"
+ ],
+ "pattern": "Tries",
+ "lists": [
+  "blind75",
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 39.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

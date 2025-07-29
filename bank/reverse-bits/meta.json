@@ -1,0 +1,26 @@
+{
+ "slug": "reverse-bits",
+ "id": 190,
+ "title": "Reverse Bits",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/reverse-bits/",
+ "topics": [
+  "Divide and Conquer",
+  "Bit Manipulation"
+ ],
+ "pattern": "Bit Manipulation",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "meeting-rooms-ii",
+ "id": 253,
+ "title": "Meeting Rooms II",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/meeting-rooms-ii/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Greedy",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Prefix Sum"
+ ],
+ "pattern": "Intervals",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 49,
+  "Google": 48.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

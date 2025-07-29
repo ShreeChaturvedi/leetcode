@@ -1,0 +1,26 @@
+{
+ "slug": "target-sum",
+ "id": 494,
+ "title": "Target Sum",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/target-sum/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Backtracking"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

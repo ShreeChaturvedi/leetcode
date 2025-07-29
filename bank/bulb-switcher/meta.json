@@ -1,0 +1,23 @@
+{
+ "slug": "bulb-switcher",
+ "id": 319,
+ "title": "Bulb Switcher",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/bulb-switcher/",
+ "topics": [
+  "Math",
+  "Brainteaser"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 35.1
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

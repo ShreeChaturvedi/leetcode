@@ -1,0 +1,28 @@
+{
+ "slug": "path-with-minimum-effort",
+ "id": 1631,
+ "title": "Path With Minimum Effort",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/path-with-minimum-effort/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Heap (Priority Queue)",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

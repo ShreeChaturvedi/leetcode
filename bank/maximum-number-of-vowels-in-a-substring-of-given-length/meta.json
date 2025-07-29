@@ -1,0 +1,23 @@
+{
+ "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+ "id": 1456,
+ "title": "Maximum Number of Vowels in a Substring of Given Length",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/",
+ "topics": [
+  "String",
+  "Sliding Window"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Meta"
+ ],
+ "companies": {
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

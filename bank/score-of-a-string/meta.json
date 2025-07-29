@@ -1,0 +1,22 @@
+{
+ "slug": "score-of-a-string",
+ "id": 3110,
+ "title": "Score of a String",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/score-of-a-string/",
+ "topics": [
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

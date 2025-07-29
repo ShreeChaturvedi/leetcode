@@ -1,0 +1,24 @@
+{
+ "slug": "weighted-word-mapping",
+ "id": 3838,
+ "title": "Weighted Word Mapping",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/weighted-word-mapping/",
+ "topics": [
+  "Array",
+  "String",
+  "Simulation"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

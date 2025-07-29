@@ -1,0 +1,25 @@
+{
+ "slug": "search-in-rotated-sorted-array-ii",
+ "id": 81,
+ "title": "Search in Rotated Sorted Array II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
+ "topics": [
+  "Array",
+  "Binary Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 40.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

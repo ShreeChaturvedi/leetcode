@@ -1,0 +1,25 @@
+{
+ "slug": "minimum-number-of-days-to-make-m-bouquets",
+ "id": 1482,
+ "title": "Minimum Number of Days to Make m Bouquets",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+ "topics": [
+  "Array",
+  "Binary Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

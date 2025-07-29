@@ -1,0 +1,18 @@
+{
+ "slug": "graph-valid-tree",
+ "id": 261,
+ "title": "Graph Valid Tree",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/graph-valid-tree/",
+ "topics": [],
+ "pattern": "Graphs",
+ "lists": [
+  "blind75"
+ ],
+ "companies": {},
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

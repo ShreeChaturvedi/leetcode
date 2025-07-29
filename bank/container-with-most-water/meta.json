@@ -1,0 +1,31 @@
+{
+ "slug": "container-with-most-water",
+ "id": 11,
+ "title": "Container With Most Water",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/container-with-most-water/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Greedy"
+ ],
+ "pattern": "Two Pointers",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 59,
+  "Google": 59.5,
+  "Meta": 51.6,
+  "Microsoft": 66.1
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,23 @@
+{
+ "slug": "distinct-subsequences",
+ "id": 115,
+ "title": "Distinct Subsequences",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/distinct-subsequences/",
+ "topics": [
+  "String",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

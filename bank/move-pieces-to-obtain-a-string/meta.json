@@ -1,0 +1,23 @@
+{
+ "slug": "move-pieces-to-obtain-a-string",
+ "id": 2337,
+ "title": "Move Pieces to Obtain a String",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/move-pieces-to-obtain-a-string/",
+ "topics": [
+  "Two Pointers",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

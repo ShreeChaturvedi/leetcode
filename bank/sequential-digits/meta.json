@@ -1,0 +1,26 @@
+{
+ "slug": "sequential-digits",
+ "id": 1291,
+ "title": "Sequential Digits",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sequential-digits/",
+ "topics": [
+  "Enumeration"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 34.2,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

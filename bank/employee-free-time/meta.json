@@ -1,0 +1,25 @@
+{
+ "slug": "employee-free-time",
+ "id": 759,
+ "title": "Employee Free Time",
+ "difficulty": "Hard",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/employee-free-time/",
+ "topics": [
+  "Array",
+  "Sweep Line",
+  "Sorting",
+  "Heap (Priority Queue)"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

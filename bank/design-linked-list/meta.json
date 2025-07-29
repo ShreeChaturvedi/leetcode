@@ -1,0 +1,23 @@
+{
+ "slug": "design-linked-list",
+ "id": 707,
+ "title": "Design Linked List",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/design-linked-list/",
+ "topics": [
+  "Linked List",
+  "Design"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

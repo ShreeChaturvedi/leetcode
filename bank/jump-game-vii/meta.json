@@ -1,0 +1,25 @@
+{
+ "slug": "jump-game-vii",
+ "id": 1871,
+ "title": "Jump Game VII",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/jump-game-vii/",
+ "topics": [
+  "String",
+  "Dynamic Programming",
+  "Sliding Window",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

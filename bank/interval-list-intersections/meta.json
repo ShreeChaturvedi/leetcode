@@ -1,0 +1,26 @@
+{
+ "slug": "interval-list-intersections",
+ "id": 986,
+ "title": "Interval List Intersections",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/interval-list-intersections/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Sweep Line"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

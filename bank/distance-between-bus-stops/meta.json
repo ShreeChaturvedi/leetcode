@@ -1,0 +1,22 @@
+{
+ "slug": "distance-between-bus-stops",
+ "id": 1184,
+ "title": "Distance Between Bus Stops",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/distance-between-bus-stops/",
+ "topics": [
+  "Array"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 35.1
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

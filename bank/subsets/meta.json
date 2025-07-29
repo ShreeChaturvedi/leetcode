@@ -1,0 +1,30 @@
+{
+ "slug": "subsets",
+ "id": 78,
+ "title": "Subsets",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/subsets/",
+ "topics": [
+  "Array",
+  "Backtracking",
+  "Bit Manipulation"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 61.9,
+  "Google": 25.2,
+  "Meta": 45,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

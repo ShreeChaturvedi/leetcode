@@ -1,0 +1,26 @@
+{
+ "slug": "intersection-of-two-arrays-ii",
+ "id": 350,
+ "title": "Intersection of Two Arrays II",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/intersection-of-two-arrays-ii/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Two Pointers",
+  "Binary Search",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,23 @@
+{
+ "slug": "count-the-number-of-special-characters-ii",
+ "id": 3121,
+ "title": "Count the Number of Special Characters II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/count-the-number-of-special-characters-ii/",
+ "topics": [
+  "Hash Table",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

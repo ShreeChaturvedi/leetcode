@@ -1,0 +1,25 @@
+{
+ "slug": "web-crawler",
+ "id": 1236,
+ "title": "Web Crawler",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/web-crawler/",
+ "topics": [
+  "String",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Interactive"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "construct-binary-search-tree-from-preorder-traversal",
+ "id": 1008,
+ "title": "Construct Binary Search Tree from Preorder Traversal",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/",
+ "topics": [
+  "Array",
+  "Stack",
+  "Tree",
+  "Binary Search Tree",
+  "Monotonic Stack",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,31 @@
+{
+ "slug": "unique-paths",
+ "id": 62,
+ "title": "Unique Paths",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/unique-paths/",
+ "topics": [
+  "Math",
+  "Dynamic Programming",
+  "Combinatorics"
+ ],
+ "pattern": "2-D Dynamic Programming",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 51.4,
+  "Google": 30.3,
+  "Meta": 36,
+  "Microsoft": 55.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

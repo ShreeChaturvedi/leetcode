@@ -1,0 +1,29 @@
+{
+ "slug": "majority-element-ii",
+ "id": 229,
+ "title": "Majority Element II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/majority-element-ii/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Sorting",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 30.3,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

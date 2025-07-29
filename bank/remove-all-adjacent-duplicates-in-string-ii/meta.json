@@ -1,0 +1,23 @@
+{
+ "slug": "remove-all-adjacent-duplicates-in-string-ii",
+ "id": 1209,
+ "title": "Remove All Adjacent Duplicates in String II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/",
+ "topics": [
+  "String",
+  "Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

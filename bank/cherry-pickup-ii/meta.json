@@ -1,0 +1,24 @@
+{
+ "slug": "cherry-pickup-ii",
+ "id": 1463,
+ "title": "Cherry Pickup II",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/cherry-pickup-ii/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "plus-one",
+ "id": 66,
+ "title": "Plus One",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/plus-one/",
+ "topics": [
+  "Array",
+  "Math"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 37.5,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,23 @@
+{
+ "slug": "power-of-three",
+ "id": 326,
+ "title": "Power of Three",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/power-of-three/",
+ "topics": [
+  "Math",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "max-consecutive-ones",
+ "id": 485,
+ "title": "Max Consecutive Ones",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/max-consecutive-ones/",
+ "topics": [
+  "Array"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 50.2,
+  "Meta": 51.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

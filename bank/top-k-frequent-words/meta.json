@@ -1,0 +1,29 @@
+{
+ "slug": "top-k-frequent-words",
+ "id": 692,
+ "title": "Top K Frequent Words",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/top-k-frequent-words/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Trie",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Bucket Sort",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

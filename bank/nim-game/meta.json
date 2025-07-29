@@ -1,0 +1,24 @@
+{
+ "slug": "nim-game",
+ "id": 292,
+ "title": "Nim Game",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/nim-game/",
+ "topics": [
+  "Math",
+  "Brainteaser",
+  "Game Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

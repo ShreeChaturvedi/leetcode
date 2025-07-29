@@ -1,0 +1,25 @@
+{
+ "slug": "sum-of-nodes-with-even-valued-grandparent",
+ "id": 1315,
+ "title": "Sum of Nodes with Even-Valued Grandparent",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent/",
+ "topics": [
+  "Tree",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

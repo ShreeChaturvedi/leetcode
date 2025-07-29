@@ -1,0 +1,23 @@
+{
+ "slug": "delete-the-middle-node-of-a-linked-list",
+ "id": 2095,
+ "title": "Delete the Middle Node of a Linked List",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/",
+ "topics": [
+  "Linked List",
+  "Two Pointers"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

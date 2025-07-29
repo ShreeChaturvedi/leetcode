@@ -1,0 +1,22 @@
+{
+ "slug": "delete-duplicate-emails",
+ "id": 196,
+ "title": "Delete Duplicate Emails",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/delete-duplicate-emails/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,31 @@
+{
+ "slug": "minimum-window-substring",
+ "id": 76,
+ "title": "Minimum Window Substring",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-window-substring/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Sliding Window"
+ ],
+ "pattern": "Sliding Window",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 65.6,
+  "Google": 30.3,
+  "Meta": 45,
+  "Microsoft": 59.7
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

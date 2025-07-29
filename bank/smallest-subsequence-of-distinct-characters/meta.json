@@ -1,0 +1,27 @@
+{
+ "slug": "smallest-subsequence-of-distinct-characters",
+ "id": 1081,
+ "title": "Smallest Subsequence of Distinct Characters",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/",
+ "topics": [
+  "String",
+  "Stack",
+  "Greedy",
+  "Monotonic Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 40.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

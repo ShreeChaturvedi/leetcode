@@ -1,0 +1,23 @@
+{
+ "slug": "maximum-nesting-depth-of-the-parentheses",
+ "id": 1614,
+ "title": "Maximum Nesting Depth of the Parentheses",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/",
+ "topics": [
+  "String",
+  "Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

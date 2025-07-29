@@ -1,0 +1,25 @@
+{
+ "slug": "maximum-gap",
+ "id": 164,
+ "title": "Maximum Gap",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-gap/",
+ "topics": [
+  "Array",
+  "Sorting",
+  "Bucket Sort",
+  "Radix Sort"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

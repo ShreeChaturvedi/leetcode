@@ -1,0 +1,34 @@
+{
+ "slug": "count-subarrays-with-majority-element-i",
+ "id": 3737,
+ "title": "Count Subarrays With Majority Element I",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/count-subarrays-with-majority-element-i/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Divide and Conquer",
+  "Segment Tree",
+  "Merge Sort",
+  "Counting",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 34.2,
+  "Meta": 36,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

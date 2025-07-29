@@ -1,0 +1,26 @@
+{
+ "slug": "find-all-possible-recipes-from-given-supplies",
+ "id": 2115,
+ "title": "Find All Possible Recipes from Given Supplies",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Graph Theory",
+  "Topological Sort"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

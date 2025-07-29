@@ -1,0 +1,29 @@
+{
+ "slug": "course-schedule-ii",
+ "id": 210,
+ "title": "Course Schedule II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/course-schedule-ii/",
+ "topics": [
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Graph Theory",
+  "Topological Sort"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Apple",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Apple": 84.5,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

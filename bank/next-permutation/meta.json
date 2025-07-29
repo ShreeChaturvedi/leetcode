@@ -1,0 +1,29 @@
+{
+ "slug": "next-permutation",
+ "id": 31,
+ "title": "Next Permutation",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/next-permutation/",
+ "topics": [
+  "Array",
+  "Two Pointers"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 37.5,
+  "Meta": 60.8,
+  "Microsoft": 59.7
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,28 @@
+{
+ "slug": "word-ladder",
+ "id": 127,
+ "title": "Word Ladder",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/word-ladder/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Breadth-First Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Apple",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 49,
+  "Apple": 76.6,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

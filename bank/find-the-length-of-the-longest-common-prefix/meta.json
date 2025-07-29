@@ -1,0 +1,27 @@
+{
+ "slug": "find-the-length-of-the-longest-common-prefix",
+ "id": 3043,
+ "title": "Find the Length of the Longest Common Prefix",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-the-length-of-the-longest-common-prefix/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Trie"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 37.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

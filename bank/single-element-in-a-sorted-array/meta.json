@@ -1,0 +1,27 @@
+{
+ "slug": "single-element-in-a-sorted-array",
+ "id": 540,
+ "title": "Single Element in a Sorted Array",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
+ "topics": [
+  "Array",
+  "Binary Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 44.9,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

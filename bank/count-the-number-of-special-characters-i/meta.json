@@ -1,0 +1,23 @@
+{
+ "slug": "count-the-number-of-special-characters-i",
+ "id": 3120,
+ "title": "Count the Number of Special Characters I",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/count-the-number-of-special-characters-i/",
+ "topics": [
+  "Hash Table",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,32 @@
+{
+ "slug": "longest-common-prefix",
+ "id": 14,
+ "title": "Longest Common Prefix",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/longest-common-prefix/",
+ "topics": [
+  "Array",
+  "String",
+  "Trie"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 51.4,
+  "Apple": 90.7,
+  "Google": 61.3,
+  "Meta": 56.7,
+  "Microsoft": 63.1
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

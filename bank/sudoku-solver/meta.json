@@ -1,0 +1,27 @@
+{
+ "slug": "sudoku-solver",
+ "id": 37,
+ "title": "Sudoku Solver",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sudoku-solver/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Backtracking",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

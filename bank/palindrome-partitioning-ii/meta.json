@@ -1,0 +1,25 @@
+{
+ "slug": "palindrome-partitioning-ii",
+ "id": 132,
+ "title": "Palindrome Partitioning II",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/palindrome-partitioning-ii/",
+ "topics": [
+  "String",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

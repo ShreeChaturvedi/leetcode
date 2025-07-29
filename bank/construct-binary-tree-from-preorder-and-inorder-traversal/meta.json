@@ -1,0 +1,29 @@
+{
+ "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+ "id": 105,
+ "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Divide and Conquer",
+  "Tree",
+  "Binary Tree"
+ ],
+ "pattern": "Trees",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

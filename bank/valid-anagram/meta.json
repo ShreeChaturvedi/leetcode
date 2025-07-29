@@ -1,0 +1,31 @@
+{
+ "slug": "valid-anagram",
+ "id": 242,
+ "title": "Valid Anagram",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/valid-anagram/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Sorting"
+ ],
+ "pattern": "Arrays & Hashing",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 55.4,
+  "Meta": 64.4,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

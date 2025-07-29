@@ -1,0 +1,23 @@
+{
+ "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+ "id": 3872,
+ "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/",
+ "topics": [
+  "Array",
+  "Enumeration"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

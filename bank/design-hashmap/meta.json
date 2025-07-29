@@ -1,0 +1,26 @@
+{
+ "slug": "design-hashmap",
+ "id": 706,
+ "title": "Design HashMap",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/design-hashmap/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Linked List",
+  "Design",
+  "Hash Function"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

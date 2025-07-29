@@ -1,0 +1,28 @@
+{
+ "slug": "linked-list-cycle-ii",
+ "id": 142,
+ "title": "Linked List Cycle II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/linked-list-cycle-ii/",
+ "topics": [
+  "Hash Table",
+  "Linked List",
+  "Two Pointers"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 25.2,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "min-stack",
+ "id": 155,
+ "title": "Min Stack",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/min-stack/",
+ "topics": [
+  "Stack",
+  "Design"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 25.2,
+  "Meta": 45,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

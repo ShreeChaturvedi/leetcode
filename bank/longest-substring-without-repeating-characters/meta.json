@@ -1,0 +1,33 @@
+{
+ "slug": "longest-substring-without-repeating-characters",
+ "id": 3,
+ "title": "Longest Substring Without Repeating Characters",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Sliding Window"
+ ],
+ "pattern": "Sliding Window",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 79.9,
+  "Apple": 65.4,
+  "Google": 68.2,
+  "Meta": 74.7,
+  "Microsoft": 66.1
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

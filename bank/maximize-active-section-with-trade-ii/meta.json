@@ -1,0 +1,25 @@
+{
+ "slug": "maximize-active-section-with-trade-ii",
+ "id": 3501,
+ "title": "Maximize Active Section with Trade II",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximize-active-section-with-trade-ii/",
+ "topics": [
+  "Array",
+  "String",
+  "Binary Search",
+  "Segment Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

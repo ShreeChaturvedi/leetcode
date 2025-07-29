@@ -1,0 +1,27 @@
+{
+ "slug": "reverse-nodes-in-k-group",
+ "id": 25,
+ "title": "Reverse Nodes in k-Group",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+ "topics": [
+  "Linked List",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 37.5,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

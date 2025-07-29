@@ -1,0 +1,27 @@
+{
+ "slug": "range-sum-query-2d-immutable",
+ "id": 304,
+ "title": "Range Sum Query 2D - Immutable",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/range-sum-query-2d-immutable/",
+ "topics": [
+  "Array",
+  "Design",
+  "Matrix",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,24 @@
+{
+ "slug": "first-completely-painted-row-or-column",
+ "id": 2661,
+ "title": "First Completely Painted Row or Column",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/first-completely-painted-row-or-column/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

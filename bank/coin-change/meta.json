@@ -1,0 +1,29 @@
+{
+ "slug": "coin-change",
+ "id": 322,
+ "title": "Coin Change",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/coin-change/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Breadth-First Search"
+ ],
+ "pattern": "1-D Dynamic Programming",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 49,
+  "Google": 40.3,
+  "Meta": 51.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

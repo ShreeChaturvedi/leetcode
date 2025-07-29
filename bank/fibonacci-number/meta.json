@@ -1,0 +1,31 @@
+{
+ "slug": "fibonacci-number",
+ "id": 509,
+ "title": "Fibonacci Number",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/fibonacci-number/",
+ "topics": [
+  "Math",
+  "Dynamic Programming",
+  "Recursion",
+  "Memoization"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 42.7,
+  "Meta": 36,
+  "Microsoft": 55.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

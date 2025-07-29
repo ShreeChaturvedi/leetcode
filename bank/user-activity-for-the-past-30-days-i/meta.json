@@ -1,0 +1,22 @@
+{
+ "slug": "user-activity-for-the-past-30-days-i",
+ "id": 1141,
+ "title": "User Activity for the Past 30 Days I",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/user-activity-for-the-past-30-days-i/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

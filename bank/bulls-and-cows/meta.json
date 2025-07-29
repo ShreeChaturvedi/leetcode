@@ -1,0 +1,24 @@
+{
+ "slug": "bulls-and-cows",
+ "id": 299,
+ "title": "Bulls and Cows",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/bulls-and-cows/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

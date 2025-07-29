@@ -1,0 +1,18 @@
+{
+ "slug": "encode-and-decode-strings",
+ "id": 271,
+ "title": "Encode and Decode Strings",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/encode-and-decode-strings/",
+ "topics": [],
+ "pattern": "Arrays & Hashing",
+ "lists": [
+  "blind75"
+ ],
+ "companies": {},
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

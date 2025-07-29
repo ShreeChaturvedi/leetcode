@@ -1,0 +1,25 @@
+{
+ "slug": "rotated-digits",
+ "id": 788,
+ "title": "Rotated Digits",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/rotated-digits/",
+ "topics": [
+  "Math",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

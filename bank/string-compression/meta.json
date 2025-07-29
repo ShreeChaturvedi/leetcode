@@ -1,0 +1,25 @@
+{
+ "slug": "string-compression",
+ "id": 443,
+ "title": "String Compression",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/string-compression/",
+ "topics": [
+  "Two Pointers",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

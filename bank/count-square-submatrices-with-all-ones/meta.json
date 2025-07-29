@@ -1,0 +1,24 @@
+{
+ "slug": "count-square-submatrices-with-all-ones",
+ "id": 1277,
+ "title": "Count Square Submatrices with All Ones",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

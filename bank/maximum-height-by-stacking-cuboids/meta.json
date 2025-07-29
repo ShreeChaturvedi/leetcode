@@ -1,0 +1,24 @@
+{
+ "slug": "maximum-height-by-stacking-cuboids",
+ "id": 1691,
+ "title": "Maximum Height by Stacking Cuboids ",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-height-by-stacking-cuboids/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

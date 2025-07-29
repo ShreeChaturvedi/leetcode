@@ -1,0 +1,23 @@
+{
+ "slug": "restore-ip-addresses",
+ "id": 93,
+ "title": "Restore IP Addresses",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/restore-ip-addresses/",
+ "topics": [
+  "String",
+  "Backtracking"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Nvidia"
+ ],
+ "companies": {
+  "Nvidia": 100
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

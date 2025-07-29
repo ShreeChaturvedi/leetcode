@@ -1,0 +1,22 @@
+{
+ "slug": "create-hello-world-function",
+ "id": 2667,
+ "title": "Create Hello World Function",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/create-hello-world-function/",
+ "topics": [],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 46.8,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

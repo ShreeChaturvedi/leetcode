@@ -1,0 +1,29 @@
+{
+ "slug": "subarray-product-less-than-k",
+ "id": 713,
+ "title": "Subarray Product Less Than K",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/subarray-product-less-than-k/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Sliding Window",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Apple",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Apple": 76.6,
+  "Google": 30.3,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

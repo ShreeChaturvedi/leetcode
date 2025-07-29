@@ -1,0 +1,29 @@
+{
+ "slug": "pascals-triangle",
+ "id": 118,
+ "title": "Pascal's Triangle",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/pascals-triangle/",
+ "topics": [
+  "Array",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 25.2,
+  "Meta": 45,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

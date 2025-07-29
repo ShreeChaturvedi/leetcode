@@ -1,0 +1,25 @@
+{
+ "slug": "number-of-longest-increasing-subsequence",
+ "id": 673,
+ "title": "Number of Longest Increasing Subsequence",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Binary Indexed Tree",
+  "Segment Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

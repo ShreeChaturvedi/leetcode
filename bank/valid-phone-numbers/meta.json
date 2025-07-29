@@ -1,0 +1,22 @@
+{
+ "slug": "valid-phone-numbers",
+ "id": 193,
+ "title": "Valid Phone Numbers",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/valid-phone-numbers/",
+ "topics": [
+  "Shell"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,28 @@
+{
+ "slug": "minimum-jumps-to-reach-end-via-prime-teleportation",
+ "id": 3629,
+ "title": "Minimum Jumps to Reach End via Prime Teleportation",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-jumps-to-reach-end-via-prime-teleportation/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Math",
+  "Breadth-First Search",
+  "Number Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

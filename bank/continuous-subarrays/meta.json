@@ -1,0 +1,27 @@
+{
+ "slug": "continuous-subarrays",
+ "id": 2762,
+ "title": "Continuous Subarrays",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/continuous-subarrays/",
+ "topics": [
+  "Array",
+  "Queue",
+  "Sliding Window",
+  "Heap (Priority Queue)",
+  "Ordered Set",
+  "Monotonic Queue"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

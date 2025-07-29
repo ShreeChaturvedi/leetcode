@@ -1,0 +1,24 @@
+{
+ "slug": "subarrays-distinct-element-sum-of-squares-i",
+ "id": 2913,
+ "title": "Subarrays Distinct Element Sum of Squares I",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/subarrays-distinct-element-sum-of-squares-i/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Segment Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

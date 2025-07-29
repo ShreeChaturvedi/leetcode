@@ -1,0 +1,25 @@
+{
+ "slug": "largest-palindromic-number",
+ "id": 2384,
+ "title": "Largest Palindromic Number",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/largest-palindromic-number/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Greedy",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

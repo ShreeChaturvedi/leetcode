@@ -1,0 +1,28 @@
+{
+ "slug": "network-recovery-pathways",
+ "id": 3620,
+ "title": "Network Recovery Pathways",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/network-recovery-pathways/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Dynamic Programming",
+  "Graph Theory",
+  "Topological Sort",
+  "Heap (Priority Queue)",
+  "Shortest Path"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

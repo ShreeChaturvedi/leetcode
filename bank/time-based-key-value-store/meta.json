@@ -1,0 +1,27 @@
+{
+ "slug": "time-based-key-value-store",
+ "id": 981,
+ "title": "Time Based Key-Value Store",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/time-based-key-value-store/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Binary Search",
+  "Design"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Apple"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Apple": 76.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "spiral-matrix",
+ "id": 54,
+ "title": "Spiral Matrix",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/spiral-matrix/",
+ "topics": [
+  "Array",
+  "Matrix",
+  "Simulation"
+ ],
+ "pattern": "Math & Geometry",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 55.4,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

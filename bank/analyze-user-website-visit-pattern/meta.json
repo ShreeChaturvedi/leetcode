@@ -1,0 +1,25 @@
+{
+ "slug": "analyze-user-website-visit-pattern",
+ "id": 1152,
+ "title": "Analyze User Website Visit Pattern",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/analyze-user-website-visit-pattern/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

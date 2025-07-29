@@ -1,0 +1,24 @@
+{
+ "slug": "single-threaded-cpu",
+ "id": 1834,
+ "title": "Single-Threaded CPU",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/single-threaded-cpu/",
+ "topics": [
+  "Array",
+  "Sorting",
+  "Heap (Priority Queue)"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

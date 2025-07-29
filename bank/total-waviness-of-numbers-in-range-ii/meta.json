@@ -1,0 +1,25 @@
+{
+ "slug": "total-waviness-of-numbers-in-range-ii",
+ "id": 3753,
+ "title": "Total Waviness of Numbers in Range II",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/total-waviness-of-numbers-in-range-ii/",
+ "topics": [
+  "Math",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

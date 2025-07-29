@@ -1,0 +1,28 @@
+{
+ "slug": "non-overlapping-intervals",
+ "id": 435,
+ "title": "Non-overlapping Intervals",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Greedy",
+  "Sorting"
+ ],
+ "pattern": "Intervals",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

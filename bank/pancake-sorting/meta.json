@@ -1,0 +1,25 @@
+{
+ "slug": "pancake-sorting",
+ "id": 969,
+ "title": "Pancake Sorting",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/pancake-sorting/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Greedy",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,30 @@
+{
+ "slug": "serialize-and-deserialize-binary-tree",
+ "id": 297,
+ "title": "Serialize and Deserialize Binary Tree",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+ "topics": [
+  "String",
+  "Tree",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Design",
+  "Binary Tree"
+ ],
+ "pattern": "Trees",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

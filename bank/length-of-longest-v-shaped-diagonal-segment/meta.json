@@ -1,0 +1,25 @@
+{
+ "slug": "length-of-longest-v-shaped-diagonal-segment",
+ "id": 3459,
+ "title": "Length of Longest V-Shaped Diagonal Segment",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/length-of-longest-v-shaped-diagonal-segment/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Memoization",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

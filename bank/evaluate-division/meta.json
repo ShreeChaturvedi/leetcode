@@ -1,0 +1,30 @@
+{
+ "slug": "evaluate-division",
+ "id": 399,
+ "title": "Evaluate Division",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/evaluate-division/",
+ "topics": [
+  "Array",
+  "String",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Graph Theory",
+  "Shortest Path"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

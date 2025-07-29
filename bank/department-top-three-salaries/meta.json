@@ -1,0 +1,22 @@
+{
+ "slug": "department-top-three-salaries",
+ "id": 185,
+ "title": "Department Top Three Salaries",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/department-top-three-salaries/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Meta"
+ ],
+ "companies": {
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

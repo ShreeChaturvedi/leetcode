@@ -1,0 +1,30 @@
+{
+ "slug": "kth-largest-element-in-an-array",
+ "id": 215,
+ "title": "Kth Largest Element in an Array",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+ "topics": [
+  "Array",
+  "Divide and Conquer",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Quickselect"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 42.7,
+  "Meta": 64.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

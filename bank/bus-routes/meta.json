@@ -1,0 +1,24 @@
+{
+ "slug": "bus-routes",
+ "id": 815,
+ "title": "Bus Routes",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/bus-routes/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Breadth-First Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "not-boring-movies",
+ "id": 620,
+ "title": "Not Boring Movies",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/not-boring-movies/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Meta"
+ ],
+ "companies": {
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,24 @@
+{
+ "slug": "number-of-paths-with-max-score",
+ "id": 1301,
+ "title": "Number of Paths with Max Score",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-paths-with-max-score/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

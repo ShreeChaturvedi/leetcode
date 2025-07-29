@@ -1,0 +1,32 @@
+{
+ "slug": "reverse-pairs",
+ "id": 493,
+ "title": "Reverse Pairs",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/reverse-pairs/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Divide and Conquer",
+  "Binary Indexed Tree",
+  "Segment Tree",
+  "Merge Sort",
+  "Ordered Set"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Google": 37.5,
+  "Meta": 36,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

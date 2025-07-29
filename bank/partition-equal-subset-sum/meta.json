@@ -1,0 +1,27 @@
+{
+ "slug": "partition-equal-subset-sum",
+ "id": 416,
+ "title": "Partition Equal Subset Sum",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+ "topics": [
+  "Array",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 51.4,
+  "Google": 42.7,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

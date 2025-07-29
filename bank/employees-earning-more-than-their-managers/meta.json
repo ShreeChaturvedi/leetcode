@@ -1,0 +1,22 @@
+{
+ "slug": "employees-earning-more-than-their-managers",
+ "id": 181,
+ "title": "Employees Earning More Than Their Managers",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/employees-earning-more-than-their-managers/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 44.9
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

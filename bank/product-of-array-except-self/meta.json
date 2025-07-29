@@ -1,0 +1,30 @@
+{
+ "slug": "product-of-array-except-self",
+ "id": 238,
+ "title": "Product of Array Except Self",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/product-of-array-except-self/",
+ "topics": [
+  "Array",
+  "Prefix Sum"
+ ],
+ "pattern": "Arrays & Hashing",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 53.6,
+  "Google": 42.7,
+  "Meta": 51.6,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

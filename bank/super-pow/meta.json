@@ -1,0 +1,23 @@
+{
+ "slug": "super-pow",
+ "id": 372,
+ "title": "Super Pow",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/super-pow/",
+ "topics": [
+  "Math",
+  "Divide and Conquer"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

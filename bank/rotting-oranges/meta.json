@@ -1,0 +1,32 @@
+{
+ "slug": "rotting-oranges",
+ "id": 994,
+ "title": "Rotting Oranges",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/rotting-oranges/",
+ "topics": [
+  "Array",
+  "Breadth-First Search",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft",
+  "company:OpenAI"
+ ],
+ "companies": {
+  "Amazon": 59,
+  "Google": 40.3,
+  "Meta": 36,
+  "Microsoft": 55.6,
+  "OpenAI": 100
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

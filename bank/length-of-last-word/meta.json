@@ -1,0 +1,22 @@
+{
+ "slug": "length-of-last-word",
+ "id": 58,
+ "title": "Length of Last Word",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/length-of-last-word/",
+ "topics": [
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 37.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

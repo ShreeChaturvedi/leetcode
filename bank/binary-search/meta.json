@@ -1,0 +1,29 @@
+{
+ "slug": "binary-search",
+ "id": 704,
+ "title": "Binary Search",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/binary-search/",
+ "topics": [
+  "Array",
+  "Binary Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 40.3,
+  "Meta": 45,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "search-insert-position",
+ "id": 35,
+ "title": "Search Insert Position",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/search-insert-position/",
+ "topics": [
+  "Array",
+  "Binary Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 42.7,
+  "Meta": 51.6,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

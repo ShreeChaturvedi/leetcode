@@ -1,0 +1,23 @@
+{
+ "slug": "simplify-path",
+ "id": 71,
+ "title": "Simplify Path",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/simplify-path/",
+ "topics": [
+  "String",
+  "Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

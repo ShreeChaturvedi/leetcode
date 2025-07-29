@@ -1,0 +1,25 @@
+{
+ "slug": "swap-nodes-in-pairs",
+ "id": 24,
+ "title": "Swap Nodes in Pairs",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/swap-nodes-in-pairs/",
+ "topics": [
+  "Linked List",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 18.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

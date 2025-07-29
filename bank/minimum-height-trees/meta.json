@@ -1,0 +1,27 @@
+{
+ "slug": "minimum-height-trees",
+ "id": 310,
+ "title": "Minimum Height Trees",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-height-trees/",
+ "topics": [
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Graph Theory",
+  "Topological Sort"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

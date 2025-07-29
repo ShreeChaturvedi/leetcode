@@ -1,0 +1,18 @@
+{
+ "slug": "palindromic-substrings",
+ "id": 647,
+ "title": "Palindromic Substrings",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/palindromic-substrings/",
+ "topics": [],
+ "pattern": "1-D Dynamic Programming",
+ "lists": [
+  "blind75"
+ ],
+ "companies": {},
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

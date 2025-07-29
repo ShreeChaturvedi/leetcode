@@ -1,0 +1,25 @@
+{
+ "slug": "ipo",
+ "id": 502,
+ "title": "IPO",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/ipo/",
+ "topics": [
+  "Array",
+  "Greedy",
+  "Sorting",
+  "Heap (Priority Queue)"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

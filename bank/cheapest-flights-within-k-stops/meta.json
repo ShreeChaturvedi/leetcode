@@ -1,0 +1,29 @@
+{
+ "slug": "cheapest-flights-within-k-stops",
+ "id": 787,
+ "title": "Cheapest Flights Within K Stops",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+ "topics": [
+  "Dynamic Programming",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Graph Theory",
+  "Heap (Priority Queue)",
+  "Shortest Path"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "left-and-right-sum-differences",
+ "id": 2574,
+ "title": "Left and Right Sum Differences",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/left-and-right-sum-differences/",
+ "topics": [
+  "Array",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 30.3,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

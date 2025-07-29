@@ -1,0 +1,27 @@
+{
+ "slug": "maximize-active-section-with-trade-i",
+ "id": 3499,
+ "title": "Maximize Active Section with Trade I",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximize-active-section-with-trade-i/",
+ "topics": [
+  "String",
+  "Enumeration"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 30.3,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

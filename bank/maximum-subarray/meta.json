@@ -1,0 +1,31 @@
+{
+ "slug": "maximum-subarray",
+ "id": 53,
+ "title": "Maximum Subarray",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-subarray/",
+ "topics": [
+  "Array",
+  "Divide and Conquer",
+  "Dynamic Programming"
+ ],
+ "pattern": "Greedy",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 53.6,
+  "Google": 56.5,
+  "Meta": 72.5,
+  "Microsoft": 68.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

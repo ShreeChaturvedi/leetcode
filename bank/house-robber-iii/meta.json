@@ -1,0 +1,25 @@
+{
+ "slug": "house-robber-iii",
+ "id": 337,
+ "title": "House Robber III",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/house-robber-iii/",
+ "topics": [
+  "Dynamic Programming",
+  "Tree",
+  "Depth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 43.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

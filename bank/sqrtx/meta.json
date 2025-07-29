@@ -1,0 +1,27 @@
+{
+ "slug": "sqrtx",
+ "id": 69,
+ "title": "Sqrt(x)",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sqrtx/",
+ "topics": [
+  "Math",
+  "Binary Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 56.5,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

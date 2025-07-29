@@ -1,0 +1,27 @@
+{
+ "slug": "find-a-safe-walk-through-a-grid",
+ "id": 3286,
+ "title": "Find a Safe Walk Through a Grid",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-a-safe-walk-through-a-grid/",
+ "topics": [
+  "Array",
+  "Breadth-First Search",
+  "Graph Theory",
+  "Heap (Priority Queue)",
+  "Matrix",
+  "Shortest Path"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

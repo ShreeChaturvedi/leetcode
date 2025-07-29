@@ -1,0 +1,25 @@
+{
+ "slug": "ugly-number-ii",
+ "id": 264,
+ "title": "Ugly Number II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/ugly-number-ii/",
+ "topics": [
+  "Hash Table",
+  "Math",
+  "Dynamic Programming",
+  "Heap (Priority Queue)"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,28 @@
+{
+ "slug": "squares-of-a-sorted-array",
+ "id": 977,
+ "title": "Squares of a Sorted Array",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 37.5,
+  "Meta": 51.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "find-words-that-can-be-formed-by-characters",
+ "id": 1160,
+ "title": "Find Words That Can Be Formed by Characters",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

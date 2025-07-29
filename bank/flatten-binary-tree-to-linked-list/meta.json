@@ -1,0 +1,26 @@
+{
+ "slug": "flatten-binary-tree-to-linked-list",
+ "id": 114,
+ "title": "Flatten Binary Tree to Linked List",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/",
+ "topics": [
+  "Linked List",
+  "Stack",
+  "Tree",
+  "Depth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

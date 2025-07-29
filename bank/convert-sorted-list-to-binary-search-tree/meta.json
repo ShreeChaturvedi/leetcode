@@ -1,0 +1,28 @@
+{
+ "slug": "convert-sorted-list-to-binary-search-tree",
+ "id": 109,
+ "title": "Convert Sorted List to Binary Search Tree",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/",
+ "topics": [
+  "Linked List",
+  "Divide and Conquer",
+  "Tree",
+  "Binary Search Tree",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

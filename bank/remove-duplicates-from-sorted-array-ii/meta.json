@@ -1,0 +1,25 @@
+{
+ "slug": "remove-duplicates-from-sorted-array-ii",
+ "id": 80,
+ "title": "Remove Duplicates from Sorted Array II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+ "topics": [
+  "Array",
+  "Two Pointers"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

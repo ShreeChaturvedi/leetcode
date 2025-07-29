@@ -1,0 +1,23 @@
+{
+ "slug": "maximum-number-of-jumps-to-reach-the-last-index",
+ "id": 2770,
+ "title": "Maximum Number of Jumps to Reach the Last Index",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-number-of-jumps-to-reach-the-last-index/",
+ "topics": [
+  "Array",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

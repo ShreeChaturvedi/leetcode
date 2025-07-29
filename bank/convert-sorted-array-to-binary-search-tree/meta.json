@@ -1,0 +1,30 @@
+{
+ "slug": "convert-sorted-array-to-binary-search-tree",
+ "id": 108,
+ "title": "Convert Sorted Array to Binary Search Tree",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/",
+ "topics": [
+  "Array",
+  "Divide and Conquer",
+  "Tree",
+  "Binary Search Tree",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

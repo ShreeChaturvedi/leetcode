@@ -1,0 +1,27 @@
+{
+ "slug": "maximum-coins-from-k-consecutive-bags",
+ "id": 3413,
+ "title": "Maximum Coins From K Consecutive Bags",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-coins-from-k-consecutive-bags/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Greedy",
+  "Sliding Window",
+  "Sorting",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 71.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

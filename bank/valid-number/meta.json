@@ -1,0 +1,22 @@
+{
+ "slug": "valid-number",
+ "id": 65,
+ "title": "Valid Number",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/valid-number/",
+ "topics": [
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Meta"
+ ],
+ "companies": {
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

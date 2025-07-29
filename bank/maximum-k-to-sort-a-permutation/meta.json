@@ -1,0 +1,23 @@
+{
+ "slug": "maximum-k-to-sort-a-permutation",
+ "id": 3644,
+ "title": "Maximum K to Sort a Permutation",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-k-to-sort-a-permutation/",
+ "topics": [
+  "Array",
+  "Bit Manipulation"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

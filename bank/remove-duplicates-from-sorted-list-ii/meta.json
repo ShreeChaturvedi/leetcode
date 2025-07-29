@@ -1,0 +1,27 @@
+{
+ "slug": "remove-duplicates-from-sorted-list-ii",
+ "id": 82,
+ "title": "Remove Duplicates from Sorted List II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/",
+ "topics": [
+  "Linked List",
+  "Two Pointers"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 18.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

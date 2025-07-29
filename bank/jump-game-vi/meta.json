@@ -1,0 +1,26 @@
+{
+ "slug": "jump-game-vi",
+ "id": 1696,
+ "title": "Jump Game VI",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/jump-game-vi/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Queue",
+  "Heap (Priority Queue)",
+  "Monotonic Queue"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

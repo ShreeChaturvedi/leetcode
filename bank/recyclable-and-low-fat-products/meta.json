@@ -1,0 +1,26 @@
+{
+ "slug": "recyclable-and-low-fat-products",
+ "id": 1757,
+ "title": "Recyclable and Low Fat Products",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/recyclable-and-low-fat-products/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 51.6,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

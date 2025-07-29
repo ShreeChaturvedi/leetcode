@@ -1,0 +1,26 @@
+{
+ "slug": "happy-number",
+ "id": 202,
+ "title": "Happy Number",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/happy-number/",
+ "topics": [
+  "Hash Table",
+  "Math",
+  "Two Pointers"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 48.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "maximum-sum-bst-in-binary-tree",
+ "id": 1373,
+ "title": "Maximum Sum BST in Binary Tree",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/",
+ "topics": [
+  "Dynamic Programming",
+  "Tree",
+  "Depth-First Search",
+  "Binary Search Tree",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

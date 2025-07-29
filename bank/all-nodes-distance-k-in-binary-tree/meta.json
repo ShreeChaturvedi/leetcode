@@ -1,0 +1,32 @@
+{
+ "slug": "all-nodes-distance-k-in-binary-tree",
+ "id": 863,
+ "title": "All Nodes Distance K in Binary Tree",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/",
+ "topics": [
+  "Hash Table",
+  "Tree",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 25.2,
+  "Meta": 36,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

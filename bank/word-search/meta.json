@@ -1,0 +1,29 @@
+{
+ "slug": "word-search",
+ "id": 79,
+ "title": "Word Search",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/word-search/",
+ "topics": [
+  "Array",
+  "String",
+  "Backtracking",
+  "Depth-First Search",
+  "Matrix"
+ ],
+ "pattern": "Backtracking",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 49,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

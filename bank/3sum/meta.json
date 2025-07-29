@@ -1,0 +1,33 @@
+{
+ "slug": "3sum",
+ "id": 15,
+ "title": "3Sum",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/3sum/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Sorting"
+ ],
+ "pattern": "Two Pointers",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 74.7,
+  "Apple": 76.6,
+  "Google": 71.3,
+  "Meta": 64.4,
+  "Microsoft": 68.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

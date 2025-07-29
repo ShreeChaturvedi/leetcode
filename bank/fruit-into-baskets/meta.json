@@ -1,0 +1,26 @@
+{
+ "slug": "fruit-into-baskets",
+ "id": 904,
+ "title": "Fruit Into Baskets",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/fruit-into-baskets/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Sliding Window"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 69.7,
+  "Google": 42.7
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

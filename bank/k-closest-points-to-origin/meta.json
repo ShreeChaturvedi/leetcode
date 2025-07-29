@@ -1,0 +1,28 @@
+{
+ "slug": "k-closest-points-to-origin",
+ "id": 973,
+ "title": "K Closest Points to Origin",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+ "topics": [
+  "Array",
+  "Math",
+  "Divide and Conquer",
+  "Geometry",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Quickselect"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

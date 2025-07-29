@@ -1,0 +1,25 @@
+{
+ "slug": "parallel-courses-ii",
+ "id": 1494,
+ "title": "Parallel Courses II",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/parallel-courses-ii/",
+ "topics": [
+  "Dynamic Programming",
+  "Bit Manipulation",
+  "Graph Theory",
+  "Bitmask"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

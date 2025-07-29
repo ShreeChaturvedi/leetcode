@@ -1,0 +1,24 @@
+{
+ "slug": "n-th-tribonacci-number",
+ "id": 1137,
+ "title": "N-th Tribonacci Number",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/n-th-tribonacci-number/",
+ "topics": [
+  "Math",
+  "Dynamic Programming",
+  "Memoization"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,28 @@
+{
+ "slug": "palindrome-number",
+ "id": 9,
+ "title": "Palindrome Number",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/palindrome-number/",
+ "topics": [
+  "Math"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 68.8,
+  "Google": 74.8,
+  "Meta": 72.5,
+  "Microsoft": 55.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

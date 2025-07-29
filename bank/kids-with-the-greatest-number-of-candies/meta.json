@@ -1,0 +1,22 @@
+{
+ "slug": "kids-with-the-greatest-number-of-candies",
+ "id": 1431,
+ "title": "Kids With the Greatest Number of Candies",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/",
+ "topics": [
+  "Array"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Meta"
+ ],
+ "companies": {
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

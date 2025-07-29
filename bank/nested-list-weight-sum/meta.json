@@ -1,0 +1,23 @@
+{
+ "slug": "nested-list-weight-sum",
+ "id": 339,
+ "title": "Nested List Weight Sum",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/nested-list-weight-sum/",
+ "topics": [
+  "Depth-First Search",
+  "Breadth-First Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Meta"
+ ],
+ "companies": {
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

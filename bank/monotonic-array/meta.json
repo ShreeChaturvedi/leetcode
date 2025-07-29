@@ -1,0 +1,22 @@
+{
+ "slug": "monotonic-array",
+ "id": 896,
+ "title": "Monotonic Array",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/monotonic-array/",
+ "topics": [
+  "Array"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

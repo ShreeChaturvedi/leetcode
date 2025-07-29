@@ -1,0 +1,24 @@
+{
+ "slug": "number-of-visible-people-in-a-queue",
+ "id": 1944,
+ "title": "Number of Visible People in a Queue",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-visible-people-in-a-queue/",
+ "topics": [
+  "Array",
+  "Stack",
+  "Monotonic Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 37.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

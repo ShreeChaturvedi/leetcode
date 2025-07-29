@@ -1,0 +1,24 @@
+{
+ "slug": "basic-calculator-ii",
+ "id": 227,
+ "title": "Basic Calculator II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/basic-calculator-ii/",
+ "topics": [
+  "Math",
+  "String",
+  "Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Apple"
+ ],
+ "companies": {
+  "Apple": 65.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

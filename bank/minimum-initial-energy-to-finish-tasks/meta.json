@@ -1,0 +1,26 @@
+{
+ "slug": "minimum-initial-energy-to-finish-tasks",
+ "id": 1665,
+ "title": "Minimum Initial Energy to Finish Tasks",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-initial-energy-to-finish-tasks/",
+ "topics": [
+  "Array",
+  "Greedy",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

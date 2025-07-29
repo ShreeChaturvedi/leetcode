@@ -1,0 +1,32 @@
+{
+ "slug": "reorder-list",
+ "id": 143,
+ "title": "Reorder List",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/reorder-list/",
+ "topics": [
+  "Linked List",
+  "Two Pointers",
+  "Stack",
+  "Recursion"
+ ],
+ "pattern": "Linked List",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2,
+  "Meta": 45,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

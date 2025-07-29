@@ -1,0 +1,31 @@
+{
+ "slug": "palindrome-linked-list",
+ "id": 234,
+ "title": "Palindrome Linked List",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/palindrome-linked-list/",
+ "topics": [
+  "Linked List",
+  "Two Pointers",
+  "Stack",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 34.2,
+  "Meta": 45,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

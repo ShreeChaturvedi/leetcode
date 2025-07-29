@@ -1,0 +1,25 @@
+{
+ "slug": "number-of-operations-to-make-network-connected",
+ "id": 1319,
+ "title": "Number of Operations to Make Network Connected",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+ "topics": [
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Graph Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

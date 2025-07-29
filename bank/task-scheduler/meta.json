@@ -1,0 +1,33 @@
+{
+ "slug": "task-scheduler",
+ "id": 621,
+ "title": "Task Scheduler",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/task-scheduler/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Greedy",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Apple": 76.6,
+  "Google": 30.3,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,28 @@
+{
+ "slug": "accounts-merge",
+ "id": 721,
+ "title": "Accounts Merge",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/accounts-merge/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 35.1
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

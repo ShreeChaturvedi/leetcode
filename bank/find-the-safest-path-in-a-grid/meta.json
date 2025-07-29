@@ -1,0 +1,27 @@
+{
+ "slug": "find-the-safest-path-in-a-grid",
+ "id": 2812,
+ "title": "Find the Safest Path in a Grid",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-the-safest-path-in-a-grid/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Heap (Priority Queue)",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

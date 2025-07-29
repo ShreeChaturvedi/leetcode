@@ -1,0 +1,25 @@
+{
+ "slug": "sum-of-distances-in-tree",
+ "id": 834,
+ "title": "Sum of Distances in Tree",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sum-of-distances-in-tree/",
+ "topics": [
+  "Dynamic Programming",
+  "Tree",
+  "Depth-First Search",
+  "Graph Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

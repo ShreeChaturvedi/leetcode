@@ -1,0 +1,23 @@
+{
+ "slug": "excel-sheet-column-title",
+ "id": 168,
+ "title": "Excel Sheet Column Title",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/excel-sheet-column-title/",
+ "topics": [
+  "Math",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

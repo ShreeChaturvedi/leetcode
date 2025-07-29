@@ -1,0 +1,26 @@
+{
+ "slug": "check-if-array-is-sorted-and-rotated",
+ "id": 1752,
+ "title": "Check if Array Is Sorted and Rotated",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/",
+ "topics": [
+  "Array"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 51.4,
+  "Google": 34.2,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

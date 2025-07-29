@@ -1,0 +1,25 @@
+{
+ "slug": "find-players-with-zero-or-one-losses",
+ "id": 2225,
+ "title": "Find Players With Zero or One Losses",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-players-with-zero-or-one-losses/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Sorting",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

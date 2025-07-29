@@ -1,0 +1,28 @@
+{
+ "slug": "rotate-array",
+ "id": 189,
+ "title": "Rotate Array",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/rotate-array/",
+ "topics": [
+  "Array",
+  "Math",
+  "Two Pointers"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 53,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

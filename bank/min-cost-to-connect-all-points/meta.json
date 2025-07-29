@@ -1,0 +1,25 @@
+{
+ "slug": "min-cost-to-connect-all-points",
+ "id": 1584,
+ "title": "Min Cost to Connect All Points",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+ "topics": [
+  "Array",
+  "Union-Find",
+  "Graph Theory",
+  "Minimum Spanning Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

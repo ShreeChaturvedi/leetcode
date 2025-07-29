@@ -1,0 +1,25 @@
+{
+ "slug": "rectangle-area",
+ "id": 223,
+ "title": "Rectangle Area",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/rectangle-area/",
+ "topics": [
+  "Math",
+  "Geometry"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Google": 18.5,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

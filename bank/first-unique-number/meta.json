@@ -1,0 +1,26 @@
+{
+ "slug": "first-unique-number",
+ "id": 1429,
+ "title": "First Unique Number",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/first-unique-number/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Design",
+  "Queue",
+  "Data Stream"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 35.1
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "minimum-common-value",
+ "id": 2540,
+ "title": "Minimum Common Value",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-common-value/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Two Pointers",
+  "Binary Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

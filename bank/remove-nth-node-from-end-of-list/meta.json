@@ -1,0 +1,28 @@
+{
+ "slug": "remove-nth-node-from-end-of-list",
+ "id": 19,
+ "title": "Remove Nth Node From End of List",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+ "topics": [
+  "Linked List",
+  "Two Pointers"
+ ],
+ "pattern": "Linked List",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 51.4,
+  "Google": 18.5,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

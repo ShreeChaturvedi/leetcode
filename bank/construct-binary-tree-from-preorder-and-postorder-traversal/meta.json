@@ -1,0 +1,26 @@
+{
+ "slug": "construct-binary-tree-from-preorder-and-postorder-traversal",
+ "id": 889,
+ "title": "Construct Binary Tree from Preorder and Postorder Traversal",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Divide and Conquer",
+  "Tree",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Apple"
+ ],
+ "companies": {
+  "Apple": 65.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

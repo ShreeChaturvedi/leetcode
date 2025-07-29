@@ -1,0 +1,29 @@
+{
+ "slug": "find-median-from-data-stream",
+ "id": 295,
+ "title": "Find Median from Data Stream",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+ "topics": [
+  "Two Pointers",
+  "Design",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Data Stream"
+ ],
+ "pattern": "Heap / Priority Queue",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 49,
+  "Google": 44.9
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

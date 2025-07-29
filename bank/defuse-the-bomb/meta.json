@@ -1,0 +1,23 @@
+{
+ "slug": "defuse-the-bomb",
+ "id": 1652,
+ "title": "Defuse the Bomb",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/defuse-the-bomb/",
+ "topics": [
+  "Array",
+  "Sliding Window"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

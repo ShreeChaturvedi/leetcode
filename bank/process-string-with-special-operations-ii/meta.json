@@ -1,0 +1,23 @@
+{
+ "slug": "process-string-with-special-operations-ii",
+ "id": 3614,
+ "title": "Process String with Special Operations II",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/process-string-with-special-operations-ii/",
+ "topics": [
+  "String",
+  "Simulation"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

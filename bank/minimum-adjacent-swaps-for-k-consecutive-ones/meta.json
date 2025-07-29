@@ -1,0 +1,25 @@
+{
+ "slug": "minimum-adjacent-swaps-for-k-consecutive-ones",
+ "id": 1703,
+ "title": "Minimum Adjacent Swaps for K Consecutive Ones",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-adjacent-swaps-for-k-consecutive-ones/",
+ "topics": [
+  "Array",
+  "Greedy",
+  "Sliding Window",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

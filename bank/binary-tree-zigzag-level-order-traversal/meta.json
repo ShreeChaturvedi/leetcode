@@ -1,0 +1,26 @@
+{
+ "slug": "binary-tree-zigzag-level-order-traversal",
+ "id": 103,
+ "title": "Binary Tree Zigzag Level Order Traversal",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+ "topics": [
+  "Tree",
+  "Breadth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

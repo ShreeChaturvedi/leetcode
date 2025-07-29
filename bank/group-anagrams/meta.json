@@ -1,0 +1,34 @@
+{
+ "slug": "group-anagrams",
+ "id": 49,
+ "title": "Group Anagrams",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/group-anagrams/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Sorting"
+ ],
+ "pattern": "Arrays & Hashing",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 71.5,
+  "Apple": 76.6,
+  "Google": 51.6,
+  "Meta": 72.5,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

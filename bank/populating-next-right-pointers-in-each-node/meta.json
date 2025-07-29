@@ -1,0 +1,26 @@
+{
+ "slug": "populating-next-right-pointers-in-each-node",
+ "id": 116,
+ "title": "Populating Next Right Pointers in Each Node",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/populating-next-right-pointers-in-each-node/",
+ "topics": [
+  "Linked List",
+  "Tree",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

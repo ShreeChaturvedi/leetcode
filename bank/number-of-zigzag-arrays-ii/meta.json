@@ -1,0 +1,23 @@
+{
+ "slug": "number-of-zigzag-arrays-ii",
+ "id": 3700,
+ "title": "Number of ZigZag Arrays II",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-zigzag-arrays-ii/",
+ "topics": [
+  "Math",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,24 @@
+{
+ "slug": "optimal-partition-of-string",
+ "id": 2405,
+ "title": "Optimal Partition of String",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/optimal-partition-of-string/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Greedy"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

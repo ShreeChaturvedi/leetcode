@@ -1,0 +1,25 @@
+{
+ "slug": "maximum-sum-obtained-of-any-permutation",
+ "id": 1589,
+ "title": "Maximum Sum Obtained of Any Permutation",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation/",
+ "topics": [
+  "Array",
+  "Greedy",
+  "Sorting",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

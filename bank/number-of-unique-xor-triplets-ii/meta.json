@@ -1,0 +1,25 @@
+{
+ "slug": "number-of-unique-xor-triplets-ii",
+ "id": 3514,
+ "title": "Number of Unique XOR Triplets II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-unique-xor-triplets-ii/",
+ "topics": [
+  "Array",
+  "Math",
+  "Bit Manipulation",
+  "Enumeration"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

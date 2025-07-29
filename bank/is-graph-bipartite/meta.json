@@ -1,0 +1,25 @@
+{
+ "slug": "is-graph-bipartite",
+ "id": 785,
+ "title": "Is Graph Bipartite?",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/is-graph-bipartite/",
+ "topics": [
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Graph Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Apple"
+ ],
+ "companies": {
+  "Apple": 76.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

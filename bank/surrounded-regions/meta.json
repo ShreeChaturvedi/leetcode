@@ -1,0 +1,32 @@
+{
+ "slug": "surrounded-regions",
+ "id": 130,
+ "title": "Surrounded Regions",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/surrounded-regions/",
+ "topics": [
+  "Array",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 25.2,
+  "Meta": 51.6,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

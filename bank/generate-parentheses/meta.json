@@ -1,0 +1,30 @@
+{
+ "slug": "generate-parentheses",
+ "id": 22,
+ "title": "Generate Parentheses",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/generate-parentheses/",
+ "topics": [
+  "String",
+  "Dynamic Programming",
+  "Backtracking"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 44.9,
+  "Meta": 36,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

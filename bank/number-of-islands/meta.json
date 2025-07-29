@@ -1,0 +1,33 @@
+{
+ "slug": "number-of-islands",
+ "id": 200,
+ "title": "Number of Islands",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-islands/",
+ "topics": [
+  "Array",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Matrix"
+ ],
+ "pattern": "Graphs",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 73.2,
+  "Google": 46.8,
+  "Meta": 45,
+  "Microsoft": 55.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

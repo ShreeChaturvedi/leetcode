@@ -1,0 +1,25 @@
+{
+ "slug": "first-missing-positive",
+ "id": 41,
+ "title": "First Missing Positive",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/first-missing-positive/",
+ "topics": [
+  "Array",
+  "Hash Table"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 49,
+  "Google": 44.9
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

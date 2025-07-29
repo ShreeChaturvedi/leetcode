@@ -1,0 +1,20 @@
+{
+ "slug": "cache-with-time-limit",
+ "id": 2622,
+ "title": "Cache With Time Limit",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/cache-with-time-limit/",
+ "topics": [],
+ "pattern": null,
+ "lists": [
+  "company:Netflix"
+ ],
+ "companies": {
+  "Netflix": 100
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

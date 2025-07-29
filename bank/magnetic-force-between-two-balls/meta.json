@@ -1,0 +1,24 @@
+{
+ "slug": "magnetic-force-between-two-balls",
+ "id": 1552,
+ "title": "Magnetic Force Between Two Balls",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/magnetic-force-between-two-balls/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

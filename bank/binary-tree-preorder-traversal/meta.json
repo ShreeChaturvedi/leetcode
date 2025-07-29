@@ -1,0 +1,25 @@
+{
+ "slug": "binary-tree-preorder-traversal",
+ "id": 144,
+ "title": "Binary Tree Preorder Traversal",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+ "topics": [
+  "Stack",
+  "Tree",
+  "Depth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

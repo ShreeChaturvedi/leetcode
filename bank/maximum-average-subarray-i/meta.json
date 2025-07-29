@@ -1,0 +1,29 @@
+{
+ "slug": "maximum-average-subarray-i",
+ "id": 643,
+ "title": "Maximum Average Subarray I",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+ "topics": [
+  "Array",
+  "Sliding Window"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 30.3,
+  "Meta": 36,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

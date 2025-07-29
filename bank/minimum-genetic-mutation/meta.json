@@ -1,0 +1,24 @@
+{
+ "slug": "minimum-genetic-mutation",
+ "id": 433,
+ "title": "Minimum Genetic Mutation",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-genetic-mutation/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Breadth-First Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

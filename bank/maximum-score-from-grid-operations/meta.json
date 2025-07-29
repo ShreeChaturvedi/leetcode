@@ -1,0 +1,25 @@
+{
+ "slug": "maximum-score-from-grid-operations",
+ "id": 3225,
+ "title": "Maximum Score From Grid Operations",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-score-from-grid-operations/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Matrix",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "design-authentication-manager",
+ "id": 1797,
+ "title": "Design Authentication Manager",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/design-authentication-manager/",
+ "topics": [
+  "Hash Table",
+  "Linked List",
+  "Design",
+  "Doubly-Linked List"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:OpenAI"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "OpenAI": 100
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

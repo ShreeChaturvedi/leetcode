@@ -1,0 +1,23 @@
+{
+ "slug": "minimum-swaps-to-group-all-1s-together",
+ "id": 1151,
+ "title": "Minimum Swaps to Group All 1's Together",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together/",
+ "topics": [
+  "Array",
+  "Sliding Window"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

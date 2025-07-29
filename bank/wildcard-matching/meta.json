@@ -1,0 +1,27 @@
+{
+ "slug": "wildcard-matching",
+ "id": 44,
+ "title": "Wildcard Matching",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/wildcard-matching/",
+ "topics": [
+  "String",
+  "Dynamic Programming",
+  "Greedy",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

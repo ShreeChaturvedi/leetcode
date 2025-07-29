@@ -1,0 +1,30 @@
+{
+ "slug": "word-break",
+ "id": 139,
+ "title": "Word Break",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/word-break/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Dynamic Programming",
+  "Trie",
+  "Memoization"
+ ],
+ "pattern": "1-D Dynamic Programming",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

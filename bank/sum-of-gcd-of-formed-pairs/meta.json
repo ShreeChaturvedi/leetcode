@@ -1,0 +1,27 @@
+{
+ "slug": "sum-of-gcd-of-formed-pairs",
+ "id": 3867,
+ "title": "Sum of GCD of Formed Pairs",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sum-of-gcd-of-formed-pairs/",
+ "topics": [
+  "Array",
+  "Math",
+  "Two Pointers",
+  "Sorting",
+  "Simulation",
+  "Number Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 39.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

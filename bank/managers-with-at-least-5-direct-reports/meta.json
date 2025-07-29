@@ -1,0 +1,22 @@
+{
+ "slug": "managers-with-at-least-5-direct-reports",
+ "id": 570,
+ "title": "Managers with at Least 5 Direct Reports",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 35.1
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

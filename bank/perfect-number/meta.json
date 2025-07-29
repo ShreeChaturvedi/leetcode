@@ -1,0 +1,22 @@
+{
+ "slug": "perfect-number",
+ "id": 507,
+ "title": "Perfect Number",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/perfect-number/",
+ "topics": [
+  "Math"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

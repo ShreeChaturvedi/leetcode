@@ -1,0 +1,28 @@
+{
+ "slug": "concatenate-non-zero-digits-and-multiply-by-sum-i",
+ "id": 3754,
+ "title": "Concatenate Non-Zero Digits and Multiply by Sum I",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/concatenate-non-zero-digits-and-multiply-by-sum-i/",
+ "topics": [
+  "Math"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2,
+  "Meta": 36,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

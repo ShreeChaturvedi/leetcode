@@ -1,0 +1,28 @@
+{
+ "slug": "pacific-atlantic-water-flow",
+ "id": 417,
+ "title": "Pacific Atlantic Water Flow",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+ "topics": [
+  "Array",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Matrix"
+ ],
+ "pattern": "Graphs",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

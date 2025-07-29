@@ -1,0 +1,29 @@
+{
+ "slug": "largest-number",
+ "id": 179,
+ "title": "Largest Number",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/largest-number/",
+ "topics": [
+  "Array",
+  "String",
+  "Greedy",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 25.2,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "clone-graph",
+ "id": 133,
+ "title": "Clone Graph",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/clone-graph/",
+ "topics": [
+  "Hash Table",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Graph Theory"
+ ],
+ "pattern": "Graphs",
+ "lists": [
+  "blind75",
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

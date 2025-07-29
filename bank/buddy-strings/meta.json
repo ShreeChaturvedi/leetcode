@@ -1,0 +1,23 @@
+{
+ "slug": "buddy-strings",
+ "id": 859,
+ "title": "Buddy Strings",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/buddy-strings/",
+ "topics": [
+  "Hash Table",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

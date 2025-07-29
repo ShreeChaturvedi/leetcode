@@ -1,0 +1,25 @@
+{
+ "slug": "minimum-number-game",
+ "id": 2974,
+ "title": "Minimum Number Game",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-number-game/",
+ "topics": [
+  "Array",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Simulation"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

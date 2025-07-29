@@ -1,0 +1,26 @@
+{
+ "slug": "add-digits",
+ "id": 258,
+ "title": "Add Digits",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/add-digits/",
+ "topics": [
+  "Math",
+  "Simulation",
+  "Number Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

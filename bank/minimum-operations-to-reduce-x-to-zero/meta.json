@@ -1,0 +1,26 @@
+{
+ "slug": "minimum-operations-to-reduce-x-to-zero",
+ "id": 1658,
+ "title": "Minimum Operations to Reduce X to Zero",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Binary Search",
+  "Sliding Window",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

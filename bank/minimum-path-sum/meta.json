@@ -1,0 +1,28 @@
+{
+ "slug": "minimum-path-sum",
+ "id": 64,
+ "title": "Minimum Path Sum",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-path-sum/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:SpaceX"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 25.2,
+  "SpaceX": 100
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

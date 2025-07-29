@@ -1,0 +1,26 @@
+{
+ "slug": "k-diff-pairs-in-an-array",
+ "id": 532,
+ "title": "K-diff Pairs in an Array",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/k-diff-pairs-in-an-array/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Two Pointers",
+  "Binary Search",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

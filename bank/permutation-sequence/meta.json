@@ -1,0 +1,25 @@
+{
+ "slug": "permutation-sequence",
+ "id": 60,
+ "title": "Permutation Sequence",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/permutation-sequence/",
+ "topics": [
+  "Math",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 18.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

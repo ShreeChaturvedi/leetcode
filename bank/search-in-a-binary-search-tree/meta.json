@@ -1,0 +1,24 @@
+{
+ "slug": "search-in-a-binary-search-tree",
+ "id": 700,
+ "title": "Search in a Binary Search Tree",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+ "topics": [
+  "Tree",
+  "Binary Search Tree",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 34.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

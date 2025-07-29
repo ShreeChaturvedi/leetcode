@@ -1,0 +1,25 @@
+{
+ "slug": "running-sum-of-1d-array",
+ "id": 1480,
+ "title": "Running Sum of 1d Array",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/running-sum-of-1d-array/",
+ "topics": [
+  "Array",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

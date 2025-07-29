@@ -1,0 +1,25 @@
+{
+ "slug": "maximum-total-subarray-value-i",
+ "id": 3689,
+ "title": "Maximum Total Subarray Value I",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-total-subarray-value-i/",
+ "topics": [
+  "Array",
+  "Greedy"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 18.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

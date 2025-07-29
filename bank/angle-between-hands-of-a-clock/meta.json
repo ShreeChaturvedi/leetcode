@@ -1,0 +1,26 @@
+{
+ "slug": "angle-between-hands-of-a-clock",
+ "id": 1344,
+ "title": "Angle Between Hands of a Clock",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/angle-between-hands-of-a-clock/",
+ "topics": [
+  "Math"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 51.4,
+  "Google": 37.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

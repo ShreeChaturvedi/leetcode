@@ -1,0 +1,24 @@
+{
+ "slug": "jump-game-v",
+ "id": 1340,
+ "title": "Jump Game V",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/jump-game-v/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

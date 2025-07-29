@@ -1,0 +1,23 @@
+{
+ "slug": "minimum-operations-to-make-array-non-decreasing",
+ "id": 3914,
+ "title": "Minimum Operations to Make Array Non Decreasing",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-operations-to-make-array-non-decreasing/",
+ "topics": [
+  "Array",
+  "Greedy"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 51.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

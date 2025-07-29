@@ -1,0 +1,25 @@
+{
+ "slug": "minimum-edge-reversals-so-every-node-is-reachable",
+ "id": 2858,
+ "title": "Minimum Edge Reversals So Every Node Is Reachable",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/",
+ "topics": [
+  "Dynamic Programming",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Graph Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "minimum-size-subarray-sum",
+ "id": 209,
+ "title": "Minimum Size Subarray Sum",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-size-subarray-sum/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Sliding Window",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 42.7,
+  "Meta": 64.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,28 @@
+{
+ "slug": "path-existence-queries-in-a-graph-i",
+ "id": 3532,
+ "title": "Path Existence Queries in a Graph I",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/path-existence-queries-in-a-graph-i/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Binary Search",
+  "Union-Find",
+  "Graph Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Google": 25.2,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

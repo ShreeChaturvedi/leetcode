@@ -1,0 +1,28 @@
+{
+ "slug": "4sum",
+ "id": 18,
+ "title": "4Sum",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/4sum/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 51.4,
+  "Google": 48.6,
+  "Meta": 51.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

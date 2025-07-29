@@ -1,0 +1,28 @@
+{
+ "slug": "car-pooling",
+ "id": 1094,
+ "title": "Car Pooling",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/car-pooling/",
+ "topics": [
+  "Array",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Simulation",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

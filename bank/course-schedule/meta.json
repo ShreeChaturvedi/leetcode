@@ -1,0 +1,32 @@
+{
+ "slug": "course-schedule",
+ "id": 207,
+ "title": "Course Schedule",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/course-schedule/",
+ "topics": [
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Graph Theory",
+  "Topological Sort"
+ ],
+ "pattern": "Graphs",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 67.8,
+  "Apple": 65.4,
+  "Google": 34.2,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

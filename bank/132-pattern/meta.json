@@ -1,0 +1,26 @@
+{
+ "slug": "132-pattern",
+ "id": 456,
+ "title": "132 Pattern",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/132-pattern/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Stack",
+  "Monotonic Stack",
+  "Ordered Set"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 29.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

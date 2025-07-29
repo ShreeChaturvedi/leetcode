@@ -1,0 +1,28 @@
+{
+ "slug": "roman-to-integer",
+ "id": 13,
+ "title": "Roman to Integer",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/roman-to-integer/",
+ "topics": [
+  "Hash Table",
+  "Math",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 55.4,
+  "Microsoft": 59.7
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

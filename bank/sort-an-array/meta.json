@@ -1,0 +1,31 @@
+{
+ "slug": "sort-an-array",
+ "id": 912,
+ "title": "Sort an Array",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sort-an-array/",
+ "topics": [
+  "Array",
+  "Divide and Conquer",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Merge Sort",
+  "Bucket Sort",
+  "Radix Sort",
+  "Counting Sort"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 44.9,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

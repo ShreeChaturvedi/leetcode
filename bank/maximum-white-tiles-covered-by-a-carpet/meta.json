@@ -1,0 +1,27 @@
+{
+ "slug": "maximum-white-tiles-covered-by-a-carpet",
+ "id": 2271,
+ "title": "Maximum White Tiles Covered by a Carpet",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-white-tiles-covered-by-a-carpet/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Greedy",
+  "Sliding Window",
+  "Sorting",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

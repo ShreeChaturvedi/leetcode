@@ -1,0 +1,24 @@
+{
+ "slug": "count-partitions-with-even-sum-difference",
+ "id": 3432,
+ "title": "Count Partitions with Even Sum Difference",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/count-partitions-with-even-sum-difference/",
+ "topics": [
+  "Array",
+  "Math",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

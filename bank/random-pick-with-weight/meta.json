@@ -1,0 +1,28 @@
+{
+ "slug": "random-pick-with-weight",
+ "id": 528,
+ "title": "Random Pick with Weight",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/random-pick-with-weight/",
+ "topics": [
+  "Array",
+  "Math",
+  "Binary Search",
+  "Prefix Sum",
+  "Randomized"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

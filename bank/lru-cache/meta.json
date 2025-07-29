@@ -1,0 +1,33 @@
+{
+ "slug": "lru-cache",
+ "id": 146,
+ "title": "LRU Cache",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/lru-cache/",
+ "topics": [
+  "Hash Table",
+  "Linked List",
+  "Design",
+  "Doubly-Linked List"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 74,
+  "Apple": 95.7,
+  "Google": 51.6,
+  "Meta": 36,
+  "Microsoft": 55.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

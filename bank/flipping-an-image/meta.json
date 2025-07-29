@@ -1,0 +1,26 @@
+{
+ "slug": "flipping-an-image",
+ "id": 832,
+ "title": "Flipping an Image",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/flipping-an-image/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Bit Manipulation",
+  "Matrix",
+  "Simulation"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

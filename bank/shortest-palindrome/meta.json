@@ -1,0 +1,27 @@
+{
+ "slug": "shortest-palindrome",
+ "id": 214,
+ "title": "Shortest Palindrome",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/shortest-palindrome/",
+ "topics": [
+  "String",
+  "Rolling Hash",
+  "String Matching",
+  "Hash Function"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 18.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

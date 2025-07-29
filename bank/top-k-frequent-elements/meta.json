@@ -1,0 +1,36 @@
+{
+ "slug": "top-k-frequent-elements",
+ "id": 347,
+ "title": "Top K Frequent Elements",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Divide and Conquer",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Bucket Sort",
+  "Counting",
+  "Quickselect"
+ ],
+ "pattern": "Arrays & Hashing",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 63.2,
+  "Apple": 65.4,
+  "Google": 42.7,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "number-of-zigzag-arrays-i",
+ "id": 3699,
+ "title": "Number of ZigZag Arrays I",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-zigzag-arrays-i/",
+ "topics": [
+  "Dynamic Programming",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 37.5,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

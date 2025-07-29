@@ -1,0 +1,26 @@
+{
+ "slug": "jump-game-iv",
+ "id": 1345,
+ "title": "Jump Game IV",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/jump-game-iv/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Breadth-First Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,24 @@
+{
+ "slug": "verifying-an-alien-dictionary",
+ "id": 953,
+ "title": "Verifying an Alien Dictionary",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/verifying-an-alien-dictionary/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

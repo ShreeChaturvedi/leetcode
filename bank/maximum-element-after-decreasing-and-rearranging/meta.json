@@ -1,0 +1,26 @@
+{
+ "slug": "maximum-element-after-decreasing-and-rearranging",
+ "id": 1846,
+ "title": "Maximum Element After Decreasing and Rearranging",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-element-after-decreasing-and-rearranging/",
+ "topics": [
+  "Array",
+  "Greedy",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

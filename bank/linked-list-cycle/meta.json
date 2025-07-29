@@ -1,0 +1,31 @@
+{
+ "slug": "linked-list-cycle",
+ "id": 141,
+ "title": "Linked List Cycle",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/linked-list-cycle/",
+ "topics": [
+  "Hash Table",
+  "Linked List",
+  "Two Pointers"
+ ],
+ "pattern": "Linked List",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 25.2,
+  "Meta": 45,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

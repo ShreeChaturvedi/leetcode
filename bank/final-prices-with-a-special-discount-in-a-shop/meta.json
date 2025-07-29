@@ -1,0 +1,28 @@
+{
+ "slug": "final-prices-with-a-special-discount-in-a-shop",
+ "id": 1475,
+ "title": "Final Prices With a Special Discount in a Shop",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/",
+ "topics": [
+  "Array",
+  "Stack",
+  "Monotonic Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Meta": 36,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

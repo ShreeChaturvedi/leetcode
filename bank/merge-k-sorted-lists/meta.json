@@ -1,0 +1,32 @@
+{
+ "slug": "merge-k-sorted-lists",
+ "id": 23,
+ "title": "Merge k Sorted Lists",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+ "topics": [
+  "Linked List",
+  "Divide and Conquer",
+  "Heap (Priority Queue)",
+  "Merge Sort"
+ ],
+ "pattern": "Linked List",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 60.5,
+  "Google": 18.5,
+  "Meta": 36,
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "01-matrix",
+ "id": 542,
+ "title": "01 Matrix",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/01-matrix/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Breadth-First Search",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

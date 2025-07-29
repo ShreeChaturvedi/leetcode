@@ -1,0 +1,23 @@
+{
+ "slug": "guess-number-higher-or-lower",
+ "id": 374,
+ "title": "Guess Number Higher or Lower",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/guess-number-higher-or-lower/",
+ "topics": [
+  "Binary Search",
+  "Interactive"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "is-subsequence",
+ "id": 392,
+ "title": "Is Subsequence",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/is-subsequence/",
+ "topics": [
+  "Two Pointers",
+  "String",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

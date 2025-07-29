@@ -1,0 +1,27 @@
+{
+ "slug": "remove-element",
+ "id": 27,
+ "title": "Remove Element",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/remove-element/",
+ "topics": [
+  "Array",
+  "Two Pointers"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 50.2,
+  "Meta": 56.7
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

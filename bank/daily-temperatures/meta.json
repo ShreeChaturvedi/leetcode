@@ -1,0 +1,28 @@
+{
+ "slug": "daily-temperatures",
+ "id": 739,
+ "title": "Daily Temperatures",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/daily-temperatures/",
+ "topics": [
+  "Array",
+  "Stack",
+  "Monotonic Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 37.5,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

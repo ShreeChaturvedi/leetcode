@@ -1,0 +1,27 @@
+{
+ "slug": "sum-of-subarray-minimums",
+ "id": 907,
+ "title": "Sum of Subarray Minimums",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+ "topics": [
+  "Array",
+  "Dynamic Programming",
+  "Stack",
+  "Monotonic Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

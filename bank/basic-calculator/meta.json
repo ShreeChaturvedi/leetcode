@@ -1,0 +1,29 @@
+{
+ "slug": "basic-calculator",
+ "id": 224,
+ "title": "Basic Calculator",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/basic-calculator/",
+ "topics": [
+  "Math",
+  "String",
+  "Stack",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Meta": 36,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

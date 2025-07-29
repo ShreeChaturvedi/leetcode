@@ -1,0 +1,25 @@
+{
+ "slug": "car-fleet",
+ "id": 853,
+ "title": "Car Fleet",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/car-fleet/",
+ "topics": [
+  "Array",
+  "Stack",
+  "Sorting",
+  "Monotonic Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

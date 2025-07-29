@@ -1,0 +1,23 @@
+{
+ "slug": "increasing-triplet-subsequence",
+ "id": 334,
+ "title": "Increasing Triplet Subsequence",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/increasing-triplet-subsequence/",
+ "topics": [
+  "Array",
+  "Greedy"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

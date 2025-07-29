@@ -1,0 +1,31 @@
+{
+ "slug": "contains-duplicate",
+ "id": 217,
+ "title": "Contains Duplicate",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/contains-duplicate/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Sorting"
+ ],
+ "pattern": "Arrays & Hashing",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 53.6,
+  "Google": 42.7,
+  "Meta": 56.7,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

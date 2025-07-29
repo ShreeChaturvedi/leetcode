@@ -1,0 +1,33 @@
+{
+ "slug": "longest-consecutive-sequence",
+ "id": 128,
+ "title": "Longest Consecutive Sequence",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Union-Find"
+ ],
+ "pattern": "Arrays & Hashing",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 59,
+  "Apple": 65.4,
+  "Google": 64.3,
+  "Meta": 45,
+  "Microsoft": 59.7
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

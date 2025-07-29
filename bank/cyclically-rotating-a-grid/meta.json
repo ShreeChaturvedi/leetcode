@@ -1,0 +1,24 @@
+{
+ "slug": "cyclically-rotating-a-grid",
+ "id": 1914,
+ "title": "Cyclically Rotating a Grid",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/cyclically-rotating-a-grid/",
+ "topics": [
+  "Array",
+  "Matrix",
+  "Simulation"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

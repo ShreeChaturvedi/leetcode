@@ -1,0 +1,26 @@
+{
+ "slug": "lexicographically-smallest-negated-permutation-that-sums-to-target",
+ "id": 3752,
+ "title": "Lexicographically Smallest Negated Permutation that Sums to Target",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/lexicographically-smallest-negated-permutation-that-sums-to-target/",
+ "topics": [
+  "Array",
+  "Math",
+  "Two Pointers",
+  "Greedy",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

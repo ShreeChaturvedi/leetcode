@@ -1,0 +1,25 @@
+{
+ "slug": "maximum-ice-cream-bars",
+ "id": 1833,
+ "title": "Maximum Ice Cream Bars",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-ice-cream-bars/",
+ "topics": [
+  "Array",
+  "Greedy",
+  "Sorting",
+  "Counting Sort"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 46.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

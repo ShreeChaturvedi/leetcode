@@ -1,0 +1,23 @@
+{
+ "slug": "count-good-numbers",
+ "id": 1922,
+ "title": "Count Good Numbers",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/count-good-numbers/",
+ "topics": [
+  "Math",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

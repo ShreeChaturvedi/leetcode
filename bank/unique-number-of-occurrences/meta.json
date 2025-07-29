@@ -1,0 +1,23 @@
+{
+ "slug": "unique-number-of-occurrences",
+ "id": 1207,
+ "title": "Unique Number of Occurrences",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/unique-number-of-occurrences/",
+ "topics": [
+  "Array",
+  "Hash Table"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

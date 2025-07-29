@@ -1,0 +1,28 @@
+{
+ "slug": "rank-transform-of-an-array",
+ "id": 1331,
+ "title": "Rank Transform of an Array",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/rank-transform-of-an-array/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 30.3,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

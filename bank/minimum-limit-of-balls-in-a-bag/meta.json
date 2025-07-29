@@ -1,0 +1,23 @@
+{
+ "slug": "minimum-limit-of-balls-in-a-bag",
+ "id": 1760,
+ "title": "Minimum Limit of Balls in a Bag",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-limit-of-balls-in-a-bag/",
+ "topics": [
+  "Array",
+  "Binary Search"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

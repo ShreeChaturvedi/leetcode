@@ -1,0 +1,25 @@
+{
+ "slug": "maximum-product-of-two-digits",
+ "id": 3536,
+ "title": "Maximum Product of Two Digits",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-product-of-two-digits/",
+ "topics": [
+  "Math",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 25.2,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

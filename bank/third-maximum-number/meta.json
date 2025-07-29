@@ -1,0 +1,23 @@
+{
+ "slug": "third-maximum-number",
+ "id": 414,
+ "title": "Third Maximum Number",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/third-maximum-number/",
+ "topics": [
+  "Array",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

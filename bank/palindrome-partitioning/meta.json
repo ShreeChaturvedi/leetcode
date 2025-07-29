@@ -1,0 +1,28 @@
+{
+ "slug": "palindrome-partitioning",
+ "id": 131,
+ "title": "Palindrome Partitioning",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/palindrome-partitioning/",
+ "topics": [
+  "String",
+  "Dynamic Programming",
+  "Backtracking"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 39.5,
+  "Google": 30.3,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

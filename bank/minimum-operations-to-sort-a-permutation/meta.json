@@ -1,0 +1,22 @@
+{
+ "slug": "minimum-operations-to-sort-a-permutation",
+ "id": 3942,
+ "title": "Minimum Operations to Sort a Permutation",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-operations-to-sort-a-permutation/",
+ "topics": [
+  "Array"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "number-of-good-pairs",
+ "id": 1512,
+ "title": "Number of Good Pairs",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/number-of-good-pairs/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Math",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

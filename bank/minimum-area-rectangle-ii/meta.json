@@ -1,0 +1,25 @@
+{
+ "slug": "minimum-area-rectangle-ii",
+ "id": 963,
+ "title": "Minimum Area Rectangle II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-area-rectangle-ii/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Math",
+  "Geometry"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

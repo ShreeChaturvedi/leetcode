@@ -1,0 +1,18 @@
+{
+ "slug": "alien-dictionary",
+ "id": 269,
+ "title": "Alien Dictionary",
+ "difficulty": "Hard",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/alien-dictionary/",
+ "topics": [],
+ "pattern": "Advanced Graphs",
+ "lists": [
+  "blind75"
+ ],
+ "companies": {},
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

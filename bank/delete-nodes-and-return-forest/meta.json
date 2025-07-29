@@ -1,0 +1,26 @@
+{
+ "slug": "delete-nodes-and-return-forest",
+ "id": 1110,
+ "title": "Delete Nodes And Return Forest",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/delete-nodes-and-return-forest/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Tree",
+  "Depth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

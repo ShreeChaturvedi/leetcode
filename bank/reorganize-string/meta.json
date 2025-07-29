@@ -1,0 +1,27 @@
+{
+ "slug": "reorganize-string",
+ "id": 767,
+ "title": "Reorganize String",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/reorganize-string/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Greedy",
+  "Sorting",
+  "Heap (Priority Queue)",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 64.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

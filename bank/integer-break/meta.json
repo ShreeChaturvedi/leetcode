@@ -1,0 +1,25 @@
+{
+ "slug": "integer-break",
+ "id": 343,
+ "title": "Integer Break",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/integer-break/",
+ "topics": [
+  "Math",
+  "Dynamic Programming"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 18.5,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

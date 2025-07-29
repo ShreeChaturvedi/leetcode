@@ -1,0 +1,30 @@
+{
+ "slug": "search-a-2d-matrix",
+ "id": 74,
+ "title": "Search a 2D Matrix",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 25.2,
+  "Meta": 45,
+  "Microsoft": 59.7
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

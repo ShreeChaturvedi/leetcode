@@ -1,0 +1,30 @@
+{
+ "slug": "swim-in-rising-water",
+ "id": 778,
+ "title": "Swim in Rising Water",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/swim-in-rising-water/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Heap (Priority Queue)",
+  "Matrix"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 25.2,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

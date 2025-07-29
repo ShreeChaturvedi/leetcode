@@ -1,0 +1,28 @@
+{
+ "slug": "3sum-closest",
+ "id": 16,
+ "title": "3Sum Closest",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/3sum-closest/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 55.5,
+  "Google": 44.9,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

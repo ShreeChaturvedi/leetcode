@@ -1,0 +1,30 @@
+{
+ "slug": "missing-number",
+ "id": 268,
+ "title": "Missing Number",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/missing-number/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Math",
+  "Binary Search",
+  "Bit Manipulation",
+  "Sorting"
+ ],
+ "pattern": "Bit Manipulation",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 48.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

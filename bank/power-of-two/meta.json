@@ -1,0 +1,28 @@
+{
+ "slug": "power-of-two",
+ "id": 231,
+ "title": "Power of Two",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/power-of-two/",
+ "topics": [
+  "Math",
+  "Bit Manipulation",
+  "Recursion"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 40.3,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

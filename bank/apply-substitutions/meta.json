@@ -1,0 +1,28 @@
+{
+ "slug": "apply-substitutions",
+ "id": 3481,
+ "title": "Apply Substitutions",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/apply-substitutions/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "String",
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Graph Theory",
+  "Topological Sort"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 34.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

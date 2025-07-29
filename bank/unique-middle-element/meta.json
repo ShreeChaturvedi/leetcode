@@ -1,0 +1,20 @@
+{
+ "slug": "unique-middle-element",
+ "id": 3978,
+ "title": "Unique Middle Element",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/unique-middle-element/",
+ "topics": [],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 25.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

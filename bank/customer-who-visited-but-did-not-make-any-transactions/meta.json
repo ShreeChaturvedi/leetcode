@@ -1,0 +1,26 @@
+{
+ "slug": "customer-who-visited-but-did-not-make-any-transactions",
+ "id": 1581,
+ "title": "Customer Who Visited but Did Not Make Any Transactions",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/",
+ "topics": [
+  "Database"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 34.2,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

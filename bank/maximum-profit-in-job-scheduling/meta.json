@@ -1,0 +1,25 @@
+{
+ "slug": "maximum-profit-in-job-scheduling",
+ "id": 1235,
+ "title": "Maximum Profit in Job Scheduling",
+ "difficulty": "Hard",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Dynamic Programming",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

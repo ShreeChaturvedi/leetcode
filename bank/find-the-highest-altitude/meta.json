@@ -1,0 +1,29 @@
+{
+ "slug": "find-the-highest-altitude",
+ "id": 1732,
+ "title": "Find the Highest Altitude",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-the-highest-altitude/",
+ "topics": [
+  "Array",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 37.5,
+  "Meta": 51.6,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

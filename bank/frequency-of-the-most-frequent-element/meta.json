@@ -1,0 +1,29 @@
+{
+ "slug": "frequency-of-the-most-frequent-element",
+ "id": 1838,
+ "title": "Frequency of the Most Frequent Element",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/frequency-of-the-most-frequent-element/",
+ "topics": [
+  "Array",
+  "Binary Search",
+  "Greedy",
+  "Sliding Window",
+  "Sorting",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 34.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

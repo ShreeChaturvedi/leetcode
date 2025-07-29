@@ -1,0 +1,27 @@
+{
+ "slug": "single-number-ii",
+ "id": 137,
+ "title": "Single Number II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/single-number-ii/",
+ "topics": [
+  "Array",
+  "Bit Manipulation"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Google": 30.3,
+  "Microsoft": 50.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

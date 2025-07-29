@@ -1,0 +1,26 @@
+{
+ "slug": "check-if-array-is-good",
+ "id": 2784,
+ "title": "Check if Array is Good",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/check-if-array-is-good/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Google": 25.2,
+  "Microsoft": 35.4
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

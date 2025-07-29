@@ -1,0 +1,22 @@
+{
+ "slug": "combinations",
+ "id": 77,
+ "title": "Combinations",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/combinations/",
+ "topics": [
+  "Backtracking"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

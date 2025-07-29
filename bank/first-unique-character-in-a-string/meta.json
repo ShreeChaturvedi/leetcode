@@ -1,0 +1,29 @@
+{
+ "slug": "first-unique-character-in-a-string",
+ "id": 387,
+ "title": "First Unique Character in a String",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/first-unique-character-in-a-string/",
+ "topics": [
+  "Hash Table",
+  "String",
+  "Queue",
+  "Counting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 46.3,
+  "Google": 25.2,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,23 @@
+{
+ "slug": "maximum-swap",
+ "id": 670,
+ "title": "Maximum Swap",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-swap/",
+ "topics": [
+  "Math",
+  "Greedy"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Apple"
+ ],
+ "companies": {
+  "Apple": 76.6
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "create-binary-tree-from-descriptions",
+ "id": 2196,
+ "title": "Create Binary Tree From Descriptions",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/create-binary-tree-from-descriptions/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Tree",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 43.2,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

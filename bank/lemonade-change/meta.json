@@ -1,0 +1,25 @@
+{
+ "slug": "lemonade-change",
+ "id": 860,
+ "title": "Lemonade Change",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/lemonade-change/",
+ "topics": [
+  "Array",
+  "Greedy"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 18.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

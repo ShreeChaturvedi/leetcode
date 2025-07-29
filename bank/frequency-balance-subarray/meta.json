@@ -1,0 +1,20 @@
+{
+ "slug": "frequency-balance-subarray",
+ "id": 3960,
+ "title": "Frequency Balance Subarray",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/frequency-balance-subarray/",
+ "topics": [],
+ "pattern": null,
+ "lists": [
+  "company:Meta"
+ ],
+ "companies": {
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,18 @@
+{
+ "slug": "number-of-connected-components-in-an-undirected-graph",
+ "id": 323,
+ "title": "Number of Connected Components in an Undirected Graph",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+ "topics": [],
+ "pattern": "Graphs",
+ "lists": [
+  "blind75"
+ ],
+ "companies": {},
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

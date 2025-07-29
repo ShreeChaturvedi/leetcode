@@ -1,0 +1,27 @@
+{
+ "slug": "path-sum-ii",
+ "id": 113,
+ "title": "Path Sum II",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/path-sum-ii/",
+ "topics": [
+  "Backtracking",
+  "Tree",
+  "Depth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 29.4,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

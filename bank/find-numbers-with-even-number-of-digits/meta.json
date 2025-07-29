@@ -1,0 +1,25 @@
+{
+ "slug": "find-numbers-with-even-number-of-digits",
+ "id": 1295,
+ "title": "Find Numbers with Even Number of Digits",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/",
+ "topics": [
+  "Array",
+  "Math"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Google": 37.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

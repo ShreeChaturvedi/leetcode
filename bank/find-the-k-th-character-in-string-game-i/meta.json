@@ -1,0 +1,25 @@
+{
+ "slug": "find-the-k-th-character-in-string-game-i",
+ "id": 3304,
+ "title": "Find the K-th Character in String Game I",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/find-the-k-th-character-in-string-game-i/",
+ "topics": [
+  "Math",
+  "Bit Manipulation",
+  "Recursion",
+  "Simulation"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon"
+ ],
+ "companies": {
+  "Amazon": 21.8
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

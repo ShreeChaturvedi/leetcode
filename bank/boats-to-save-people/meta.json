@@ -1,0 +1,27 @@
+{
+ "slug": "boats-to-save-people",
+ "id": 881,
+ "title": "Boats to Save People",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/boats-to-save-people/",
+ "topics": [
+  "Array",
+  "Two Pointers",
+  "Greedy",
+  "Sorting"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google"
+ ],
+ "companies": {
+  "Amazon": 51.4,
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

@@ -1,0 +1,23 @@
+{
+ "slug": "gcd-of-odd-and-even-sums",
+ "id": 3658,
+ "title": "GCD of Odd and Even Sums",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/gcd-of-odd-and-even-sums/",
+ "topics": [
+  "Math",
+  "Number Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 30.3
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

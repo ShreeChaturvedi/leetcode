@@ -1,0 +1,28 @@
+{
+ "slug": "minimum-moves-to-make-array-complementary",
+ "id": 1674,
+ "title": "Minimum Moves to Make Array Complementary",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-moves-to-make-array-complementary/",
+ "topics": [
+  "Array",
+  "Hash Table",
+  "Prefix Sum"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 35.1,
+  "Google": 18.5,
+  "Meta": 36
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

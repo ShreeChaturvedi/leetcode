@@ -1,0 +1,28 @@
+{
+ "slug": "evaluate-reverse-polish-notation",
+ "id": 150,
+ "title": "Evaluate Reverse Polish Notation",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+ "topics": [
+  "Array",
+  "Math",
+  "Stack"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Amazon",
+  "company:Google",
+  "company:Meta"
+ ],
+ "companies": {
+  "Amazon": 21.8,
+  "Google": 18.5,
+  "Meta": 45
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

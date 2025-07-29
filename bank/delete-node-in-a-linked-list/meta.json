@@ -1,0 +1,22 @@
+{
+ "slug": "delete-node-in-a-linked-list",
+ "id": 237,
+ "title": "Delete Node in a Linked List",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+ "topics": [
+  "Linked List"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

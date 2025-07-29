@@ -1,0 +1,25 @@
+{
+ "slug": "minimum-score-of-a-path-between-two-cities",
+ "id": 2492,
+ "title": "Minimum Score of a Path Between Two Cities",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities/",
+ "topics": [
+  "Depth-First Search",
+  "Breadth-First Search",
+  "Union-Find",
+  "Graph Theory"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Google"
+ ],
+ "companies": {
+  "Google": 18.5
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}

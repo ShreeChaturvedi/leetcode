@@ -1,0 +1,25 @@
+{
+ "slug": "maximum-number-of-events-that-can-be-attended",
+ "id": 1353,
+ "title": "Maximum Number of Events That Can Be Attended",
+ "difficulty": "Medium",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/",
+ "topics": [
+  "Array",
+  "Greedy",
+  "Sorting",
+  "Heap (Priority Queue)"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Microsoft": 44.2
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}
