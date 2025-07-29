@@ -22,8 +22,13 @@
   "Google": 37.5,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "patience piles binary search",
+  "o(n^2) dp"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
