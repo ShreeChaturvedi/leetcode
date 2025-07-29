@@ -1,0 +1,32 @@
+{
+ "slug": "two-sum",
+ "id": 1,
+ "title": "Two Sum",
+ "difficulty": "Easy",
+ "paid_only": false,
+ "url": "https://leetcode.com/problems/two-sum/",
+ "topics": [
+  "Array",
+  "Hash Table"
+ ],
+ "pattern": "Arrays & Hashing",
+ "lists": [
+  "blind75",
+  "company:Amazon",
+  "company:Apple",
+  "company:Google",
+  "company:Meta",
+  "company:Microsoft"
+ ],
+ "companies": {
+  "Amazon": 100,
+  "Apple": 84.5,
+  "Google": 100,
+  "Meta": 100,
+  "Microsoft": 100
+ },
+ "status": "todo",
+ "approaches": [],
+ "langs": [],
+ "notes_status": "todo"
+}
