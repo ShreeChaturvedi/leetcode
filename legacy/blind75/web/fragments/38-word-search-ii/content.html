@@ -1,0 +1,97 @@
+<section class="problem" id="p38" data-num="38" data-diff="Hard">
+  <header class="prob-head">
+    <span class="pnum">38</span>
+    <h2>Word Search II</h2>
+    <span class="badge d-h">Hard</span>
+    <span class="badge cat">Tries</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are letters lowercase a to z, can words repeat, is a cell barred within one word or across the board. Say: build a trie of all the words and run one grid dfs pruned by it, so dead prefixes die early. Trie build is O(total letters).">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Board up to 12 by 12, up to 3*10^4 words, word length up to 10, letters lowercase a to z. Words may share prefixes and may repeat cells across different words.">constraints</span>
+  </header>
+
+  <p class="brief">Return every word from the list that can be spelled along a path of <span class="tip" tabindex="0" data-tip="Up, down, left, or right. No diagonals.">adjacent</span> cells, with no cell reused within a single word.</p>
+
+  <div class="exs">
+    <span class="ex"><code>["oath","pea","eat","rain"]</code><i>=&gt;</i><code>["eat","oath"]</code></span>
+    <span class="ex"><code>["abcb"]</code><i>=&gt;</i><code>[]</code></span>
+    <span class="ex"><code>["art"]</code><i>=&gt;</i><code>["art"]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">grid dfs pruned by a trie</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Build one <span class="tip" tabindex="0" data-tip="A prefix tree. Each node is one letter, a terminal node holds a whole word. Shared prefixes share nodes, so one walk tests every word at once.">trie</span> of all the words, then run a single grid DFS that steps into a cell only while the trie still holds that prefix, collecting a word at each terminal node.</p>
+      <div class="board">
+        <div class="anim" data-anim="p38-grid"></div>
+        <pre class="code" data-sync><code>// TrieNode { std::array&lt;TrieNode*, 26&gt; kids{}; std::string word; };  word = full string at a terminal, else ""
+// build_trie inserts every word, storing the word itself at its final node
+using Grid = std::vector&lt;std::vector&lt;char&gt;&gt;;
+// find_words: one dfs over the whole grid, pruned by a trie of every word at once
+std::vector&lt;std::string&gt; find_words(Grid&amp; board, const std::vector&lt;std::string&gt;&amp; words) {
+    TrieNode* root = build_trie(words);
+    std::vector&lt;std::string&gt; found;
+    for (std::size_t r = 0; r &lt; board.size(); ++r) {
+        for (std::size_t c = 0; c &lt; board[0].size(); ++c) {
+            dfs(board, r, c, root, found);          // start a walk from every cell
+        }
+    }
+    return found;
+}
+// descend while the trie holds this prefix, collect at terminals, undo on the way out
+void dfs(Grid&amp; board, std::size_t r, std::size_t c, TrieNode* node, std::vector&lt;std::string&gt;&amp; found) {
+    char ch = board[r][c];
+    if (ch == '#') return;                          // cell already on this path
+    TrieNode* nxt = node-&gt;kids[ch - 'a'];
+    if (nxt == nullptr) return;                     // no word has this prefix, prune
+    if (!nxt-&gt;word.empty()) {                       // a whole word ends here
+        found.push_back(nxt-&gt;word);
+        nxt-&gt;word.clear();                          // erase it, so it reports once
+    }
+    board[r][c] = '#';                              // mark visited
+    if (r &gt; 0)                   dfs(board, r - 1, c, nxt, found);
+    if (r + 1 &lt; board.size())    dfs(board, r + 1, c, nxt, found);
+    if (c &gt; 0)                   dfs(board, r, c - 1, nxt, found);
+    if (c + 1 &lt; board[0].size()) dfs(board, r, c + 1, nxt, found);
+    board[r][c] = ch;                               // unmark on backtrack
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(m·n·4^L)</b></span><span>Space <b>O(total letters)</b></span><span class="cxnote">trie prunes dead prefixes early, L = longest word</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>a whole-grid search run once per word</summary>
+      <pre class="code"><code>std::vector&lt;std::string&gt; find_words(Grid&amp; board, const std::vector&lt;std::string&gt;&amp; words) {
+    std::vector&lt;std::string&gt; found;
+    for (const std::string&amp; w : words) {
+        if (exists(board, w)) {          // a full word-search per word
+            found.push_back(w);
+        }
+    }
+    return found;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Correct, but it re-walks the entire grid for every word and shares no prefix work, so "aaaa" and "aaab" each pay full price. With a big list that is the TLE trap. One dfs against a trie of all the words explores each shared prefix a single time.</p></details>
+    </details>
+
+    <details class="pit2"><summary>collect at a terminal, then keep walking</summary>
+      <pre class="code"><code>if (!nxt-&gt;word.empty()) {
+    found.push_back(nxt-&gt;word);      // terminal never cleared
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A word like art can be spelled from two different cells. Without clearing nxt-&gt;word on the first find, the second path reaches the same terminal and reports art again. Call nxt-&gt;word.clear() (or flip a found flag) the first time.</p></details>
+    </details>
+
+    <details class="pit2"><summary>mark visited, recurse, return</summary>
+      <pre class="code"><code>board[r][c] = '#';                   // mark visited
+if (r &gt; 0)                   dfs(board, r - 1, c, nxt, found);
+if (r + 1 &lt; board.size())    dfs(board, r + 1, c, nxt, found);
+if (c &gt; 0)                   dfs(board, r, c - 1, nxt, found);
+if (c + 1 &lt; board[0].size()) dfs(board, r, c + 1, nxt, found);
+// return, cell left as '#'</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The cell stays '#' after this walk unwinds, so every later walk treats it as used forever and words that legitimately cross it are missed. Restore board[r][c] = ch as the last line before returning.</p></details>
+    </details>
+  </div>
+</section>

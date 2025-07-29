@@ -1,0 +1,76 @@
+<section class="problem" id="p09" data-num="09" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">09</span>
+    <h2>Valid Palindrome</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Two pointers</span>
+    <span class="chip" tabindex="0" data-pop="Ask: only letters and digits, is it case-insensitive, is the input ASCII or Unicode. Say: two pointers from both ends, skip non-alphanumeric in place, compare lowered chars, O(n) time and O(1) space, one pass, no cleaned copy.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Length 1 to 200000. Printable ASCII: letters, digits, spaces, punctuation. A string that is empty after removing non-alphanumeric characters counts as a palindrome.">constraints</span>
+  </header>
+
+  <p class="brief">Return true if s is a palindrome, counting only <span class="tip" tabindex="0" data-tip="Letters a-z and A-Z and digits 0-9. Spaces and punctuation are skipped.">alphanumeric</span> characters and ignoring case.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"A man, a plan, a canal: Panama"</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>"race a car"</code><i>=&gt;</i><code>false</code></span>
+    <span class="ex"><code>" "</code><i>=&gt;</i><code>true</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">two pointers</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Walk one pointer in from each end, skip anything that is not alphanumeric, compare the lowered characters, and fail the instant a pair differs.</p>
+      <div class="board">
+        <div class="anim" data-anim="p09-palin"></div>
+        <pre class="code" data-sync><code>// two pointers walk inward, skip non-alphanumeric, compare lowered
+// cast to unsigned char first: a negative char is UB in isalnum / tolower
+bool is_palindrome(const std::string&amp; s) {
+    std::size_t l = 0, r = s.length() - 1;   // s is non-empty by constraint
+    while (l &lt; r) {
+        unsigned char cl = s[l], cr = s[r];
+        if (!std::isalnum(cl))      ++l;             // skip left junk
+        else if (!std::isalnum(cr)) --r;             // skip right junk
+        else if (std::tolower(cl) != std::tolower(cr)) return false;
+        else { ++l; --r; }                           // matched, step both
+    }
+    return true;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, no cleaned copy</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>two-pointer compare, passing s[l] straight to isalnum</summary>
+      <pre class="code"><code>while (l &lt; r) {
+    if (!std::isalnum(s[l])) { ++l; continue; }   // s[l] is a plain char
+    if (!std::isalnum(s[r])) { --r; continue; }
+    if (std::tolower(s[l]) != std::tolower(s[r])) return false;
+    ++l; --r;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>s[l] is a signed char on most platforms. When the byte is 0x80 or larger it is negative, and isalnum or tolower with a negative argument that is not EOF is undefined behavior. Cast through unsigned char first.</p></details>
+    </details>
+
+    <details class="pit2"><summary>compare the two ends case-insensitively</summary>
+      <pre class="code"><code>unsigned char cl = s[l], cr = s[r];
+if (cl != std::tolower(cr)) return false;   // only cr lowered</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Only cr is lowered. On "Aa" it compares 'A' (65) against tolower('a') = 'a' (97) and wrongly returns false. Lower both sides, tolower(cl) != tolower(cr).</p></details>
+    </details>
+
+    <details class="pit2"><summary>skip junk with inner while loops</summary>
+      <pre class="code"><code>// alnum and lower cast to unsigned char inside, so chars are safe here
+while (l &lt; r) {
+    while (!alnum(s[l])) ++l;      // no l &lt; r guard
+    while (!alnum(s[r])) --r;      // no l &lt; r guard
+    if (lower(s[l]) != lower(s[r])) return false;
+    ++l; --r;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>On an all-punctuation input like two spaces, the first inner loop walks l past r and reads off the end of the string. Each inner skip needs the l &lt; r guard too.</p></details>
+    </details>
+  </div>
+</section>

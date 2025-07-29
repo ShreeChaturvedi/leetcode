@@ -1,0 +1,68 @@
+<section class="problem" id="p71" data-num="71" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">71</span>
+    <h2>Missing Number</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Bit manipulation</span>
+    <span class="chip" tabindex="0" data-pop="Ask: distinct values, exactly the range 0..n with one gone. Say: xor all indices and all values, equal pairs cancel, the survivor is the answer, O(n) time and O(1) space in one pass, and unlike the sum trick it cannot overflow.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="n == nums.size(), 1 &lt;= n &lt;= 10^4, 0 &lt;= nums[i] &lt;= n, all values distinct.">constraints</span>
+  </header>
+
+  <p class="brief">nums holds n distinct numbers from the range <span class="tip" tabindex="0" data-tip="n+1 candidates for n array slots. The classic slip is forgetting index n itself, since the loop body only reaches n-1.">0 to n inclusive</span>, so exactly one of the n+1 candidates is missing. Return it.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[3,0,1]</code><i>=&gt;</i><code>2</code></span>
+    <span class="ex"><code>[0,1]</code><i>=&gt;</i><code>2</code></span>
+    <span class="ex"><code>[9,6,4,2,3,5,7,0,1]</code><i>=&gt;</i><code>8</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">xor fold</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea"><span class="tip" tabindex="0" data-tip="Sum alternative: n(n+1)/2 minus the array sum gives the same answer, but the product can overflow int on large n. Xor has no ceiling.">Xor</span> every index 0..n with every value, and because <span class="tip" tabindex="0" data-tip="a ^ a = 0 and a ^ 0 = a, and xor is commutative and associative, so equal index/value pairs annihilate in any order.">xor is self-inverse</span> each number appearing as both an index and a value cancels, leaving only the missing one.</p>
+      <div class="board">
+        <div class="anim" data-anim="p71-xor"></div>
+        <pre class="code" data-sync><code>// nums holds n distinct numbers from 0..n, one is missing
+// xor all indices 0..n and all values, equal pairs cancel to 0
+int missing_number(const std::vector&lt;int&gt;&amp; nums) {
+    unsigned int missing = static_cast&lt;unsigned int&gt;(nums.size());   // unsigned int is 32-bit here, seed = index n
+    for (std::size_t i = 0; i &lt; nums.size(); ++i) {
+        missing ^= static_cast&lt;unsigned int&gt;(i);                     // fold in index i
+        missing ^= static_cast&lt;unsigned int&gt;(nums[i]);               // fold in value nums[i]
+    }
+    return static_cast&lt;int&gt;(missing);                                // the lone unpaired survivor
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, xor fold, no overflow</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>xor fold, seeded at zero</summary>
+      <pre class="code"><code>int missing_number(const std::vector&lt;int&gt;&amp; nums) {
+    unsigned int missing = 0;                    // seeds with 0, not n
+    for (std::size_t i = 0; i &lt; nums.size(); ++i) {
+        missing ^= static_cast&lt;unsigned int&gt;(i);
+        missing ^= static_cast&lt;unsigned int&gt;(nums[i]);
+    }
+    return static_cast&lt;int&gt;(missing);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The loop reaches index n-1 at most, so index n is never folded in. The range is 0..n inclusive, n+1 candidates. Seed missing with nums.size(), or xor n in once. As written it returns the true answer xor n.</p></details>
+    </details>
+
+    <details class="pit2"><summary>sum formula, n(n+1)/2 minus the array</summary>
+      <pre class="code"><code>int missing_number(const std::vector&lt;int&gt;&amp; nums) {
+    int n = static_cast&lt;int&gt;(nums.size());
+    int total = n * (n + 1) / 2;               // overflows int once n passes ~46340
+    for (int x : nums) total -= x;
+    return total;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>n * (n + 1) overflows signed int once n passes ~46340, and signed overflow is undefined. The xor fold has no such ceiling. If you take the sum route, accumulate in long long.</p></details>
+    </details>
+  </div>
+</section>

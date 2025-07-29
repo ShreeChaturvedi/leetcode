@@ -1,0 +1,98 @@
+<section class="problem" id="p22" data-num="22" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">22</span>
+    <h2>Remove Nth Node From End of List</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Linked list</span>
+    <span class="chip" tabindex="0" data-pop="Ask: is n always valid (1 to length), singly or doubly linked, may I mutate the nodes. Say: the two-pointer gap method removes it in one pass, O(n) time O(1) space. Counting the length first is also O(n)/O(1) but walks the list twice.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="List length 1 to 30, node values 0 to 100, 1 &lt;= n &lt;= length. n is always valid.">constraints</span>
+  </header>
+
+  <p class="brief">Remove the <span class="tip" tabindex="0" data-tip="n is 1-based from the tail. n = 1 is the last node, n = length is the head.">nth node from the end</span> of a singly linked list and return the head.</p>
+
+  <div class="exs">
+    <span class="ex"><code>1-&gt;2-&gt;3-&gt;4-&gt;5, n=2</code><i>=&gt;</i><code>1-&gt;2-&gt;3-&gt;5</code></span>
+    <span class="ex"><code>[1], n=1</code><i>=&gt;</i><code>[]</code></span>
+    <span class="ex"><code>1-&gt;2, n=2</code><i>=&gt;</i><code>2</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">two passes</button>
+      <button class="seg" role="tab">one pass gap pointers</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Count the length in one walk, then from a dummy head take length minus n steps to reach the node before the target and unlink it.</p>
+      <pre class="code"><code>// struct ListNode { int val; ListNode* next; }; assumed
+// pass one counts the length, pass two stops on the predecessor
+ListNode* remove_nth_from_end(ListNode* head, int n) {
+    std::size_t len = 0;
+    for (ListNode* p = head; p != nullptr; p = p-&gt;next) {
+        ++len;
+    }
+    ListNode dummy{0, head};                 // uniform first-node removal
+    ListNode* before = &amp;dummy;
+    std::size_t stop = len - n;              // predecessor is `stop` hops away
+    for (std::size_t i = 0; i &lt; stop; ++i) {
+        before = before-&gt;next;
+    }
+    before-&gt;next = before-&gt;next-&gt;next;       // splice the target out
+    return dummy.next;                       // real head, not dummy
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">two walks, splice in place</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Send lead n+1 nodes ahead of trail from a dummy head, then advance both together so when lead falls off the end, trail sits on the target's predecessor ready to splice.</p>
+      <div class="board">
+        <div class="anim" data-anim="p22-gap"></div>
+        <pre class="code" data-sync><code>// struct ListNode { int val; ListNode* next; }; assumed
+// lead opens an n+1 gap, then both walk until lead runs off
+ListNode* remove_nth_from_end(ListNode* head, int n) {
+    ListNode dummy{0, head};            // trail starts before head
+    ListNode* lead = &amp;dummy;
+    ListNode* trail = &amp;dummy;
+    for (int i = 0; i &lt;= n; ++i) {
+        lead = lead-&gt;next;              // open the gap, n+1 hops
+    }
+    while (lead != nullptr) {
+        lead = lead-&gt;next;              // both step, gap holds
+        trail = trail-&gt;next;
+    }
+    trail-&gt;next = trail-&gt;next-&gt;next;    // trail is the predecessor
+    return dummy.next;                  // real head, not dummy
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, fixed gap</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>remove nth, no dummy node</summary>
+      <pre class="code"><code>ListNode* before = head;                 // walk starts on head itself
+for (int i = 0; i &lt; static_cast&lt;int&gt;(len) - n - 1; ++i) {
+    before = before-&gt;next;               // reach the predecessor
+}
+before-&gt;next = before-&gt;next-&gt;next;       // splice
+return head;                             // no special case for the head</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The predecessor walk is right for any interior target, but when the target is the head, n equals the length and the step count goes to -1, so before never leaves head. The splice drops the second node and the original head survives. Root the walk at a dummy before head and the first node removes like any other.</p></details>
+    </details>
+
+    <details class="pit2"><summary>gap method, opening the gap</summary>
+      <pre class="code"><code>ListNode* lead  = &amp;dummy;
+ListNode* trail = &amp;dummy;
+for (int i = 0; i &lt; n; ++i) {            // only n hops, not n+1
+    lead = lead-&gt;next;
+}
+while (lead != nullptr) {
+    lead  = lead-&gt;next;
+    trail = trail-&gt;next;
+}
+trail-&gt;next = trail-&gt;next-&gt;next;         // trail sat on the target itself</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Advancing lead only n hops from the dummy leaves trail on the target itself, not its predecessor, so trail-&gt;next skips the node after the target instead. Advance lead n+1 times so trail stops one node short.</p></details>
+    </details>
+  </div>
+</section>

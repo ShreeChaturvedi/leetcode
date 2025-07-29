@@ -1,0 +1,86 @@
+<section class="problem" id="p02" data-num="02" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">02</span>
+    <h2>Valid Anagram</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Arrays &amp; Hashing</span>
+    <span class="chip" tabindex="0" data-pop="Ask: does the alphabet stay lowercase ASCII, since Unicode breaks both a 26-slot table and per-byte counting. Say: sorting both strings is O(n log n) time, a 26-slot count table gets O(n) time, O(1) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 5*10^4 characters each for s and t, lowercase English letters only.">constraints</span>
+  </header>
+
+  <p class="brief">Given strings <code>s</code> and <code>t</code>, return <code>true</code> if <code>t</code> is an <span class="tip" tabindex="0" data-tip="A rearrangement of exactly the same letters: same letters, same counts, any order.">anagram</span> of <code>s</code>, <code>false</code> otherwise.</p>
+
+  <div class="exs">
+    <span class="ex"><code>s="anagram", t="nagaram"</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>s="rat", t="car"</code><i>=&gt;</i><code>false</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">sort both</button>
+      <button class="seg" role="tab">count array</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Anagrams are the same <span class="tip" tabindex="0" data-tip="Sorting maps every anagram class to one canonical string. Unequal lengths already fail the final equality, no explicit size check needed.">multiset</span> of letters, so sorting both and comparing is enough.</p>
+      <pre class="code"><code>// sort copies, keep the caller's strings intact
+// invariant: sorting maps every anagram class to one canonical string
+bool valid_anagram(const std::string&amp; s, const std::string&amp; t) {
+    std::string a = s;
+    std::string b = t;
+    std::sort(a.begin(), a.end());
+    std::sort(b.begin(), b.end());
+    return a == b;
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n log n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">the two copies, sorting caller-owned strings in place drops it to O(1)</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">One 26-slot table serves both strings, <code>++</code> for every letter of <code>s</code> and <code>--</code> for every letter of <code>t</code>, and a leftover past the <span class="tip" tabindex="0" data-tip="Redundant in theory, the slots always sum to s.size() - t.size(), so unequal lengths already leave a nonzero slot. It still buys an O(1) exit, and variants that bail early on a negative count need it.">size gate</span> is the mismatch.</p>
+      <div class="board">
+        <div class="anim" data-anim="p02-counts"></div>
+        <pre class="code" data-sync><code>// one table, s adds and t removes, anagram leaves all 26 slots at zero
+// invariant: counts[i] == occurrences of ('a'+i) in s minus occurrences in t so far
+bool valid_anagram(const std::string&amp; s, const std::string&amp; t) {
+    if (s.size() != t.size()) return false;
+    std::array&lt;int, 26&gt; counts{};
+    for (const char c : s) ++counts[c - 'a'];
+    for (const char c : t) --counts[c - 'a'];
+    for (const int count : counts) {
+        if (count != 0) return false;
+    }
+    return true;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">26 ints regardless of n, the table scales with the alphabet</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>count array, two tables compared for equality</summary>
+      <pre class="code"><code>bool valid_anagram(const std::string&amp; s, const std::string&amp; t) {
+    if (s.size() != t.size()) return false;
+    std::array&lt;int, 26&gt; counts{};
+    std::array&lt;int, 26&gt; count{};
+    for (const char c : s) ++counts[c - 'a'];
+    for (const char c : t) ++counts[c - 'a'];
+    return counts == count;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The <code>t</code> loop increments <code>counts</code>, the <code>s</code> table, one trailing letter away from <code>count</code>, which stays all zero, so every non-empty anagram pair returns false and the compiler never objects. Use one table with <code>++</code> and <code>--</code>, not two near-identical names.</p></details>
+    </details>
+
+    <details class="pit2"><summary>count array, early exit on negative count</summary>
+      <pre class="code"><code>bool valid_anagram(const std::string&amp; s, const std::string&amp; t) {
+    std::array&lt;int, 26&gt; counts{};
+    for (const char c : s) ++counts[c - 'a'];
+    for (const char c : t) {
+        if (--counts[c - 'a'] &lt; 0) return false;
+    }
+    return true;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A shorter <code>t</code> whose letters all appear in <code>s</code> never drives a slot negative, so <code>valid_anagram("ab", "a")</code> wrongly returns true, since the early-negative test only catches surplus letters in <code>t</code>. Keep the size gate, or scan the table for leftovers at the end.</p></details>
+    </details>
+  </div>
+</section>

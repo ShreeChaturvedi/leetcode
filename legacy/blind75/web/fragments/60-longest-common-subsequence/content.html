@@ -1,0 +1,72 @@
+<section class="problem" id="p60" data-num="60" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">60</span>
+    <h2>Longest Common Subsequence</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can either string be empty, do I return the length or the subsequence itself. Say: dp[i+1][j+1] is the LCS length of the two prefixes. Match takes the diagonal + 1, mismatch the larger neighbor. O(m*n) time, O(n) space with a rolling row.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Both strings length 1 to 1000. Characters are lowercase English letters.">constraints</span>
+  </header>
+
+  <p class="brief">Return the length of the longest <span class="tip" tabindex="0" data-tip="Delete zero or more characters without reordering the rest. Unlike a substring, the kept characters need not be adjacent.">subsequence</span> common to text1 and text2, characters shared in the same relative order but not necessarily adjacent.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"abcde", "ace"</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>"abc", "abc"</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>"abc", "def"</code><i>=&gt;</i><code>0</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">2-d table</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Fill a table where dp[i+1][j+1] is the LCS length of text1's first i letters and text2's first j, so each cell either extends a match diagonally or inherits the better of its top and left <span class="tip" tabindex="0" data-tip="Each cell needs only the row above and the cell to its left, so two rows of length n suffice, dropping space to O(n).">neighbors</span>.</p>
+      <div class="board">
+        <div class="anim" data-anim="p60-lcs"></div>
+        <pre class="code" data-sync><code>// dp[i+1][j+1] = LCS length of text1[0..i] and text2[0..j]
+int longest_common_subsequence(const std::string&amp; text1, const std::string&amp; text2) {
+    std::size_t m = text1.size(), n = text2.size();
+    std::vector&lt;std::vector&lt;int&gt;&gt; dp(m + 1, std::vector&lt;int&gt;(n + 1, 0));
+    for (std::size_t i = 0; i &lt; m; ++i) {
+        for (std::size_t j = 0; j &lt; n; ++j) {
+            if (text1[i] == text2[j]) {
+                dp[i + 1][j + 1] = dp[i][j] + 1;              // match: diagonal + 1
+            } else {
+                dp[i + 1][j + 1] = std::max(dp[i][j + 1], dp[i + 1][j]);  // best of up, left
+            }
+        }
+    }
+    return dp[m][n];                                          // whole strings, corner
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(m*n)</b></span><span>Space <b>O(m*n)</b></span><span class="cxnote">O(n) with a rolling row</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>match the current cell's letters</summary>
+      <pre class="code"><code>if (text1[i + 1] == text2[j + 1]) {          // compare the letters
+    dp[i + 1][j + 1] = dp[i][j] + 1;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Cell dp[i+1][j+1] stands for text1[i] and text2[j], shifted one back from the cell index. text1[i+1] reads the next letter and runs one past the end on the last row. Compare text1[i] to text2[j].</p></details>
+    </details>
+
+    <details class="pit2"><summary>the mismatch branch</summary>
+      <pre class="code"><code>if (text1[i] == text2[j])
+    dp[i + 1][j + 1] = dp[i][j] + 1;
+else
+    dp[i + 1][j + 1] = 0;                     // mismatch, start the run over</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Resetting to 0 computes the longest common substring, the contiguous run. A subsequence may skip characters, so a mismatch inherits max(dp[i][j+1], dp[i+1][j]) and never drops to 0.</p></details>
+    </details>
+
+    <details class="pit2"><summary>read off the answer</summary>
+      <pre class="code"><code>return dp[m - 1][n - 1];    // bottom-right of the table
+</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The table is (m+1) by (n+1), so the full-string answer lives at dp[m][n]. dp[m-1][n-1] drops the last letter of each string. Return dp[m][n].</p></details>
+    </details>
+  </div>
+</section>

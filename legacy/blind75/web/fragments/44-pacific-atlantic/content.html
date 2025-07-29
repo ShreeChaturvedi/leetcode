@@ -1,0 +1,81 @@
+<section class="problem" id="p44" data-num="44" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">44</span>
+    <h2>Pacific Atlantic Water Flow</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Graphs</span>
+    <span class="chip" tabindex="0" data-pop="Ask: does water flow between equal-height neighbors (yes). Say: reverse it. DFS or BFS inward from each ocean edge, climbing only to equal-or-higher cells, then intersect the two reach sets. O(m*n) time and space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Grid m and n each 1 to 200. Heights 0 to 100000. Water flows 4-directionally to a neighbor of equal or lower height. Pacific touches the top and left edges, Atlantic the bottom and right.">constraints</span>
+  </header>
+
+  <p class="brief">Water flows from a cell to a <span class="tip" tabindex="0" data-tip="Up, down, left, or right. No diagonals.">4-directional</span> neighbor of equal or lower height. The Pacific laps the top and left edges, the Atlantic the bottom and right. Return every cell that can drain to both oceans.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[[1]]</code><i>=&gt;</i><code>[[0,0]]</code></span>
+    <span class="ex"><code>[[1,2],[4,3]]</code><i>=&gt;</i><code>[[0,1],[1,0],[1,1]]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">climb from both oceans</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Instead of tracing flow downhill from every cell, flood inward from each ocean edge to <span class="tip" tabindex="0" data-tip="If a neighbor is at least as high, water runs from it down into this cell, so that neighbor also reaches the ocean. Equal heights count, so the test is >=.">equal-or-higher neighbors</span>, and the answer is the cells both floods reach.</p>
+      <div class="board">
+        <div class="anim" data-anim="p44-oceans"></div>
+        <pre class="code" data-sync><code>// water climbs from an ocean cell to a neighbor only if that neighbor is &gt;= as high
+void climb(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; h, std::vector&lt;std::vector&lt;bool&gt;&gt;&amp; seen,
+           std::size_t r, std::size_t c) {
+    seen[r][c] = true;                                       // this cell drains to the ocean
+    if (r + 1 &lt; h.size()    &amp;&amp; !seen[r + 1][c] &amp;&amp; h[r + 1][c] &gt;= h[r][c]) climb(h, seen, r + 1, c);
+    if (r &gt; 0               &amp;&amp; !seen[r - 1][c] &amp;&amp; h[r - 1][c] &gt;= h[r][c]) climb(h, seen, r - 1, c);
+    if (c + 1 &lt; h[0].size() &amp;&amp; !seen[r][c + 1] &amp;&amp; h[r][c + 1] &gt;= h[r][c]) climb(h, seen, r, c + 1);
+    if (c &gt; 0               &amp;&amp; !seen[r][c - 1] &amp;&amp; h[r][c - 1] &gt;= h[r][c]) climb(h, seen, r, c - 1);
+}
+
+std::vector&lt;std::pair&lt;std::size_t, std::size_t&gt;&gt;
+pacific_atlantic(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; h) {
+    std::size_t m = h.size(), n = h[0].size();
+    std::vector&lt;std::vector&lt;bool&gt;&gt; pac(m, std::vector&lt;bool&gt;(n));
+    std::vector&lt;std::vector&lt;bool&gt;&gt; atl(m, std::vector&lt;bool&gt;(n));
+    for (std::size_t r = 0; r &lt; m; ++r) { climb(h, pac, r, 0); climb(h, atl, r, n - 1); }
+    for (std::size_t c = 0; c &lt; n; ++c) { climb(h, pac, 0, c); climb(h, atl, m - 1, c); }
+    std::vector&lt;std::pair&lt;std::size_t, std::size_t&gt;&gt; both;
+    for (std::size_t r = 0; r &lt; m; ++r)
+        for (std::size_t c = 0; c &lt; n; ++c)
+            if (pac[r][c] &amp;&amp; atl[r][c]) both.push_back({r, c});
+    return both;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(m*n)</b></span><span>Space <b>O(m*n)</b></span><span class="cxnote">each cell visited twice, once per ocean</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>flow downhill from every cell</summary>
+      <pre class="code"><code>// for every cell, DFS downhill and check if it reaches an ocean
+for (std::size_t r = 0; r &lt; m; ++r)
+    for (std::size_t c = 0; c &lt; n; ++c)
+        if (drains_to(pacific, r, c) &amp;&amp; drains_to(atlantic, r, c))
+            both.push_back({r, c});</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Each of the m*n cells launches its own flood, so the walk is O(m*n) work done m*n times, O(m^2 * n^2). Invert it. Flood once inward from each ocean and every cell is touched a constant number of times, O(m*n).</p></details>
+    </details>
+
+    <details class="pit2"><summary>the climb condition</summary>
+      <pre class="code"><code>if (r + 1 &lt; h.size() &amp;&amp; !seen[r + 1][c] &amp;&amp; h[r + 1][c] &gt; h[r][c])
+    climb(h, seen, r + 1, c);   // step only to a strictly higher neighbor</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Water flows between equal-height cells too, so the climb must accept a neighbor at the same height. With &gt; a flat plateau blocks the flood and cells that really drain to the sea get dropped. Use &gt;=.</p></details>
+    </details>
+
+    <details class="pit2"><summary>seed the ocean edges</summary>
+      <pre class="code"><code>climb(h, pac, 0, 0);           // top-left corner
+climb(h, pac, 0, n - 1);       // top-right corner
+climb(h, atl, m - 1, 0);       // bottom-left corner
+climb(h, atl, m - 1, n - 1);   // bottom-right corner</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Only the four corners get seeded, so most of the top row, left column, and the other two edges never start a flood. Seed every cell along each ocean's two full edges, not just the corners.</p></details>
+    </details>
+  </div>
+</section>

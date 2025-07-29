@@ -1,0 +1,81 @@
+<section class="problem" id="p70" data-num="70" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">70</span>
+    <h2>Reverse Bits</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Bit manipulation</span>
+    <span class="chip" tabindex="0" data-pop="Ask: exactly 32 bits, unsigned, does byte order matter. Say: loop 32 times, shift result left, or in n's low bit, shift n right, so the low bit lands high. O(1) time and space. unsigned int so the right shift pulls in zeros, not sign bits.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Input is one 32-bit unsigned integer. Follow-up: if it is called many times, precompute a table of reversed bytes and stitch four lookups.">constraints</span>
+  </header>
+
+  <p class="brief">Reverse all 32 bits of an unsigned integer so bit 0 lands at bit 31, bit 1 at bit 30, on down. Peel n's <span class="tip" tabindex="0" data-tip="n &amp; 1 reads the lowest bit. n &gt;&gt;= 1 drops it and exposes the next one.">low bit</span> each round and push it into the result from the left.</p>
+
+  <div class="exs">
+    <span class="ex"><code>43261596</code><i>=&gt;</i><code>964176192</code></span>
+    <span class="ex"><code>4294967293</code><i>=&gt;</i><code>3221225471</code></span>
+    <span class="ex"><code>1</code><i>=&gt;</i><code>2147483648</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">32 shifts</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Loop exactly 32 times, and each round shift the result left to open a fresh low slot, or in n's current low bit, then shift n right to expose the next bit, so n's lowest bit rides all the way up into the highest slot.</p>
+      <div class="board">
+        <div class="anim" data-anim="p70-rev"></div>
+        <pre class="code" data-sync><code>// unsigned int is 32 bits wide on this platform, 32 shifts, no "stop at 0"
+// reverse n's bits, low bit first so it lands in the high slot
+unsigned int reverse_bits(unsigned int n) {
+    unsigned int result = 0;
+    for (int i = 0; i &lt; 32; ++i) {
+        result &lt;&lt;= 1;          // open the low slot
+        result |= n &amp; 1;       // drop in n's low bit
+        n &gt;&gt;= 1;               // peel that bit off n
+    }
+    return result;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(1)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">32 fixed shifts, constant work</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>loop until n hits zero</summary>
+      <pre class="code"><code>unsigned int result = 0;
+while (n != 0) {              // stops at the first all-zero tail
+    result &lt;&lt;= 1;
+    result |= n &amp; 1;
+    n &gt;&gt;= 1;
+}
+return result;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When n's high bits are zero, n reaches 0 early and the loop quits, but those empty slots still owe shifts. Reversing 1 this way returns 1 when the answer is 2147483648. Loop a fixed 32 times, never until n is empty.</p></details>
+    </details>
+
+    <details class="pit2"><summary>reverse a signed int</summary>
+      <pre class="code"><code>int reverse_bits(int n) {          // signed
+    int result = 0;
+    for (int i = 0; i &lt; 32; ++i) {
+        result &lt;&lt;= 1;
+        result |= n &amp; 1;
+        n &gt;&gt;= 1;               // arithmetic shift drags the sign bit
+    }
+    return result;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A signed right shift is arithmetic, it copies the sign bit down, so a negative n never drains to 0 and a loop that waits for n == 0 spins forever. Even at a fixed 32 count result stays signed, so a reversal with the top bit set returns negative. Reversing 3 gives -1073741824 instead of 3221225472. Take n and result unsigned.</p></details>
+    </details>
+
+    <details class="pit2"><summary>or the bit in, then shift</summary>
+      <pre class="code"><code>for (int i = 0; i &lt; 32; ++i) {
+    result |= n &amp; 1;          // or first...
+    result &lt;&lt;= 1;             // ...then shift
+    n &gt;&gt;= 1;
+}
+return result;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Shifting after the or moves every placed bit one extra time, including the last, so the whole answer comes out shifted left by one, doubled, with the top bit dropped and a 0 stuck in the low slot. Shift first to open the slot, then or the bit in.</p></details>
+    </details>
+  </div>
+</section>

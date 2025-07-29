@@ -1,0 +1,78 @@
+<section class="problem" id="p52" data-num="52" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">52</span>
+    <h2>Longest Palindromic Substring</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: return the substring or just its length, are ties fine to break arbitrarily, is the input plain ASCII. Say: every palindrome has a center, so expand around all 2n-1 of them, pushing both ends out while they match. O(n^2) time, O(1) space. Manacher is O(n) but rarely expected.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 1000 characters, letters and digits only. A valid answer always exists, since any single character is a palindrome.">constraints</span>
+  </header>
+
+  <p class="brief">Return the longest <span class="tip" tabindex="0" data-tip="Reads the same left to right as right to left, like aba or bb.">palindromic</span> substring of s. Any longest one is fine when several tie.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"babad"</code><i>=&gt;</i><code>"bab"</code></span>
+    <span class="ex"><code>"cbbd"</code><i>=&gt;</i><code>"bb"</code></span>
+    <span class="ex"><code>"a"</code><i>=&gt;</i><code>"a"</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">expand around center</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Every palindrome has a center, so try all 2n-1 of them, a character for odd lengths and a gap for even, and push both ends outward while they match.</p>
+      <div class="board">
+        <div class="anim" data-anim="p52-expand"></div>
+        <pre class="code" data-sync><code>// try every one of the 2n-1 centers, expand while the ends match
+// the while overshoots by one, so the palindrome is [l + 1, r - 1]
+std::string longest_palindrome(const std::string&amp; s) {
+    int n = static_cast&lt;int&gt;(s.size());
+    int best_l = 0, best_r = 0;             // widest window so far, inclusive
+    for (int c = 0; c &lt; 2 * n - 1; ++c) {
+        int l = c / 2;
+        int r = l + (c &amp; 1);                // c odd: l, r straddle a gap
+        while (l &gt;= 0 &amp;&amp; r &lt; n &amp;&amp; s[l] == s[r]) {
+            --l;
+            ++r;
+        }
+        ++l;                                // undo the overshoot
+        --r;                                // palindrome is now [l, r]
+        if (r - l &gt; best_r - best_l) {
+            best_l = l;
+            best_r = r;
+        }
+    }
+    return s.substr(best_l, best_r - best_l + 1);
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n<sup>2</sup>)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">2n-1 centers, each expands O(n)</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>expand from single-char centers</summary>
+      <pre class="code"><code>for (int c = 0; c &lt; n; ++c) {   // one center per character
+    int l = c, r = c;
+    while (l &gt;= 0 &amp;&amp; r &lt; n &amp;&amp; s[l] == s[r]) {
+        --l;
+        ++r;
+    }
+    update_best(l + 1, r - 1);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>This only ever tries odd lengths. Even palindromes like bb or abba have their center between two characters, so you also need the gap-centers l = c, r = c + 1. On abba this returns a single letter.</p></details>
+    </details>
+
+    <details class="pit2"><summary>read the window straight off the loop</summary>
+      <pre class="code"><code>while (l &gt;= 0 &amp;&amp; r &lt; n &amp;&amp; s[l] == s[r]) {
+    --l;
+    ++r;
+}
+int len = r - l + 1;   // claim: window is [l, r]</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The while stops one step after the ends stop matching, so l and r have each overshot by one. The real palindrome is [l + 1, r - 1], length r - l - 1. Using r - l + 1 is two too wide and reads past the ends.</p></details>
+    </details>
+  </div>
+</section>

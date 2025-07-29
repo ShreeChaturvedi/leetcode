@@ -1,0 +1,79 @@
+<section class="problem" id="p14" data-num="14" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">14</span>
+    <h2>Longest Repeating Character Replacement</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Sliding window</span>
+    <span class="chip" tabindex="0" data-pop="Ask: uppercase only? may I replace to any letter, not just the majority (yes)? is k within the length? Say: one window that only grows, valid when windowLen minus the most frequent letter's count is at most k, O(n) time, O(26) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 &lt;= s.length &lt;= 100000, s is uppercase English letters A-Z, 0 &lt;= k &lt;= s.length.">constraints</span>
+  </header>
+
+  <p class="brief">You may replace at most <code>k</code> characters of <code>s</code> with any uppercase letter. Return the length of the longest substring that becomes <span class="tip" tabindex="0" data-tip="After the replacements every character in that substring is the same letter.">one repeating letter</span>.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"ABAB", 2</code><i>=&gt;</i><code>4</code></span>
+    <span class="ex"><code>"AABABBA", 1</code><i>=&gt;</i><code>4</code></span>
+    <span class="ex"><code>"AAAA", 0</code><i>=&gt;</i><code>4</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">window that never shrinks</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Grow one window rightward tracking the <span class="tip" tabindex="0" data-tip="maxFreq: the highest count any single letter reaches inside the window. windowLen minus maxFreq is how many letters you would have to replace.">most frequent letter's count</span>, and when the window would need more than k replacements slide the left edge by one, so the window never shrinks below the best size it has earned.</p>
+      <div class="board">
+        <div class="anim" data-anim="p14-replace"></div>
+        <pre class="code" data-sync><code>// count[c] = occurrences of letter c in the current window
+// window is valid iff windowLen - maxFreq &lt;= k: keep the top letter, replace the rest
+int char_replacement(const std::string&amp; s, int k) {
+    std::array&lt;int, 26&gt; count{};
+    int left = 0, maxFreq = 0, result = 0;
+    int n = static_cast&lt;int&gt;(s.size());
+    for (int right = 0; right &lt; n; ++right) {
+        maxFreq = std::max(maxFreq, ++count[s[right] - 'A']);   // the record only rises, never falls
+        if ((right - left + 1) - maxFreq &gt; k) {                // too many to replace, slide left by one
+            --count[s[left] - 'A'];
+            ++left;
+        }
+        result = std::max(result, right - left + 1);            // window never shrinks, result is monotone
+    }
+    return result;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(26)</b></span><span class="cxnote">right visits each index once, left only advances, the 26-slot count table is constant</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>shrink the window until it is valid again</summary>
+      <pre class="code"><code>maxFreq = std::max(maxFreq, ++count[s[right] - 'A']);
+while ((right - left + 1) - maxFreq &gt; k) {   // shrink until valid again
+    --count[s[left] - 'A'];
+    ++left;
+}
+result = std::max(result, right - left + 1);</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>No bug, and no slower. maxFreq only rises, so one new char leaves the window at most one over budget, and this while runs at most once, doing exactly what the if does. You never shrink more than a single step, so the window size stays monotone and result stays maximal for free. The if says that outright.</p></details>
+    </details>
+
+    <details class="pit2"><summary>lower maxFreq when the window shrinks</summary>
+      <pre class="code"><code>if ((right - left + 1) - maxFreq &gt; k) {
+    --count[s[left] - 'A'];
+    --maxFreq;                    // the window shrank, drop the record too
+    ++left;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Unnecessary, and it misreads the invariant. A stale, too-high maxFreq is harmless: it can only pin the window at a size the string already reached, it can never inflate the answer past a real window. Leave maxFreq alone, it just holds the record.</p></details>
+    </details>
+
+    <details class="pit2"><summary>the validity check</summary>
+      <pre class="code"><code>if (maxFreq - (right - left + 1) &gt; k) {   // replacements needed exceed k
+    --count[s[left] - 'A'];
+    ++left;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>windowLen - maxFreq is the number of letters to replace, always non-negative. Flipped to maxFreq - windowLen it is zero or negative, never exceeds k, so the window never slides and grows to the whole string, returning n. The subtraction order encodes which letters you keep.</p></details>
+    </details>
+  </div>
+</section>

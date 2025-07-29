@@ -1,0 +1,87 @@
+<section class="problem" id="p18" data-num="18" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">18</span>
+    <h2>Reverse Linked List</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Linked list</span>
+    <span class="chip" tabindex="0" data-pop="Ask: singly or doubly linked, may I mutate the nodes in place. Say: iterative three-pointer walk is O(n) time, O(1) space, one pass. Recursion is O(n) time but O(n) stack, so I default to the loop.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 0 to 5000, node values -5000 to 5000.">constraints</span>
+  </header>
+
+  <p class="brief">Reverse a singly linked list and return the new head. <span class="tip" tabindex="0" data-tip="Rewire the existing next pointers. Allocate no new nodes.">In place</span>, no extra list.</p>
+
+  <div class="exs">
+    <span class="ex"><code>1-&gt;2-&gt;3-&gt;4-&gt;5</code><i>=&gt;</i><code>5-&gt;4-&gt;3-&gt;2-&gt;1</code></span>
+    <span class="ex"><code>1-&gt;2</code><i>=&gt;</i><code>2-&gt;1</code></span>
+    <span class="ex"><code>[]</code><i>=&gt;</i><code>[]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">three pointers</button>
+      <button class="seg" role="tab">recursive</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Walk the list once, and at each node save its successor, flip that next pointer to the node behind, then step both pointers forward.</p>
+      <div class="board">
+        <div class="anim" data-anim="p18-iter"></div>
+        <pre class="code" data-sync><code>// struct ListNode { int val; ListNode* next; }; assumed
+// walk once, flip each next pointer to point backward
+ListNode* reverse_list(ListNode* head) {
+    ListNode* prev = nullptr;
+    ListNode* cur = head;
+    while (cur != nullptr) {
+        ListNode* next = cur-&gt;next;    // save before rewiring
+        cur-&gt;next = prev;              // flip the link
+        prev = cur;                    // advance prev
+        cur = next;                    // advance cur
+    }
+    return prev;                       // new head
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, three pointers</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Reverse everything after head, then make head's successor point back at head and cut head loose as the new tail.</p>
+      <pre class="code"><code>// struct ListNode { int val; ListNode* next; }; assumed
+// reverse the rest, then hook head onto its new tail
+ListNode* reverse_list(ListNode* head) {
+    if (head == nullptr || head-&gt;next == nullptr) {
+        return head;               // empty or single node
+    }
+    ListNode* new_head = reverse_list(head-&gt;next);
+    head-&gt;next-&gt;next = head;       // successor points back at head
+    head-&gt;next = nullptr;          // head becomes the new tail
+    return new_head;               // deepest node, unchanged up the stack
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">n stack frames</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>three-pointer reverse loop</summary>
+      <pre class="code"><code>while (cur != nullptr) {
+    cur-&gt;next = prev;              // flip first...
+    ListNode* next = cur-&gt;next;    // ...then save
+    prev = cur;
+    cur = next;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>cur-&gt;next is overwritten to prev before next reads it, so next holds prev and the loop quits after one step. Save next before the flip.</p></details>
+    </details>
+
+    <details class="pit2"><summary>three-pointer reverse, loop then return</summary>
+      <pre class="code"><code>while (cur != nullptr) {
+    ListNode* next = cur-&gt;next;
+    cur-&gt;next = prev;
+    prev = cur;
+    cur = next;
+}
+return cur;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The loop exits with cur null, so this returns an empty list. prev holds the last node visited, the new head, so return prev.</p></details>
+    </details>
+  </div>
+</section>

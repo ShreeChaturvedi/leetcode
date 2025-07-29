@@ -1,0 +1,83 @@
+<section class="problem" id="p21" data-num="21" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">21</span>
+    <h2>Reorder List</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Linked list</span>
+    <span class="chip" tabindex="0" data-pop="Ask: may I mutate the nodes in place, or must I copy. Is it singly linked. Say: split at the middle with slow and fast, reverse the back half, then zip the two halves. One pass per phase, O(n) time, O(1) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 1 to 50000, node values 0 to 1000, singly linked.">constraints</span>
+  </header>
+
+  <p class="brief">Rearrange L0-&gt;L1-&gt;...-&gt;Ln into L0-&gt;Ln-&gt;L1-&gt;Ln-1-&gt;... by rewiring the existing nodes <span class="tip" tabindex="0" data-tip="Reuse the same nodes, only their next pointers change. Allocate nothing.">in place</span>. Mutate the list, return nothing.</p>
+
+  <div class="exs">
+    <span class="ex"><code>1-&gt;2-&gt;3-&gt;4-&gt;5</code><i>=&gt;</i><code>1-&gt;5-&gt;2-&gt;4-&gt;3</code></span>
+    <span class="ex"><code>1-&gt;2-&gt;3-&gt;4</code><i>=&gt;</i><code>1-&gt;4-&gt;2-&gt;3</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">split, reverse, zipper</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Find the middle with slow and fast pointers, reverse the back half, then zip the front and reversed back together one node at a time.</p>
+      <div class="board">
+        <div class="anim" data-anim="p21-reorder"></div>
+        <pre class="code" data-sync><code>// struct ListNode { int val; ListNode* next; }; assumed
+// split at the middle, reverse the back half, zip the halves
+void reorder_list(ListNode* head) {
+    if (head == nullptr || head-&gt;next == nullptr) return;
+    ListNode* slow = head;              // phase 1: find the middle
+    ListNode* fast = head;
+    while (fast-&gt;next != nullptr &amp;&amp; fast-&gt;next-&gt;next != nullptr) {
+        slow = slow-&gt;next;              // slow advances one
+        fast = fast-&gt;next-&gt;next;        // fast advances two
+    }
+    ListNode* second = slow-&gt;next;      // phase 2: reverse back half
+    slow-&gt;next = nullptr;               // terminate the front half
+    ListNode* prev = nullptr;
+    while (second != nullptr) {
+        ListNode* next = second-&gt;next;  // save before rewiring
+        second-&gt;next = prev;            // flip the link
+        prev = second;                  // advance prev
+        second = next;                  // advance second
+    }
+    ListNode* first = head;             // phase 3: zipper the halves
+    while (prev != nullptr) {
+        ListNode* fnext = first-&gt;next;  // save both successors
+        ListNode* snext = prev-&gt;next;
+        first-&gt;next = prev;             // front node -> back node
+        prev-&gt;next = fnext;             // back node -> next front
+        first = fnext;                  // advance first
+        prev = snext;                   // advance prev
+    }
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass per phase</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>split without a terminator</summary>
+      <pre class="code"><code>ListNode* second = slow-&gt;next;
+// slow-&gt;next = nullptr; omitted
+// reverse `second`, then zip `head` with it</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The front tail slow still points into the back half. After the zipper the links close on themselves and the list holds a cycle. Set slow-&gt;next = nullptr before reversing.</p></details>
+    </details>
+
+    <details class="pit2"><summary>zipper, save order</summary>
+      <pre class="code"><code>while (prev != nullptr) {
+    ListNode* snext = prev-&gt;next;
+    first-&gt;next = prev;             // rewire first...
+    ListNode* fnext = first-&gt;next;  // ...then read: fnext == prev
+    prev-&gt;next = fnext;
+    first = fnext;
+    prev = snext;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>first-&gt;next is overwritten to prev, then fnext reads that same field, so fnext holds prev, not first's real successor. The node points at itself and the front tail is lost. Save both successors before any rewire.</p></details>
+    </details>
+  </div>
+</section>

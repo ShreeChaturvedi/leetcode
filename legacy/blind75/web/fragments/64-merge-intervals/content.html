@@ -1,0 +1,78 @@
+<section class="problem" id="p64" data-num="64" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">64</span>
+    <h2>Merge Intervals</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Intervals</span>
+    <span class="chip" tabindex="0" data-pop="Ask: may I sort in place, and do touching intervals ([1,4],[4,5]) count as overlapping. Say: sort by start dominates at O(n log n), the sweep is one O(n) pass, output space O(n).">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 10000 intervals, each [start, end] with 0 &lt;= start &lt;= end &lt;= 10000.">constraints</span>
+  </header>
+
+  <p class="brief">Given intervals as <code>[start, end]</code> pairs, merge every <span class="tip" tabindex="0" data-tip="Two intervals overlap when one starts at or before the other ends. Touching endpoints like [1,4] and [4,5] count as overlapping here.">overlapping</span> pair and return the disjoint set covering the same points.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[[1,3],[2,6],[8,10],[15,18]]</code><i>=&gt;</i><code>[[1,6],[8,10],[15,18]]</code></span>
+    <span class="ex"><code>[[1,4],[4,5]]</code><i>=&gt;</i><code>[[1,5]]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">sort by start + sweep</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Sort by start so overlaps become adjacent, then sweep once, extending the last kept interval whenever the next start falls within it and opening a new interval otherwise.</p>
+      <div class="board">
+        <div class="anim" data-anim="p64-merge"></div>
+        <pre class="code" data-sync><code>// sort by start, then sweep the sorted intervals left to right
+// invariant: merged holds disjoint intervals covering all seen so far
+std::vector&lt;std::vector&lt;int&gt;&gt; merge(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; intervals) {
+    std::sort(intervals.begin(), intervals.end());
+    std::vector&lt;std::vector&lt;int&gt;&gt; merged;
+    for (const auto&amp; iv : intervals) {
+        if (merged.empty() || merged.back()[1] &lt; iv[0]) {
+            merged.push_back(iv);              // gap, open a new run
+        } else {
+            merged.back()[1] = std::max(merged.back()[1], iv[1]);
+        }
+    }
+    return merged;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n log n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">sort dominates, the sweep is one linear pass</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>sweep the intervals without sorting first</summary>
+      <pre class="code"><code>std::vector&lt;std::vector&lt;int&gt;&gt; merged;
+for (const auto&amp; iv : intervals) {           // intervals never sorted
+    if (merged.empty() || merged.back()[1] &lt; iv[0])
+        merged.push_back(iv);
+    else
+        merged.back()[1] = std::max(merged.back()[1], iv[1]);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The whole invariant rests on sorted starts, so the current start never precedes an earlier kept run. On unsorted [[8,10],[1,3],[2,6],...] the first bar [8,10] wrongly swallows [1,3] and [2,6]. Sort first.</p></details>
+    </details>
+
+    <details class="pit2"><summary>compare the next start against the previous interval</summary>
+      <pre class="code"><code>for (std::size_t i = 1; i &lt; intervals.size(); ++i) {
+    if (intervals[i][0] &lt;= intervals[i - 1][1])          // raw previous end
+        merged.back()[1] = std::max(merged.back()[1], intervals[i][1]);
+    else
+        merged.push_back(intervals[i]);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>intervals[i-1][1] is the raw previous end, not the merged run's end. After [1,5] absorbs [2,3], the next [4,8] is compared to 3 instead of 5 and wrongly starts a new interval. Compare against merged.back()[1].</p></details>
+    </details>
+
+    <details class="pit2"><summary>extend by taking the new interval's end</summary>
+      <pre class="code"><code>if (merged.back()[1] &lt; iv[0])
+    merged.push_back(iv);
+else
+    merged.back()[1] = iv[1];        // just take the new end</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A nested interval like [2,3] inside [1,5] sets the end to 3 and shrinks the run to [1,3]. The end can only grow, so it must be max(merged.back()[1], iv[1]).</p></details>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,111 @@
+<section class="problem" id="p31" data-num="31" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">31</span>
+    <h2>Validate Binary Search Tree</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: duplicates allowed, strict ordering. Say: bounds DFS carrying each node's open interval is O(n) time, O(h) stack for height h. Inorder with a prev pointer costs the same. I default to bounds DFS.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 1 to 10^4. Node values -2^31 to 2^31 - 1, so int min and max sentinels are unsafe.">constraints</span>
+  </header>
+
+  <p class="brief">Is this binary tree a valid <span class="tip" tabindex="0" data-tip="Every node exceeds all values in its left subtree and is below all values in its right subtree. Strict, so equal keys fail.">BST</span>? The rule spans whole subtrees, not just parent and child.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[2,1,3]</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>[5,4,6,null,null,3,7]</code><i>=&gt;</i><code>false</code></span>
+    <span class="ex"><code>[1,1]</code><i>=&gt;</i><code>false</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">bounds dfs</button>
+      <button class="seg" role="tab">inorder strictly increasing</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Give every node an open interval it must fall inside, tightening the ceiling when you step left and lifting the floor when you step right.</p>
+      <div class="board">
+        <div class="anim" data-anim="p31-bounds"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// each node must fall strictly inside (lo, hi), bounds carried as ancestor nodes
+bool valid(TreeNode* node, TreeNode* lo, TreeNode* hi) {
+    if (node == nullptr) {
+        return true;                       // empty subtree is a valid BST
+    }
+    if (lo != nullptr &amp;&amp; node-&gt;val &lt;= lo-&gt;val) {
+        return false;                      // fails its lower bound
+    }
+    if (hi != nullptr &amp;&amp; node-&gt;val &gt;= hi-&gt;val) {
+        return false;                      // fails its upper bound
+    }
+    return valid(node-&gt;left, lo, node)      // left child inherits node as upper bound
+        &amp;&amp; valid(node-&gt;right, node, hi);    // right child inherits node as lower bound
+}
+bool is_valid_bst(TreeNode* root) {
+    return valid(root, nullptr, nullptr);  // the root has no bounds
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(h)</b></span><span class="cxnote">h stack frames, height of the tree</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">An inorder walk of a real BST hands back strictly increasing values, so keep the previously visited node and fail the moment a value does not exceed it.</p>
+      <pre class="code"><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// inorder visits a BST in increasing order, so remember the previous node
+bool inorder(TreeNode* node, TreeNode*&amp; prev) {
+    if (node == nullptr) {
+        return true;
+    }
+    if (!inorder(node-&gt;left, prev)) {
+        return false;               // a violation already surfaced on the left
+    }
+    if (prev != nullptr &amp;&amp; node-&gt;val &lt;= prev-&gt;val) {
+        return false;               // not strictly greater than the last node seen
+    }
+    prev = node;                    // this node becomes the previous
+    return inorder(node-&gt;right, prev);
+}
+bool is_valid_bst(TreeNode* root) {
+    TreeNode* prev = nullptr;
+    return inorder(root, prev);
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(h)</b></span><span class="cxnote">recursion stack, height h</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>compare each node against its own two children</summary>
+      <pre class="code"><code>bool valid(TreeNode* node) {
+    if (node == nullptr) return true;
+    if (node-&gt;left &amp;&amp; node-&gt;left-&gt;val &gt;= node-&gt;val) return false;
+    if (node-&gt;right &amp;&amp; node-&gt;right-&gt;val &lt;= node-&gt;val) return false;
+    return valid(node-&gt;left) &amp;&amp; valid(node-&gt;right);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>This only pits a node against its immediate children. On [5,4,6,null,null,3,7] node 3 sits under 6 and 3 &lt; 6 passes, but node 3 also lives in node 5's right subtree and must exceed 5. No ancestor bound is ever carried down, so it wrongly returns true.</p></details>
+    </details>
+
+    <details class="pit2"><summary>int bounds seeded with INT_MIN and INT_MAX</summary>
+      <pre class="code"><code>bool valid(TreeNode* node, int lo, int hi) {
+    if (node == nullptr) return true;
+    if (node-&gt;val &lt;= lo || node-&gt;val &gt;= hi) return false;
+    return valid(node-&gt;left, lo, node-&gt;val)
+        &amp;&amp; valid(node-&gt;right, node-&gt;val, hi);
+}
+// entry: valid(root, INT_MIN, INT_MAX)</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A node holding INT_MIN fails node-&gt;val &lt;= lo on the first compare, since lo starts at INT_MIN. No sentinel is wider than the value range. Carry bounds as ancestor node pointers, where absent means nullptr, and the boundary case is gone.</p></details>
+    </details>
+
+    <details class="pit2"><summary>strict BST, bounds compared with &lt; and &gt;</summary>
+      <pre class="code"><code>bool valid(TreeNode* node, TreeNode* lo, TreeNode* hi) {
+    if (node == nullptr) return true;
+    if (lo &amp;&amp; node-&gt;val &lt; lo-&gt;val) return false;   // should be &lt;=
+    if (hi &amp;&amp; node-&gt;val &gt; hi-&gt;val) return false;   // should be &gt;=
+    return valid(node-&gt;left, lo, node)
+        &amp;&amp; valid(node-&gt;right, node, hi);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>&lt; and &gt; let a node equal to its bound slip through. On [1,1] the left child 1 equals the root and should fail, but 1 &gt; 1 is false so it passes. A strict BST needs &lt;= and &gt;=, equal keys are not allowed.</p></details>
+    </details>
+  </div>
+</section>

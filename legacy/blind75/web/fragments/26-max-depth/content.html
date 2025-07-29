@@ -1,0 +1,99 @@
+<section class="problem" id="p26" data-num="26" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">26</span>
+    <h2>Maximum Depth of Binary Tree</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: is it a plain binary tree not a BST, can it be empty, how deep can it get. Say: recursion is O(n) time and O(h) stack for height h, level-order BFS is O(n) time and O(n) for the queue. I default to the two-line recursion.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 0 to 10000, node values -100 to 100.">constraints</span>
+  </header>
+
+  <p class="brief">Return the maximum <span class="tip" tabindex="0" data-tip="Depth counts nodes on the path, not edges. A single node has depth 1, an empty tree 0.">depth</span> of a binary tree, the node count on the longest path from the root down to the farthest leaf.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[3,9,20,null,null,15,7]</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>[1,null,2]</code><i>=&gt;</i><code>2</code></span>
+    <span class="ex"><code>[]</code><i>=&gt;</i><code>0</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">recursive</button>
+      <button class="seg" role="tab">level count bfs</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">A node's depth is 1 for itself plus the depth of its deeper subtree, and an empty subtree contributes 0.</p>
+      <div class="board">
+        <div class="anim" data-anim="p26-depth"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// depth = 1 self + the deeper of the two subtrees
+int max_depth(TreeNode* root) {
+    if (root == nullptr) {
+        return 0;                        // empty subtree adds no depth
+    }
+    int left = max_depth(root-&gt;left);    // depth of the left subtree
+    int right = max_depth(root-&gt;right);  // depth of the right subtree
+    return 1 + std::max(left, right);    // this node plus the deeper side
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(h)</b></span><span class="cxnote">h stack frames, height of the tree</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Walk the tree level by level with a queue, draining one full layer per loop, and count how many layers it takes to empty the queue.</p>
+      <pre class="code"><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// count how many full levels it takes to drain the queue
+int max_depth(TreeNode* root) {
+    if (root == nullptr) {
+        return 0;
+    }
+    std::queue&lt;TreeNode*&gt; q;
+    q.push(root);
+    int depth = 0;
+    while (!q.empty()) {
+        std::size_t level = q.size();        // nodes waiting on this layer
+        for (std::size_t i = 0; i &lt; level; ++i) {
+            TreeNode* node = q.front();
+            q.pop();
+            if (node-&gt;left != nullptr) q.push(node-&gt;left);
+            if (node-&gt;right != nullptr) q.push(node-&gt;right);
+        }
+        ++depth;                             // one full layer cleared
+    }
+    return depth;
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">queue holds up to a full level</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>recursive depth with a leaf shortcut</summary>
+      <pre class="code"><code>int max_depth(TreeNode* root) {
+    if (root == nullptr) {
+        return 0;
+    }
+    if (root-&gt;left == nullptr &amp;&amp; root-&gt;right == nullptr) {
+        return 0;                   // a leaf, treated as depth 0
+    }
+    return 1 + std::max(max_depth(root-&gt;left), max_depth(root-&gt;right));
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A leaf is one node deep, so it must return 1. This shortcut returns 0, counting edges instead of nodes, so a single node reports depth 0 and every answer comes out one short. Drop it, the general return already gives a leaf 1 + max(0, 0) = 1.</p></details>
+    </details>
+
+    <details class="pit2"><summary>bfs that bumps depth as it pops</summary>
+      <pre class="code"><code>int depth = 0;
+while (!q.empty()) {
+    TreeNode* node = q.front();
+    q.pop();
+    ++depth;                        // bumped once per node
+    if (node-&gt;left != nullptr) q.push(node-&gt;left);
+    if (node-&gt;right != nullptr) q.push(node-&gt;right);
+}
+return depth;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>depth grows once per node popped, so this returns the total node count, not the number of levels. Read level = q.size() at the top of each loop and bump depth once after draining that many nodes.</p></details>
+    </details>
+  </div>
+</section>

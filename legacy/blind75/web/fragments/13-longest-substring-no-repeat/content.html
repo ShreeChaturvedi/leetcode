@@ -1,0 +1,74 @@
+<section class="problem" id="p13" data-num="13" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">13</span>
+    <h2>Longest Substring Without Repeating Characters</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Sliding window</span>
+    <span class="chip" tabindex="0" data-pop="Ask: ASCII or unicode? case sensitive? substring or subsequence? the length or the substring itself? Say: sliding window with a last-seen table, each index enters and leaves the window once, O(n) time, O(128) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="0 &lt;= |s| &lt;= 50000. s has English letters, digits, symbols and spaces, all ASCII, so a 128-slot table covers the alphabet.">constraints</span>
+  </header>
+
+  <p class="brief">Length of the longest <span class="tip" tabindex="0" data-tip="A contiguous run, not a subsequence. abcabcbb gives abc, length 3.">substring</span> of <code>s</code> whose characters are all distinct.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"abcabcbb"</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>"bbbbb"</code><i>=&gt;</i><code>1</code></span>
+    <span class="ex"><code>"pwwkew"</code><i>=&gt;</i><code>3</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">window + last seen index</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Slide a window rightward one character at a time, and when the new character already sits inside the window, jump <span class="tip" tabindex="0" data-tip="last[c] stores the index of c while it is in the window, or NONE once it has left. That table drives the jump.">left</span> just past its previous position so the window only ever holds distinct characters.</p>
+      <div class="board">
+        <div class="anim" data-anim="p13-window"></div>
+        <pre class="code" data-sync><code>// last[c] = index of c while it is inside the window, NONE once it leaves.
+// on a repeat, walk left past the stale copy, clearing every vacated char.
+constexpr std::size_t NONE = static_cast&lt;std::size_t&gt;(-1);
+int longest_unique_substr(const std::string&amp; str) {
+    std::array&lt;std::size_t, 128&gt; last;
+    last.fill(NONE);
+    std::size_t longest = 0, left = 0;
+    for (std::size_t i = 0; i &lt; str.size(); ++i) {
+        unsigned char c = str[i];              // cast, a byte over 127 would index out of range
+        if (last[c] != NONE) {                 // c already sits in the window
+            std::size_t prev = last[c];
+            while (left &lt;= prev) last[static_cast&lt;unsigned char&gt;(str[left++])] = NONE;
+        }
+        if (i - left + 1 &gt; longest) longest = i - left + 1;   // length is right - left + 1
+        last[c] = i;
+    }
+    return static_cast&lt;int&gt;(longest);
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(128)</b></span><span class="cxnote">each index enters and leaves the window at most once, the 128-slot last-seen table is constant regardless of |s|</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>slide left past the previous occurrence</summary>
+      <pre class="code"><code>if (last[c] != NONE) {
+    left = last[c] + 1;            // jump past the earlier copy
+}
+if (i - left + 1 &gt; longest) longest = i - left + 1;
+last[c] = i;                       // last is never cleared</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>On abba, at i=3 last[a]=0 sits behind left=2, so left = 0 + 1 rewinds the window and re-admits b. It passes abcabcbb and returns 3 for abba where the answer is 2. Guard with left = std::max(left, last[c] + 1), or clear vacated chars so last[c] != NONE means truly in the window.</p></details>
+    </details>
+
+    <details class="pit2"><summary>measure the current window</summary>
+      <pre class="code"><code>if (i - left &gt; longest) longest = i - left;   // window width</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The window spans indices left through i inclusive, so its length is i - left + 1. Dropping the + 1 undercounts every window by one and returns 2 for abcabcbb.</p></details>
+    </details>
+
+    <details class="pit2"><summary>index the last-seen table</summary>
+      <pre class="code"><code>char c = str[i];                   // read the character
+last[c] = i;                       // index the table with it</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>For a byte over 127 a signed char is negative, so last[c] reads before the array. Cast through unsigned char first: unsigned char c = str[i].</p></details>
+    </details>
+  </div>
+</section>

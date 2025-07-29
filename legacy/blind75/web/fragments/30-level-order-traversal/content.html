@@ -1,0 +1,85 @@
+<section class="problem" id="p30" data-num="30" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">30</span>
+    <h2>Binary Tree Level Order Traversal</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can the tree be empty, one list per level or a flat list. Say: BFS with a queue is O(n) time. Freezing q.size() per level groups nodes without storing a depth, and the queue holds at most one level, so O(n) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 0 to 2000, node values -1000 to 1000.">constraints</span>
+  </header>
+
+  <p class="brief">Return the node values grouped <span class="tip" tabindex="0" data-tip="Level order is breadth-first order: every node at depth 0, then every node at depth 1, and so on down.">by level</span>, top to bottom, one list per level, left to right within a level.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[3,9,20,null,null,15,7]</code><i>=&gt;</i><code>[[3],[9,20],[15,7]]</code></span>
+    <span class="ex"><code>[1]</code><i>=&gt;</i><code>[[1]]</code></span>
+    <span class="ex"><code>[]</code><i>=&gt;</i><code>[]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">queue with level-size loop</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Walk the tree breadth-first with a queue, freezing the queue size at the start of each level so you drain exactly that level before its children spill into the next.</p>
+      <div class="board">
+        <div class="anim" data-anim="p30-bfs"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// one row per level: freeze the queue size, drain exactly that many
+std::vector&lt;std::vector&lt;int&gt;&gt; level_order(TreeNode* root) {
+    std::vector&lt;std::vector&lt;int&gt;&gt; rows;
+    if (root == nullptr) {
+        return rows;                         // empty tree, no rows
+    }
+    std::queue&lt;TreeNode*&gt; q;
+    q.push(root);
+    while (!q.empty()) {
+        std::size_t level = q.size();        // freeze this level's width
+        std::vector&lt;int&gt; row;
+        for (std::size_t i = 0; i &lt; level; ++i) {
+            TreeNode* node = q.front();
+            q.pop();
+            row.push_back(node-&gt;val);
+            if (node-&gt;left != nullptr) q.push(node-&gt;left);
+            if (node-&gt;right != nullptr) q.push(node-&gt;right);
+        }
+        rows.push_back(row);                 // one finished level
+    }
+    return rows;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">queue holds up to one full level</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>level loop bounded by a live q.size()</summary>
+      <pre class="code"><code>while (!q.empty()) {
+    std::vector&lt;int&gt; row;
+    for (std::size_t i = 0; i &lt; q.size(); ++i) {   // size re-read each check
+        TreeNode* node = q.front();
+        q.pop();
+        row.push_back(node-&gt;val);
+        if (node-&gt;left != nullptr) q.push(node-&gt;left);
+        if (node-&gt;right != nullptr) q.push(node-&gt;right);
+    }
+    rows.push_back(row);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>q.size() is re-evaluated on every check, and it moves as nodes pop and children push, so the inner loop stops matching one level. The rows come out mis-grouped. Read the width once into level before the loop.</p></details>
+    </details>
+
+    <details class="pit2"><summary>drain loop that pushes every child</summary>
+      <pre class="code"><code>for (std::size_t i = 0; i &lt; level; ++i) {
+    TreeNode* node = q.front();
+    q.pop();
+    row.push_back(node-&gt;val);
+    q.push(node-&gt;left);        // pushed without a null check
+    q.push(node-&gt;right);       // pushed without a null check
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>null children get pushed onto the queue, then a later q.front()-&gt;val dereferences a null pointer and crashes. Guard each push with a non-null check.</p></details>
+    </details>
+  </div>
+</section>

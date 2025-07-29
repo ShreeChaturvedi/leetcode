@@ -1,0 +1,98 @@
+<section class="problem" id="p06" data-num="06" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">06</span>
+    <h2>Encode and Decode Strings</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Arrays &amp; hashing</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can a string hold any byte including digits and #, can the list be empty. Say: length-prefixed len#payload is O(total bytes) each way, and decoding by exact count makes no byte special, so delimiters inside the data are safe.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 200 strings, each 0 to 200 bytes, any ASCII byte allowed including digits, #, and the empty string. Same machine encodes and decodes.">constraints</span>
+  </header>
+
+  <p class="brief">Encode a list of strings into one string, then decode it back. Any byte can appear inside a string, including your <span class="tip" tabindex="0" data-tip="A lone separator like # fails the instant a string contains #. The length prefix sidesteps it.">delimiter</span>, so the scheme must survive that.</p>
+
+  <div class="exs">
+    <span class="ex"><code>["neet","co#de",""]</code><i>=&gt;</i><code>4#neet5#co#de0#</code></span>
+    <span class="ex"><code>[""]</code><i>=&gt;</i><code>0#</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">length prefix</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Prefix each string with its byte length and a #, so the decoder reads the count, skips the #, and slices exactly that many bytes, immune to any delimiter inside the data.</p>
+      <div class="board">
+        <div class="anim" data-anim="p06-codec"></div>
+        <pre class="code" data-sync><code>// len#payload per string. decode reads exactly len bytes, so any byte is safe
+std::string encode(const std::vector&lt;std::string&gt;&amp; strs) {
+    std::string out;
+    for (const std::string&amp; s : strs) {
+        out += std::to_string(s.size());   // length header
+        out += '#';                         // end of header
+        out += s;                           // raw payload
+    }
+    return out;                             // [] -&gt; ""
+}
+
+std::vector&lt;std::string&gt; decode(const std::string&amp; s) {
+    std::vector&lt;std::string&gt; out;
+    std::size_t i = 0;
+    while (i &lt; s.size()) {
+        std::size_t len = 0;
+        while (s[i] != '#') {               // read digits to the #
+            len = len * 10 + (s[i] - '0');
+            ++i;
+        }
+        ++i;                                // step past the #
+        out.push_back(s.substr(i, len));    // slice exactly len bytes
+        i += len;                           // jump over the payload
+    }
+    return out;                             // "" -&gt; []
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">n = total bytes, one pass each way</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>encode by gluing strings with a # between them</summary>
+      <pre class="code"><code>std::string encode(const std::vector&lt;std::string&gt;&amp; strs) {
+    std::string out;
+    for (const std::string&amp; s : strs) {
+        out += s;
+        out += '#';                    // separator
+    }
+    return out;                        // decoder later splits on every #
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>co#de holds a #, so splitting on # yields co and de. With no length saying how far the payload runs, a # inside the data is indistinguishable from a separator. The count prefix is what makes any byte safe.</p></details>
+    </details>
+
+    <details class="pit2"><summary>decode: read the length, then slice the payload</summary>
+      <pre class="code"><code>while (i &lt; s.size()) {
+    std::size_t len = 0;
+    while (s[i] != '#') {
+        len = len * 10 + (s[i] - '0');
+        ++i;
+    }
+    out.push_back(s.substr(i, len));   // i still sits on the #
+    i += len + 1;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>i still points at the #, so the slice reads #nee and drops the last byte. Step past the # with ++i before the substr, then advance i by len.</p></details>
+    </details>
+
+    <details class="pit2"><summary>encode, skipping empty strings to save space</summary>
+      <pre class="code"><code>for (const std::string&amp; s : strs) {
+    if (s.empty()) {
+        continue;                      // skip, nothing to store
+    }
+    out += std::to_string(s.size());
+    out += '#';
+    out += s;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Skipping empties drops them, so [a, empty, empty] decodes to [a]. An empty string must still emit 0# so the decoder can rebuild it. Length 0 needs no special case, never skip it.</p></details>
+    </details>
+  </div>
+</section>

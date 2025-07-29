@@ -1,0 +1,89 @@
+<section class="problem" id="p36" data-num="36" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">36</span>
+    <h2>Implement Trie</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Tries</span>
+    <span class="chip" tabindex="0" data-pop="Ask: alphabet (assume a-z lowercase), is the empty string allowed. Say: every op walks the key once, so insert, search, and the prefix test are all O(k) time for a length-k key, O(total letters) space. Leetcode names the prefix test startsWith.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Up to 2*10^4 calls total. Words and prefixes are 1 to 2000 lowercase English letters each.">constraints</span>
+  </header>
+
+  <p class="brief">Build a <span class="tip" tabindex="0" data-tip="A prefix tree. Each root-to-node path spells a prefix, and a node flagged is_word marks where an inserted word ends.">trie</span> supporting insert(word), search(word), and starts_with(prefix) over lowercase words.</p>
+
+  <div class="exs">
+    <span class="ex"><code>search("apple")</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>search("app")</code><i>=&gt;</i><code>false</code></span>
+    <span class="ex"><code>starts_with("app")</code><i>=&gt;</i><code>true</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">array-of-26 children</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Store each word as a path of nodes, one per letter, where every node keeps 26 child slots and a flag that marks a word ending there.</p>
+      <div class="board">
+        <div class="anim" data-anim="p36-trie"></div>
+        <pre class="code" data-sync><code>// each node owns 26 child slots (a..z) plus an end-of-word flag
+struct TrieNode {
+    std::array&lt;std::unique_ptr&lt;TrieNode&gt;, 26&gt; kids;
+    bool is_word = false;
+};
+class Trie {
+    TrieNode root;
+    // follow letters from root, return node reached or nullptr
+    const TrieNode* walk(const std::string&amp; s) const {
+        const TrieNode* node = &amp;root;
+        for (const char c : s) {
+            node = node-&gt;kids[c - 'a'].get();
+            if (node == nullptr) return nullptr;
+        }
+        return node;
+    }
+public:
+    void insert(const std::string&amp; word) {
+        TrieNode* node = &amp;root;
+        for (const char c : word) {
+            auto&amp; slot = node-&gt;kids[c - 'a'];
+            if (slot == nullptr) slot = std::make_unique&lt;TrieNode&gt;();
+            node = slot.get();
+        }
+        node-&gt;is_word = true;
+    }
+    // whole word: path exists AND lands on a flag
+    bool search(const std::string&amp; word) const {
+        const TrieNode* node = walk(word);
+        return node != nullptr &amp;&amp; node-&gt;is_word;
+    }
+    // prefix: the path just needs to exist
+    bool starts_with(const std::string&amp; prefix) const {
+        return walk(prefix) != nullptr;
+    }
+};</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(k)</b></span><span>Space <b>O(N)</b></span><span class="cxnote">k = key length, N = letters stored across all words</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>search a full word in the trie</summary>
+      <pre class="code"><code>bool search(const std::string&amp; word) const {
+    const TrieNode* node = walk(word);
+    return node != nullptr;          // reachable, so "found"
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>This is starts_with, not search. After insert("apple") the walk for "appl" reaches node l and returns true, but "appl" is only a prefix. A stored word must also carry the flag, so return node != nullptr &amp;&amp; node-&gt;is_word.</p></details>
+    </details>
+
+    <details class="pit2"><summary>trie node holding its children</summary>
+      <pre class="code"><code>struct TrieNode {
+    TrieNode* kids[26] = {};       // owns them by convention only
+    bool is_word = false;
+};                                 // no destructor
+// insert news a child, nothing ever deletes it</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Every new TrieNode is owned by nobody, and with no destructor to recurse and delete all 26 children the whole trie leaks. std::array&lt;std::unique_ptr&lt;TrieNode&gt;, 26&gt; makes each node own its children, so destroying the root cascades the frees for free.</p></details>
+    </details>
+  </div>
+</section>

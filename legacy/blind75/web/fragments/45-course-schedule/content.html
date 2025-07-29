@@ -1,0 +1,113 @@
+<section class="problem" id="p45" data-num="45" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">45</span>
+    <h2>Course Schedule</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Graph</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can a pair repeat or list a course as its own prereq. Say: this is cycle detection on a directed graph, finishable iff it is a DAG. Kahn peels zero-indegree courses, DFS three-coloring catches a back edge, both O(V + E).">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 2000 courses, labeled 0 to num_courses - 1. 0 to 5000 prerequisite pairs, each [a, b] meaning take b before a. Pairs are distinct and no course lists itself. Return true iff every course can be completed.">constraints</span>
+  </header>
+
+  <p class="brief">You have num_courses courses, some with prerequisites given as [course, prereq] pairs. Return true if you can finish all courses, meaning the dependency graph has no <span class="tip" tabindex="0" data-tip="If two courses each require the other, directly or through a chain, neither can ever be taken first.">cycle</span>.</p>
+
+  <div class="exs">
+    <span class="ex"><code>2, [[1,0]]</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>2, [[1,0],[0,1]]</code><i>=&gt;</i><code>false</code></span>
+    <span class="ex"><code>4, [[1,0],[2,0],[3,1]]</code><i>=&gt;</i><code>true</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">kahn indegree peel</button>
+      <button class="seg" role="tab">dfs three colors</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Take any course whose prerequisites are all done (<span class="tip" tabindex="0" data-tip="A course's indegree is how many of its prerequisites are still unmet. Zero means it is takeable right now.">indegree</span> 0), remove it and lower each dependent's indegree, and the schedule is finishable exactly when all num_courses courses get taken.</p>
+      <div class="board">
+        <div class="anim" data-anim="p45-kahn"></div>
+        <pre class="code" data-sync><code>// build adjacency and indegree, then peel off every zero-indegree course
+bool can_finish(int num_courses, const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; prereqs) {
+    std::vector&lt;std::vector&lt;int&gt;&gt; adj(num_courses);
+    std::vector&lt;int&gt; indeg(num_courses, 0);
+    for (const auto&amp; p : prereqs) {
+        adj[p[1]].push_back(p[0]);     // prereq p[1] unlocks course p[0]
+        ++indeg[p[0]];
+    }
+    std::queue&lt;int&gt; ready;
+    for (int c = 0; c &lt; num_courses; ++c) {
+        if (indeg[c] == 0) ready.push(c);
+    }
+    int taken = 0;
+    while (!ready.empty()) {
+        int c = ready.front();
+        ready.pop();
+        ++taken;
+        for (const int nxt : adj[c]) {
+            if (--indeg[nxt] == 0) ready.push(nxt);
+        }
+    }
+    return taken == num_courses;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(V + E)</b></span><span>Space <b>O(V + E)</b></span><span class="cxnote">V courses, E prereq pairs</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Run depth-first search from each course, coloring a node gray while it sits on the current path and black once finished, and a directed edge that lands on a gray node proves a cycle.</p>
+      <pre class="code"><code>// white unseen, gray on the current path, black done. a gray hit means a cycle
+bool has_cycle(int c, const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; adj, std::vector&lt;int&gt;&amp; color) {
+    color[c] = 1;                          // gray: c is on the current dfs path
+    for (const int nxt : adj[c]) {
+        if (color[nxt] == 1) return true;  // back edge to a gray node = cycle
+        if (color[nxt] == 0 &amp;&amp; has_cycle(nxt, adj, color)) return true;
+    }
+    color[c] = 2;                          // black: c and all it reaches are clean
+    return false;
+}
+
+bool can_finish(int num_courses, const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; prereqs) {
+    std::vector&lt;std::vector&lt;int&gt;&gt; adj(num_courses);
+    for (const auto&amp; p : prereqs) {
+        adj[p[1]].push_back(p[0]);         // prereq p[1] unlocks course p[0]
+    }
+    std::vector&lt;int&gt; color(num_courses, 0);
+    for (int c = 0; c &lt; num_courses; ++c) {
+        if (color[c] == 0 &amp;&amp; has_cycle(c, adj, color)) return false;
+    }
+    return true;
+}</code></pre>
+      <div class="cx"><span>Time <b>O(V + E)</b></span><span>Space <b>O(V + E)</b></span><span class="cxnote">adjacency plus recursion depth</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>detect a cycle with one visited set</summary>
+      <pre class="code"><code>bool dfs(int c, const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; adj, std::vector&lt;bool&gt;&amp; visited) {
+    if (visited[c]) return false;   // seen before, assume safe
+    visited[c] = true;
+    for (const int nxt : adj[c]) {
+        if (dfs(nxt, adj, visited)) return true;
+    }
+    return false;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>One flag cannot tell "on the current path" from "already finished cleanly". A back edge onto a node still on the stack reads as visited and safe, so every cycle slips through. Track three colors, or a separate in-stack set, and a gray or in-stack hit is the cycle.</p></details>
+    </details>
+
+    <details class="pit2"><summary>build the graph from each [course, prereq] pair</summary>
+      <pre class="code"><code>for (const auto&amp; p : prereqs) {
+    adj[p[0]].push_back(p[1]);   // course -> prereq
+    ++indeg[p[0]];
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The pair is [course, prereq], so the edge must run prereq -> course: finishing p[1] unlocks p[0]. Pushing adj[p[0]] = p[1] reverses every edge, so taking a course decrements its prerequisites instead of its dependents and real courses never unlock. Keep adj[p[1]].push_back(p[0]) with ++indeg[p[0]].</p></details>
+    </details>
+
+    <details class="pit2"><summary>return whether every course was taken</summary>
+      <pre class="code"><code>// adj, indeg, and the peel are all correct
+return taken == static_cast&lt;int&gt;(prereqs.size());</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>prereqs.size() counts edges, not courses. A course with no prerequisites still has indegree 0, gets taken, and must count toward the total, but it never appears in a pair. Compare taken to num_courses so edgeless courses are included.</p></details>
+    </details>
+  </div>
+</section>

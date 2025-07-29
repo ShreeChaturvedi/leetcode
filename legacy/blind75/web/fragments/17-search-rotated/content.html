@@ -1,0 +1,72 @@
+<section class="problem" id="p17" data-num="17" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">17</span>
+    <h2>Search in Rotated Sorted Array</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Binary search</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are all values distinct, could the array be un-rotated, what to return on a miss. Say: one half of every window is sorted, so a range test discards half each step, O(log n) time, O(1) space, returns an index or -1.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 <= nums.length <= 5000, -10^4 <= nums[i] <= 10^4, -10^4 <= target <= 10^4, all values distinct, array is ascending then rotated at an unknown pivot.">constraints</span>
+  </header>
+
+  <p class="brief">A sorted ascending array was rotated at an unknown <span class="tip" tabindex="0" data-tip="A prefix was moved to the back. [0,1,2,4,5,6,7] rotated becomes [4,5,6,7,0,1,2], with one drop point where the order breaks.">pivot</span>. Find target's index in O(log n), or -1. It is not globally sorted, but each split leaves one sorted half.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[4,5,6,7,0,1,2], 0</code><i>=&gt;</i><code>4</code></span>
+    <span class="ex"><code>[4,5,6,7,0,1,2], 3</code><i>=&gt;</i><code>-1</code></span>
+    <span class="ex"><code>[1], 0</code><i>=&gt;</i><code>-1</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">sorted-half binary search</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">One side of mid is always sorted, so a single range test says whether target lies there, and you keep that half or search the other.</p>
+      <div class="board">
+        <div class="anim" data-anim="p17-binsearch"></div>
+        <pre class="code" data-sync><code>// nums was sorted ascending then rotated, all values distinct
+// one half of [lo, hi] is always sorted, so test if target sits in it
+int search(const std::vector&lt;int&gt;&amp; nums, int target) {
+    std::size_t lo = 0, hi = nums.size() - 1;
+    while (lo &lt;= hi) {
+        std::size_t mid = lo + (hi - lo) / 2;
+        if (nums[mid] == target) return static_cast&lt;int&gt;(mid);
+        if (nums[lo] &lt;= nums[mid]) {                  // left half sorted
+            if (nums[lo] &lt;= target &amp;&amp; target &lt; nums[mid]) hi = mid - 1;
+            else lo = mid + 1;
+        } else {                                      // right half sorted
+            if (nums[mid] &lt; target &amp;&amp; target &lt;= nums[hi]) lo = mid + 1;
+            else hi = mid - 1;
+        }
+    }
+    return -1;                                        // not found
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(log n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one array, no recursion</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>which half is sorted, using strict &lt;</summary>
+      <pre class="code"><code>if (nums[lo] &lt; nums[mid]) {                   // sorted half?
+    if (nums[lo] &lt;= target &amp;&amp; target &lt; nums[mid]) hi = mid - 1;
+    else lo = mid + 1;
+} else {
+    if (nums[mid] &lt; target &amp;&amp; target &lt;= nums[hi]) lo = mid + 1;
+    else hi = mid - 1;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When the window narrows to two elements mid lands on lo, so nums[lo] == nums[mid]. Strict &lt; is false and control falls to the right branch, which misreads an unsorted pair like [7,0] as sorted and drops the wrong side. Use &lt;= so the single left element counts as sorted.</p></details>
+    </details>
+
+    <details class="pit2"><summary>is target inside the sorted left half</summary>
+      <pre class="code"><code>if (nums[lo] &lt;= nums[mid]) {                  // left half sorted
+    if (nums[lo] &lt; target &amp;&amp; target &lt; nums[mid]) hi = mid - 1;
+    else lo = mid + 1;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The low end of the sorted half is inclusive. With strict &lt;, a target equal to nums[lo] reads as outside, so the half holding it is dropped. Searching [4,5,6,7,0,1,2] for 0 skips past index 4 and returns -1. The test is nums[lo] &lt;= target &amp;&amp; target &lt; nums[mid].</p></details>
+    </details>
+  </div>
+</section>

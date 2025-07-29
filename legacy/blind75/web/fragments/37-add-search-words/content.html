@@ -1,0 +1,81 @@
+<section class="problem" id="p37" data-num="37" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">37</span>
+    <h2>Design Add and Search Words Data Structure</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Tries</span>
+    <span class="chip" tabindex="0" data-pop="Ask: lowercase a-z only, can a query be all dots, how many add plus search calls. Say: add is O(L) down the trie. search is O(L) with no dots, but each dot fans to 26 children, so O(26^d) on d dots. Space is the total letters stored.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Word and query length 1 to 25, lowercase a-z. A query may contain '.'. Up to 10^4 add plus search calls total.">constraints</span>
+  </header>
+
+  <p class="brief">Build a dictionary that supports adding words and searching them, where <span class="tip" tabindex="0" data-tip="One dot matches exactly one letter, any letter. It never matches zero or two.">'.'</span> in a query matches any single letter. Examples assume bad, dad and mad were added.</p>
+
+  <div class="exs">
+    <span class="ex"><code>search("pad")</code><i>=&gt;</i><code>false</code></span>
+    <span class="ex"><code>search(".ad")</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>search("b..")</code><i>=&gt;</i><code>true</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">trie + dot dfs</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Store words in a <span class="tip" tabindex="0" data-tip="Prefix tree. Each node is one letter, children indexed 0 to 25, a flag marks where a word ends.">trie</span>, then DFS the query: a concrete letter follows one child, a dot recurses into every child, and the first branch that reaches a word end wins.</p>
+      <div class="board">
+        <div class="anim" data-anim="p37-dot"></div>
+        <pre class="code" data-sync><code>// std::array&lt;TrieNode*, 26&gt; kids{}; bool word; per node
+// '.' fans across all 26 kids, first true short-circuits
+bool dfs(TrieNode* node, const std::string&amp; w, std::size_t i) {
+    if (node == nullptr) {
+        return false;                     // fell off the trie
+    }
+    if (i == w.size()) {
+        return node-&gt;word;                // consumed w, is this a word end
+    }
+    if (w[i] == '.') {
+        for (TrieNode* kid : node-&gt;kids) {
+            if (dfs(kid, w, i + 1)) {
+                return true;              // a branch survived, done
+            }
+        }
+        return false;                     // every branch died
+    }
+    return dfs(node-&gt;kids[w[i] - 'a'], w, i + 1);
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(26^d)</b></span><span>Space <b>O(N)</b></span><span class="cxnote">d dots, no dots is O(L)</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>dot as the final char of a query</summary>
+      <pre class="code"><code>if (w[i] == '.') {
+    if (i + 1 == w.size()) {
+        for (TrieNode* kid : node-&gt;kids) {
+            if (kid != nullptr) {
+                return true;          // a child exists, call it a match
+            }
+        }
+        return false;
+    }
+    // ...normal fan-out below
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A child existing is not a word ending. With only bad stored, search("b.") finds child 'a' and returns true, though no two-letter word exists. Drop the special case, recurse to i+1, and let the base case test node-&gt;word.</p></details>
+    </details>
+
+    <details class="pit2"><summary>the dot fan-out loop</summary>
+      <pre class="code"><code>if (w[i] == '.') {
+    bool matched = false;
+    for (TrieNode* kid : node-&gt;kids) {
+        matched = dfs(kid, w, i + 1);   // keep the last child's result
+    }
+    return matched;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>matched is overwritten every iteration, so it holds only slot 25, letter 'z', which is almost always null and false. search(".ad") returns false though bad, dad and mad match. Return true inside the loop on the first success.</p></details>
+    </details>
+  </div>
+</section>

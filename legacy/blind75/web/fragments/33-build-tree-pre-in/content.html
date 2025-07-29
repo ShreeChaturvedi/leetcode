@@ -1,0 +1,78 @@
+<section class="problem" id="p33" data-num="33" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">33</span>
+    <h2>Construct Binary Tree from Preorder and Inorder</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are the values distinct, can a traversal be empty. Say: I hash each inorder value to its index for O(1) root location, then recurse once, letting a single preorder cursor hand out roots left to right. O(n) time, O(n) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 1 to 3000. Values -3000 to 3000, all distinct. preorder and inorder describe the same tree.">constraints</span>
+  </header>
+
+  <p class="brief">Rebuild the unique binary tree from its <span class="tip" tabindex="0" data-tip="Root first, then the whole left subtree, then the whole right subtree.">preorder</span> and <span class="tip" tabindex="0" data-tip="Left subtree, then the node, then the right subtree.">inorder</span> traversals. All values are distinct.</p>
+
+  <div class="exs">
+    <span class="ex"><code>pre=[3,9,20,15,7] in=[9,3,15,20,7]</code><i>=&gt;</i><code>[3,9,20,null,null,15,7]</code></span>
+    <span class="ex"><code>pre=[1,2] in=[2,1]</code><i>=&gt;</i><code>[1,2]</code></span>
+    <span class="ex"><code>pre=[-1] in=[-1]</code><i>=&gt;</i><code>[-1]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">preorder cursor + inorder index map</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Preorder's front value is the current subtree's root, and locating it in inorder splits the rest into the exact left and right ranges to recurse on.</p>
+      <div class="board">
+        <div class="anim" data-anim="p33-build"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// preorder gives roots in order, pos maps each value to its inorder index
+std::unordered_map&lt;int, std::size_t&gt; pos;   // value -&gt; inorder index
+std::size_t cursor = 0;                      // next unused preorder slot
+// build the subtree that fills inorder[lo, hi)
+TreeNode* solve(std::size_t lo, std::size_t hi) {
+    if (lo == hi) {
+        return nullptr;                      // empty range, no node
+    }
+    int root_val = preorder[cursor++];       // take next root, advance cursor
+    std::size_t mid = pos[root_val];         // its inorder index splits the range
+    TreeNode* node = new TreeNode{root_val, nullptr, nullptr};
+    node-&gt;left = solve(lo, mid);             // left half first, cursor stays ordered
+    node-&gt;right = solve(mid + 1, hi);        // then the right half
+    return node;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">index map plus recursion stack</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>find the root by scanning inorder each call</summary>
+      <pre class="code"><code>int root_val = preorder[cursor++];
+std::size_t mid = lo;
+while (inorder[mid] != root_val) {
+    ++mid;                        // linear scan for the root
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>This is correct, but every call rescans inorder to find the root, so a skewed tree does O(n) work per node and O(n^2) total. Build a value to index map once, then mid is a single lookup.</p></details>
+    </details>
+
+    <details class="pit2"><summary>build the right subtree before the left</summary>
+      <pre class="code"><code>int root_val = preorder[cursor++];
+std::size_t mid = pos[root_val];
+TreeNode* node = new TreeNode{root_val, nullptr, nullptr};
+node-&gt;right = solve(mid + 1, hi);   // right subtree first
+node-&gt;left = solve(lo, mid);        // then left
+return node;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A single cursor feeds every call, and preorder lists a whole left subtree before the right one. Taking the right half first steals the value meant for the left and miswires the tree. Recurse left before right.</p></details>
+    </details>
+
+    <details class="pit2"><summary>split the range with mid instead of mid + 1</summary>
+      <pre class="code"><code>std::size_t mid = pos[root_val];
+node-&gt;left = solve(lo, mid);        // inorder[lo, mid)
+node-&gt;right = solve(mid, hi);       // re-includes inorder[mid]</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The root lives at index mid and belongs to neither child, so the right half must start at mid + 1. Starting at mid re-consumes the root's cell, oversizing the right half and eventually reading past preorder.</p></details>
+    </details>
+  </div>
+</section>

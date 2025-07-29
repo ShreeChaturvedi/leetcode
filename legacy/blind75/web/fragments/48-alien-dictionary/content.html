@@ -1,0 +1,99 @@
+<section class="problem" id="p48" data-num="48" data-diff="Hard">
+  <header class="prob-head">
+    <span class="pnum">48</span>
+    <h2>Alien Dictionary</h2>
+    <span class="badge d-h">Hard</span>
+    <span class="badge cat">Graph</span>
+    <span class="chip" tabindex="0" data-pop="Ask: all lowercase, input already sorted. Say: each adjacent pair's first differing char is one edge, then Kahn topo-sort the letters. Adjacent pairs only, all pairs is redundant. O(total chars), a cycle returns empty.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 100 words, each 1 to 20 lowercase letters, given already sorted by the alien order. Return any valid letter order, or an empty string if no consistent order exists.">constraints</span>
+  </header>
+
+  <p class="brief">A list of words <span class="tip" tabindex="0" data-tip="word[i] &lt;= word[i+1] under the alien order. Only the first place two adjacent words differ carries information.">sorted</span> by an unknown alphabet. Return any letter order consistent with that sorting, or the empty string if none exists.</p>
+
+  <div class="exs">
+    <span class="ex"><code>["wrt","wrf","er","ett","rftt"]</code><i>=&gt;</i><code>"wertf"</code></span>
+    <span class="ex"><code>["z","x","z"]</code><i>=&gt;</i><code>""</code></span>
+    <span class="ex"><code>["abc","ab"]</code><i>=&gt;</i><code>""</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">precedence edges + kahn topo</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Every adjacent word pair splits at its first differing char, giving one precedence edge, and a <span class="tip" tabindex="0" data-tip="Repeatedly take a letter whose indegree is 0, remove it, and lower each successor's indegree.">Kahn peel</span> of the zero-indegree letters emits a full order unless a cycle strands some.</p>
+      <div class="board">
+        <div class="anim" data-anim="p48-alien"></div>
+        <pre class="code" data-sync><code>// adjacent words: their first differing char is one edge a -> b. kahn topo-sort the letters.
+std::string alien_order(const std::vector&lt;std::string&gt;&amp; words) {
+    std::array&lt;std::array&lt;bool, 26&gt;, 26&gt; edge{};   // edge[a][b]: a precedes b
+    std::array&lt;int, 26&gt; indeg{};
+    std::array&lt;bool, 26&gt; seen{};
+    for (const std::string&amp; w : words)
+        for (const char ch : w) seen[ch - 'a'] = true;
+    for (std::size_t i = 0; i + 1 &lt; words.size(); ++i) {
+        const std::string&amp; a = words[i];
+        const std::string&amp; b = words[i + 1];
+        std::size_t j = 0;
+        while (j &lt; a.size() &amp;&amp; j &lt; b.size() &amp;&amp; a[j] == b[j]) ++j;
+        if (j == b.size() &amp;&amp; j &lt; a.size()) return "";   // prefix trap
+        if (j == a.size() || j == b.size()) continue;
+        int u = a[j] - 'a', v = b[j] - 'a';
+        if (!edge[u][v]) { edge[u][v] = true; ++indeg[v]; }
+    }
+    std::queue&lt;int&gt; ready;
+    std::size_t letters = 0;
+    for (int c = 0; c &lt; 26; ++c) {
+        if (!seen[c]) continue;
+        ++letters;
+        if (indeg[c] == 0) ready.push(c);
+    }
+    std::string order;
+    while (!ready.empty()) {
+        int u = ready.front();
+        ready.pop();
+        order.push_back(static_cast&lt;char&gt;('a' + u));
+        for (int v = 0; v &lt; 26; ++v)
+            if (edge[u][v] &amp;&amp; --indeg[v] == 0) ready.push(v);
+    }
+    return order.size() == letters ? order : "";
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(C)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">C chars across all words, alphabet fixed at 26</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>add an edge from each adjacent pair</summary>
+      <pre class="code"><code>std::size_t j = 0;
+while (j &lt; a.size() &amp;&amp; j &lt; b.size() &amp;&amp; a[j] == b[j]) ++j;
+if (j &lt; a.size() &amp;&amp; j &lt; b.size()) {
+    int u = a[j] - 'a', v = b[j] - 'a';
+    if (!edge[u][v]) { edge[u][v] = true; ++indeg[v]; }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When b is a proper prefix of a, like "ab" listed after "abc", the scan ends with no differing char, so no edge is added and nothing flags the bad order. The words are out of order yet this returns a full alphabet. Add if (j == b.size() &amp;&amp; j &lt; a.size()) return "".</p></details>
+    </details>
+
+    <details class="pit2"><summary>turn a word pair into edges</summary>
+      <pre class="code"><code>std::size_t m = std::min(a.size(), b.size());
+for (std::size_t k = 0; k &lt; m; ++k) {
+    if (a[k] != b[k]) {
+        int u = a[k] - 'a', v = b[k] - 'a';
+        if (!edge[u][v]) { edge[u][v] = true; ++indeg[v]; }
+    }                                    // no break after the first diff
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Only the first differing position is a real constraint. Scanning past it invents edges from unrelated later chars: ["ab","ba"] yields both a -&gt; b and b -&gt; a, a false cycle that returns empty. Break at the first difference.</p></details>
+    </details>
+
+    <details class="pit2"><summary>count how many letters must appear</summary>
+      <pre class="code"><code>std::set&lt;int&gt; nodes;
+for (const auto&amp; [u, v] : edges) { nodes.insert(u); nodes.insert(v); }
+// ... seed the queue from nodes, topo-sort ...
+return order.size() == nodes.size() ? order : "";</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A letter that shows up in the words but never as a first-diff char has no edge, so it never lands in nodes and vanishes from the answer. ["ab","ad"] drops 'a' and returns "bd". Seed the node set by scanning every char of every word.</p></details>
+    </details>
+  </div>
+</section>

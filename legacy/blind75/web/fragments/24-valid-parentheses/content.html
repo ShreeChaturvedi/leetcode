@@ -1,0 +1,72 @@
+<section class="problem" id="p24" data-num="24" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">24</span>
+    <h2>Valid Parentheses</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Stack</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can the string hold characters other than the six brackets. Say: one left to right pass pushing an expected closer per opener, O(n) time and O(n) space. Each bracket is pushed or matched exactly once.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="String length 1 to 10000. The string holds only the characters ( ) { } [ ].">constraints</span>
+  </header>
+
+  <p class="brief">Given a string of just <code>()[]{}</code>, return <code>true</code> if every opener is closed by the same type in the <span class="tip" tabindex="0" data-tip="A closer must match the most recent unclosed opener. So ([)] is invalid even though the counts balance.">right order</span>, else <code>false</code>.</p>
+
+  <div class="exs">
+    <span class="ex"><code>()[]{}</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>([{}])</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>([)]</code><i>=&gt;</i><code>false</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">stack of expected closers</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Push the closer each opener expects, and a closing bracket is valid only when it equals the top of the stack, which you then pop.</p>
+      <div class="board">
+        <div class="anim" data-anim="p24-stack"></div>
+        <pre class="code" data-sync><code>// one pass, push the closer we expect for each opener
+// invariant: stack holds the closers still owed, top = innermost
+bool is_valid(const std::string&amp; s) {
+    std::stack&lt;char&gt; expected;
+    for (const char c : s) {
+        if (c == '(') expected.push(')');
+        else if (c == '[') expected.push(']');
+        else if (c == '{') expected.push('}');
+        else if (expected.empty() || expected.top() != c) return false;
+        else expected.pop();
+    }
+    return expected.empty();
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">one pass, each bracket pushed or matched once</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>match a closer against the stack top</summary>
+      <pre class="code"><code>for (const char c : s) {
+    if (c == '(') expected.push(')');
+    else if (c == '[') expected.push(']');
+    else if (c == '{') expected.push('}');
+    else if (expected.top() != c) return false;   // no empty check
+    else expected.pop();
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>On a leading closer like ) the stack is empty, so expected.top() reads the top of an empty stack, undefined behavior. Guard it first: expected.empty() || expected.top() != c.</p></details>
+    </details>
+
+    <details class="pit2"><summary>scan the whole string, then accept</summary>
+      <pre class="code"><code>for (const char c : s) {
+    if (c == '(') expected.push(')');
+    else if (c == '[') expected.push(']');
+    else if (c == '{') expected.push('}');
+    else if (expected.empty() || expected.top() != c) return false;
+    else expected.pop();
+}
+return true;   // loop ended, accept</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>An unclosed opener like ( leaves its closer on the stack, yet this still returns true. Accept only when nothing is owed: return expected.empty().</p></details>
+    </details>
+  </div>
+</section>

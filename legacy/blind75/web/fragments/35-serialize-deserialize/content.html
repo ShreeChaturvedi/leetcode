@@ -1,0 +1,86 @@
+<section class="problem" id="p35" data-num="35" data-diff="Hard">
+  <header class="prob-head">
+    <span class="pnum">35</span>
+    <h2>Serialize and Deserialize Binary Tree</h2>
+    <span class="badge d-h">Hard</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can values be negative or multi-digit, can the tree be empty, do I own both ends of the format. Say: preorder with null markers is O(n) each way, every node written once and read once, O(n) space for the string plus the recursion stack.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 0 to 10^4, node values -1000 to 1000. The tree may be empty.">constraints</span>
+  </header>
+
+  <p class="brief">Encode a binary tree as a string, then decode that string back into the identical tree. Design both directions.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[1,2,3,null,null,4,5]</code><i>=&gt;</i><code>"1 2 # # 3 4 # # 5 # #"</code></span>
+    <span class="ex"><code>[]</code><i>=&gt;</i><code>"#"</code></span>
+    <span class="ex"><code>[7]</code><i>=&gt;</i><code>"7 # #"</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">preorder with null markers</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Serialize with a <span class="tip" tabindex="0" data-tip="Root first, then the whole left subtree, then the whole right. The order the tree is written is the exact order it is rebuilt.">preorder</span> walk that writes each value or a # for a null child, then deserialize by pulling those tokens through one shared cursor, finishing the entire left subtree before the right.</p>
+      <div class="board">
+        <div class="anim" data-anim="p35-serde"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// serialize: preorder, "#" marks a null, a space follows every token
+void write(const TreeNode* node, std::string&amp; out) {
+    if (node == nullptr) {
+        out += "# ";                         // null marker preserves the shape
+        return;
+    }
+    out += std::to_string(node-&gt;val) + " ";
+    write(node-&gt;left, out);                  // whole left subtree first
+    write(node-&gt;right, out);                 // then the whole right subtree
+}
+
+// deserialize: ONE cursor pos, shared by reference across every call
+TreeNode* read(const std::vector&lt;std::string&gt;&amp; tok, std::size_t&amp; pos) {
+    std::string t = tok[pos++];              // take one token, advance pos
+    if (t == "#") {
+        return nullptr;                      // a null, build nothing here
+    }
+    TreeNode* node = new TreeNode{std::stoi(t), nullptr, nullptr};
+    node-&gt;left = read(tok, pos);             // left claims its tokens first
+    node-&gt;right = read(tok, pos);            // right resumes where left stopped
+    return node;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">each node written once, read once</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>serialize that writes tokens with no separator</summary>
+      <pre class="code"><code>void write(const TreeNode* node, std::string&amp; out) {
+    if (node == nullptr) {
+        out += "#";                    // no space after the marker
+        return;
+    }
+    out += std::to_string(node-&gt;val);  // no space after the value
+    write(node-&gt;left, out);
+    write(node-&gt;right, out);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>With nothing between tokens, a tree holding 1 then 23 serializes to "123" and a -4 fuses with its neighbor too. Deserialize cannot tell where one number ends. Append a delimiter after every token.</p></details>
+    </details>
+
+    <details class="pit2"><summary>deserialize with the cursor passed by value</summary>
+      <pre class="code"><code>TreeNode* read(const std::vector&lt;std::string&gt;&amp; tok, std::size_t pos) {
+    std::string t = tok[pos++];
+    if (t == "#") {
+        return nullptr;
+    }
+    TreeNode* node = new TreeNode{std::stoi(t), nullptr, nullptr};
+    node-&gt;left = read(tok, pos);
+    node-&gt;right = read(tok, pos);
+    return node;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>pos is taken by value, so each call advances only its own copy. The right child starts from the same position the left child did and re-reads the left subtree's tokens. Take std::size_t&amp; pos by reference so one cursor is shared.</p></details>
+    </details>
+  </div>
+</section>

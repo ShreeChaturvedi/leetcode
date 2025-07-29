@@ -1,0 +1,76 @@
+<section class="problem" id="p61" data-num="61" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">61</span>
+    <h2>Maximum Subarray</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Greedy</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can the subarray be empty, can it be all negative, does the sum overflow int. Say: one running sum, cur = max(x, cur + x) restarts at x when the prefix goes net negative, best tracks the peak, seed at nums[0]. O(n) time, O(1) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 10^5 elements, each value -10^4 to 10^4. The subarray is non-empty. Any prefix sum stays within int, so plain int never overflows.">constraints</span>
+  </header>
+
+  <p class="brief">Return the largest sum of any <span class="tip" tabindex="0" data-tip="A run of adjacent elements. The subarray is non-empty, so every answer uses at least one element.">contiguous</span> subarray. Carry one running sum and restart it at the current element the moment the prefix behind you turns into a <span class="tip" tabindex="0" data-tip="A running sum that has gone negative. Drop only a negative prefix, it can only shrink what follows. A prefix of exactly zero is a harmless tie, keep or drop it.">net drag</span>.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[-2,1,-3,4,-1,2,1,-5,4]</code><i>=&gt;</i><code>6</code></span>
+    <span class="ex"><code>[5,4,-1,7,8]</code><i>=&gt;</i><code>23</code></span>
+    <span class="ex"><code>[-3,-1,-2]</code><i>=&gt;</i><code>-1</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">kadane</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Sweep once holding the largest sum of a subarray that ends at the current index, and at each step either extend that run or throw it away and restart at x, because a prefix whose total has gone negative can only shrink whatever follows.</p>
+      <div class="board">
+        <div class="anim" data-anim="p61-kadane"></div>
+        <pre class="code" data-sync><code>// running sum: restart at x when the prefix is a net negative, cur = max(x, cur + x)
+// seed best and cur at nums[0], never 0, so an all-negative array returns its largest element
+int max_subarray(const std::vector&lt;int&gt;&amp; nums) {
+    int best = nums[0];
+    int cur = nums[0];
+    for (std::size_t i = 1; i &lt; nums.size(); ++i) {
+        int x = nums[i];
+        cur = std::max(x, cur + x);
+        best = std::max(best, cur);
+    }
+    return best;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, one running sum</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>seed the answer at zero</summary>
+      <pre class="code"><code>int best = 0;              // meant nums[0]
+int cur = nums[0];
+for (std::size_t i = 1; i &lt; nums.size(); ++i) {
+    int x = nums[i];
+    cur = std::max(x, cur + x);
+    best = std::max(best, cur);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>On an all-negative array like [-3,-1,-2] every subarray sum is negative, so best never climbs above its seed and this returns 0, a sum no subarray achieves. The real answer is -1, the largest element. Seed best at nums[0].</p></details>
+    </details>
+
+    <details class="pit2"><summary>floor the running sum at zero</summary>
+      <pre class="code"><code>int best = nums[0];
+int cur = 0;
+for (const int x : nums) {
+    cur = std::max(0, cur + x);   // floor at 0, not restart at x
+    best = std::max(best, cur);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Flooring cur at 0 restarts the run with an empty prefix, but the subarray must be non-empty. On any all-negative input cur can never leave 0, so best is dragged up to 0 and [-3,-1,-2] returns 0. The rule cur = max(x, cur + x) restarts at x, a real element, never at nothing.</p></details>
+    </details>
+
+    <details class="pit2"><summary>restart whenever the element is negative</summary>
+      <pre class="code"><code>if (nums[i] &lt; 0) cur = nums[i];    // restart on a negative element
+else cur = cur + nums[i];
+best = std::max(best, cur);</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The restart must key off the accumulated prefix cur, not the current element. A lone negative inside a strong positive run should be absorbed. On [4,-1,2,1] this dumps the run at the -1 and returns 4, missing 6. Drop the prefix only when its total cur has gone net negative, a prefix of exactly zero is a harmless tie.</p></details>
+    </details>
+  </div>
+</section>

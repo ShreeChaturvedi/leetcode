@@ -1,0 +1,92 @@
+<section class="problem" id="p15" data-num="15" data-diff="Hard">
+  <header class="prob-head">
+    <span class="pnum">15</span>
+    <h2>Minimum Window Substring</h2>
+    <span class="badge d-h">Hard</span>
+    <span class="badge cat">Sliding window</span>
+    <span class="chip" tabindex="0" data-pop="Ask: case sensitive? ASCII alphabet? can t repeat a letter (yes, counts matter)? is the answer unique? Say: expand right to cover t, shrink left to the minimum, O(|s|+|t|) time, O(alphabet) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 <= |s|, |t| <= 100000. s and t are upper and lower case English letters. The answer window is unique when it exists, otherwise return the empty string. t may repeat a letter, so counts matter.">constraints</span>
+  </header>
+
+  <p class="brief">Return the shortest contiguous window of <code>s</code> that contains every character of <code>t</code>, counting <span class="tip" tabindex="0" data-tip="If t is AABC the window must hold two A's, not one. Track counts, not just presence.">repeats</span>. Empty string if none exists.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"ADOBECODEBANC", "ABC"</code><i>=&gt;</i><code>"BANC"</code></span>
+    <span class="ex"><code>"a", "a"</code><i>=&gt;</i><code>"a"</code></span>
+    <span class="ex"><code>"a", "aa"</code><i>=&gt;</i><code>""</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">need / have window</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Grow the window rightward until it covers every needed character, then shrink it from the left while it stays <span class="tip" tabindex="0" data-tip="Valid means have == required: every distinct char of t is present in at least its needed count.">valid</span>, keeping the smallest valid window seen.</p>
+      <div class="board">
+        <div class="anim" data-anim="p15-window"></div>
+        <pre class="code" data-sync><code>// need[c] = how many of char c the target t requires
+// expand right to cover t, then shrink left to the smallest window
+std::string min_window(const std::string&amp; s, const std::string&amp; t) {
+    std::array&lt;int, 128&gt; need{};
+    for (const unsigned char c : t) ++need[c];
+    std::size_t required = 0;
+    for (const int n : need) if (n &gt; 0) ++required;
+    std::array&lt;int, 128&gt; window{};
+    std::size_t have = 0, left = 0;
+    std::size_t best_len = s.size() + 1, best_left = 0;
+    for (std::size_t right = 0; right &lt; s.size(); ++right) {
+        unsigned char c = s[right];
+        ++window[c];
+        if (need[c] &gt; 0 &amp;&amp; window[c] == need[c]) ++have;
+        while (have == required) {
+            if (right - left + 1 &lt; best_len) {
+                best_len = right - left + 1;
+                best_left = left;
+            }
+            unsigned char d = s[left];
+            --window[d];
+            if (need[d] &gt; 0 &amp;&amp; window[d] &lt; need[d]) --have;
+            ++left;
+        }
+    }
+    return best_len == s.size() + 1 ? "" : s.substr(best_left, best_len);
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(|s|+|t|)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">each index enters and leaves the window once, the two 128-slot tables are constant regardless of input</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>count coverage as needed chars appear</summary>
+      <pre class="code"><code>++window[c];
+if (need[c] &gt; 0) ++have;          // bump on every needed char seen
+while (have == required) {
+    // record best, shrink from left, drop have symmetrically
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The have counter tracks occurrences, not distinct satisfied chars, so two A's plus one B make have == required while C is still missing, and you accept a window that lacks t. Bump have only when window[c] first equals need[c].</p></details>
+    </details>
+
+    <details class="pit2"><summary>shrink the valid window</summary>
+      <pre class="code"><code>if (need[c] &gt; 0 &amp;&amp; window[c] == need[c]) ++have;
+if (have == required) {           // one shrink step, then move on
+    // ... record best window (best_len, best_left) ...
+    unsigned char d = s[left];
+    --window[d];
+    if (need[d] &gt; 0 &amp;&amp; window[d] &lt; need[d]) --have;
+    ++left;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The if trims a single char per right, so left never catches up and a window that could shrink several steps is measured at its wide size. Use while to shrink fully while have == required.</p></details>
+    </details>
+
+    <details class="pit2"><summary>the no-window sentinel</summary>
+      <pre class="code"><code>std::size_t best_len = -1;         // sentinel: no window yet
+// ... expand and shrink, best_len keeps the minimum length ...
+if (best_len &lt; 0) return "";       // guard: nothing found
+return s.substr(best_left, best_len);</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Since best_len is unsigned, best_len &lt; 0 is never true, so with no window found it wraps to a huge value and substr returns garbage. Use a real sentinel like s.size() + 1 and compare against it.</p></details>
+    </details>
+  </div>
+</section>

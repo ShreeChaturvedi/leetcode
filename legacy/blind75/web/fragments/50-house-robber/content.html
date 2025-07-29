@@ -1,0 +1,80 @@
+<section class="problem" id="p50" data-num="50" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">50</span>
+    <h2>House Robber</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can values be zero, is the street a line or a loop. Say: two running totals, take = best if this house is robbed = prev skip + value, skip = best of the previous pair. O(n) time, O(1) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 100 houses, each value 0 to 400. Houses sit in a row, robbing two adjacent houses trips the alarm.">constraints</span>
+  </header>
+
+  <p class="brief">Houses in a row each hold cash. Robbing two <span class="tip" tabindex="0" data-tip="No two neighbors. You may skip more than one house in a row, so the robbed set is any subset with no adjacent pair.">adjacent</span> houses trips the alarm. Return the most you can steal.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[2,7,9,3,1]</code><i>=&gt;</i><code>12</code></span>
+    <span class="ex"><code>[1,2,3,1]</code><i>=&gt;</i><code>4</code></span>
+    <span class="ex"><code>[2,1,1,2]</code><i>=&gt;</i><code>4</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">rob or skip rolling pair</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Walk the houses once carrying two totals, take (rob this house, built on the previous skip) and skip (the better of the previous pair), then answer with the larger.</p>
+      <div class="board">
+        <div class="anim" data-anim="p50-rob"></div>
+        <pre class="code" data-sync><code>// take = best loot if this house is robbed, skip = best if it is not
+// hold the old pair in temps, then take from old skip, skip from old max
+int rob(const std::vector&lt;int&gt;&amp; nums) {
+    int take = 0;
+    int skip = 0;
+    for (const int value : nums) {
+        int prev_take = take;
+        int prev_skip = skip;
+        take = prev_skip + value;
+        skip = std::max(prev_take, prev_skip);
+    }
+    return std::max(take, skip);
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, two rolling ints</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>rolling pair, updated in place with no temps</summary>
+      <pre class="code"><code>for (const int value : nums) {
+    take = skip + value;              // rob this house
+    skip = std::max(take, skip);      // skip this house
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>skip reads the take you just overwrote, so it sees the freshly robbed value as still skippable. Since value is non-negative the new take always wins, skip collapses onto it, and the pair ends up robbing every house. Freeze the old pair in temps first.</p></details>
+    </details>
+
+    <details class="pit2"><summary>hold the old pair, then update</summary>
+      <pre class="code"><code>int take = 0, skip = 0;
+for (const int value : nums) {
+    int prev_take = take, prev_skip = skip;
+    int take = prev_skip + value;             // meant to update take
+    int skip = std::max(prev_take, prev_skip);
+}
+return std::max(take, skip);</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The inner int take and int skip shadow the outer pair, so they are fresh locals that die each iteration and the rolling totals never move. Return is 0. Drop the inner int, assign to the outer variables.</p></details>
+    </details>
+
+    <details class="pit2"><summary>alarm forbids adjacent, so take every other house</summary>
+      <pre class="code"><code>int rob(const std::vector&lt;int&gt;&amp; nums) {
+    int even = 0, odd = 0;
+    for (std::size_t i = 0; i &lt; nums.size(); ++i) {
+        if (i % 2 == 0) even += nums[i];
+        else odd += nums[i];
+    }
+    return std::max(even, odd);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The rule bans only adjacent pairs, not every-other. You may skip two houses in a row. On [2,1,1,9] the even and odd sums are 3 and 10, but robbing houses 0 and 3 gives 11. Two fixed alternating patterns miss it.</p></details>
+    </details>
+  </div>
+</section>

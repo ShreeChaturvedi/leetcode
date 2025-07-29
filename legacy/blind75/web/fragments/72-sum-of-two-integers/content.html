@@ -1,0 +1,69 @@
+<section class="problem" id="p72" data-num="72" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">72</span>
+    <h2>Sum of Two Integers</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Bit manipulation</span>
+    <span class="chip" tabindex="0" data-pop="Ask: integer width, and may I use unsigned inside. Say: a ^ b is the columnwise sum, (a &amp; b) &lt;&lt; 1 is the carry, and I loop folding the carry in until it is 0. The carry only shifts left, so it dies within the word width. O(1) time and space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="a and b are 32-bit signed ints from -1000 to 1000. The + and - operators are off limits.">constraints</span>
+  </header>
+
+  <p class="brief">Add a and b without using + or -. Two's complement lets one <span class="tip" tabindex="0" data-tip="a ^ b is the sum with no carries, (a &amp; b) &lt;&lt; 1 is the carry. Loop, folding the carry into the sum, until the carry is zero.">xor plus carry loop</span> handle negatives too, so run it on unsigned int and cast the result back.</p>
+
+  <div class="exs">
+    <span class="ex"><code>11, 5</code><i>=&gt;</i><code>16</code></span>
+    <span class="ex"><code>2, 3</code><i>=&gt;</i><code>5</code></span>
+    <span class="ex"><code>-2, 3</code><i>=&gt;</i><code>1</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">xor plus carry loop</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Add the columns with a ^ b, snag every two-ones column as a carry via (a &amp; b) &lt;&lt; 1, then fold that carry back into the sum and repeat until the carry hits zero.</p>
+      <div class="board">
+        <div class="anim" data-anim="p72-adder"></div>
+        <pre class="code" data-sync><code>// add a and b without + or -, done in unsigned so the shift stays well defined
+// a ^ b sums each column, (a &amp; b) &lt;&lt; 1 is the carry to fold in next
+int get_sum(int a, int b) {
+    unsigned int x = a;                     // unsigned int is 32-bit here
+    unsigned int y = b;
+    while (y != 0) {
+        unsigned int carry = (x &amp; y) &lt;&lt; 1;  // shared bits, shifted up one
+        x = x ^ y;                          // sum with no carries
+        y = carry;                          // fold the carry in next pass
+    }
+    return static_cast&lt;int&gt;(x);             // two's complement wraps back
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(1)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">fixed width, one pass per bit as the carry marches left</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>carry loop on signed int</summary>
+      <pre class="code"><code>int get_sum(int a, int b) {
+    while (b != 0) {
+        int carry = (a &amp; b) &lt;&lt; 1;   // a &amp; b may be negative
+        a = a ^ b;
+        b = carry;
+    }
+    return a;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When a &amp; b has its top bit set the value is negative, and left-shifting a negative signed int is undefined behavior. Copy a and b into unsigned int, loop there, then cast the result back.</p></details>
+    </details>
+
+    <details class="pit2"><summary>xor before carry, no temp</summary>
+      <pre class="code"><code>while (y != 0) {
+    x = x ^ y;                          // sum first...
+    unsigned int carry = (x &amp; y) &lt;&lt; 1;  // ...carry now reads the new x
+    y = carry;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The carry has to read the old x, but the xor already overwrote it, so (x &amp; y) uses the summed value and the answer is wrong. Compute carry before the xor, or stash x in a temp first.</p></details>
+    </details>
+  </div>
+</section>

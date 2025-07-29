@@ -1,0 +1,77 @@
+<section class="problem" id="p55" data-num="55" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">55</span>
+    <h2>Coin Change</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: is each coin reusable, are values non-negative, what to return when the amount is unmakeable. Say: dp[a] holds the fewest coins for amount a, relax against dp[a - c] + 1 over each coin. O(amount x coins) time, O(amount) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 12 coin types, each from 1 to 2^31 - 1. Amount 0 to 10^4. Coins may repeat any number of times. Return -1 when no combination sums to the amount.">constraints</span>
+  </header>
+
+  <p class="brief">Return the <span class="tip" tabindex="0" data-tip="Minimize the coin count, not the number of distinct denominations. Order does not matter.">fewest</span> coins from the given denominations that sum to amount, or -1 if it cannot be made. Each coin is reusable without limit.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[1,2,5], 11</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>[2], 3</code><i>=&gt;</i><code>-1</code></span>
+    <span class="ex"><code>[1], 0</code><i>=&gt;</i><code>0</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">bottom-up min table</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Fill a table where dp[a] is the fewest coins that make amount a, building a upward from 1 and relaxing dp[a] against dp[a - c] + 1 for every coin c that fits.</p>
+      <div class="board">
+        <div class="anim" data-anim="p55-dp"></div>
+        <pre class="code" data-sync><code>// dp[a] = fewest coins for amount a, sentinel amount + 1 means unreachable
+int coin_change(const std::vector&lt;int&gt;&amp; coins, int amount) {
+    std::vector&lt;int&gt; dp(amount + 1, amount + 1);
+    dp[0] = 0;
+    for (int a = 1; a &lt;= amount; ++a) {
+        for (const int c : coins) {
+            if (c &lt;= a) {
+                dp[a] = std::min(dp[a], dp[a - c] + 1);
+            }
+        }
+    }
+    return dp[amount] &gt; amount ? -1 : dp[amount];
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(A&#183;C)</b></span><span>Space <b>O(A)</b></span><span class="cxnote">A amount, C coin count</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>seed the table with INT_MAX as infinity</summary>
+      <pre class="code"><code>std::vector&lt;int&gt; dp(amount + 1, INT_MAX);   // "infinity"
+dp[0] = 0;
+// ... relax over each coin ...
+dp[a] = std::min(dp[a], dp[a - c] + 1);        // dp[a - c] may be INT_MAX</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When dp[a - c] is still INT_MAX, dp[a - c] + 1 overflows to a negative number, so std::min latches onto garbage and reports an impossible count. Seed with amount + 1 instead, a value no real answer can reach and one that never overflows.</p></details>
+    </details>
+
+    <details class="pit2"><summary>return the target cell directly</summary>
+      <pre class="code"><code>// dp filled correctly with the amount + 1 sentinel
+return dp[amount];</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>An unmakeable amount leaves dp[amount] at the sentinel, so this returns amount + 1 instead of -1. Guard it: return dp[amount] &gt; amount ? -1 : dp[amount].</p></details>
+    </details>
+
+    <details class="pit2"><summary>recurse over every coin with no cache</summary>
+      <pre class="code"><code>int fewest(const std::vector&lt;int&gt;&amp; coins, int amount) {
+    if (amount == 0) return 0;
+    if (amount &lt; 0) return -1;
+    int best = INT_MAX;
+    for (const int c : coins) {
+        int sub = fewest(coins, amount - c);   // re-solves from scratch
+        if (sub != -1) best = std::min(best, sub + 1);
+    }
+    return best == INT_MAX ? -1 : best;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Correct, but every call re-solves the same amounts, so the recursion branches to O(coins^amount). Memoize each amount's answer, or fill a table bottom up, to collapse it to O(amount x coins).</p></details>
+    </details>
+  </div>
+</section>

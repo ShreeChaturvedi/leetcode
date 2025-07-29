@@ -1,0 +1,74 @@
+<section class="problem" id="p11" data-num="11" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">11</span>
+    <h2>Container With Most Water</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Two pointers</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are heights non-negative, is n at least 2, do the walls have zero width. Say: two pointers from both ends, drop the shorter wall each step, O(n) time and O(1) space. Brute force is O(n squared) over all pairs.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="n from 2 to 100000, each height from 0 to 10000.">constraints</span>
+  </header>
+
+  <p class="brief">Each index is a vertical wall of that height. Pick the two walls whose pool, the shorter wall's height times the <span class="tip" tabindex="0" data-tip="Width is right minus left, the distance between the two posts, not the count of bars sitting between them.">gap</span> between them, holds the most water.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[1,8,6,2,5,4,8,3,7]</code><i>=&gt;</i><code>49</code></span>
+    <span class="ex"><code>[1,1]</code><i>=&gt;</i><code>1</code></span>
+    <span class="ex"><code>[4,3,2,1,4]</code><i>=&gt;</i><code>16</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">drop the dominated endpoint</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Start at the widest pool and keep discarding the shorter wall, since it can never do better than the pool it already sits in.</p>
+      <div class="board">
+        <div class="anim" data-anim="p11-water"></div>
+        <pre class="code" data-sync><code>// area = shorter wall height * width, the short wall caps it
+// its widest pool is right now, so drop it and step inward
+int max_water(const std::vector&lt;int&gt;&amp; heights) {
+    int left = 0;
+    int right = static_cast&lt;int&gt;(heights.size()) - 1;
+    int best = 0;
+    while (left &lt; right) {
+        int h = std::min(heights[left], heights[right]);
+        int area = h * (right - left);
+        best = std::max(best, area);
+        if (heights[left] &lt; heights[right]) ++left;
+        else --right;
+    }
+    return best;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, two pointers</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>choosing which wall to advance</summary>
+      <pre class="code"><code>// pick which wall to move
+if (heights[left] &lt; heights[right]) --right;   // move the taller wall
+else ++left;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The exchange argument only dominates the shorter wall. The taller one may still pair with a taller partner farther in for a bigger pool, so moving it steps over the answer. On [1,8,...] this caps everything at height 1 and returns 8, not 49.</p></details>
+    </details>
+
+    <details class="pit2"><summary>measuring the pool's width</summary>
+      <pre class="code"><code>int h = std::min(heights[left], heights[right]);
+int area = h * (right - left + 1);   // width off by one
+best = std::max(best, area);</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Walls are posts, not cells. The width is the gap right - left, the span between the two posts. Adding 1 counts a phantom wall and inflates every area, reporting 56 here instead of 49.</p></details>
+    </details>
+
+    <details class="pit2"><summary>advancing on every comparison</summary>
+      <pre class="code"><code>while (left &lt; right) {
+    best = std::max(best, area_of(left, right));
+    if (heights[left] &lt; heights[right]) ++left;
+    else if (heights[left] &gt; heights[right]) --right;   // tie: neither moves
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>On a tie either move is safe, but you still have to move one. The else if lets equal heights fall through, so neither pointer advances and the loop spins forever. Fold the tie into one side with a plain else.</p></details>
+    </details>
+  </div>
+</section>

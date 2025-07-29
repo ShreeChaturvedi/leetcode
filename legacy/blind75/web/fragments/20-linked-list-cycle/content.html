@@ -1,0 +1,88 @@
+<section class="problem" id="p20" data-num="20" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">20</span>
+    <h2>Linked List Cycle</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Linked list</span>
+    <span class="chip" tabindex="0" data-pop="Ask: may I mutate nodes or add a visited flag, how large can the list get. Say: a hash set of node addresses is O(n) time and O(n) space. Floyd's slow and fast pointers detect it in O(n) time and O(1) space, so I default to Floyd.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 0 to 10000. Node values -100000 to 100000. pos is the index the tail connects to, or -1 for no cycle.">constraints</span>
+  </header>
+
+  <p class="brief">Return true when the linked list has a <span class="tip" tabindex="0" data-tip="Some node's next pointer points back to an earlier node, so a walk never reaches null.">cycle</span>, false when the walk reaches null. Detect it without mutating the nodes.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[3,2,0,-4] pos=1</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>[1,2] pos=0</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>[1] pos=-1</code><i>=&gt;</i><code>false</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">visited set</button>
+      <button class="seg" role="tab">floyd slow / fast</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Store every node's address in a hash set as you walk, and if you ever reach a node already in the set the list loops.</p>
+      <pre class="code"><code>// struct ListNode { int val; ListNode* next; }; assumed
+// remember every node seen, a repeat means a cycle
+bool has_cycle(ListNode* head) {
+    std::unordered_set&lt;ListNode*&gt; seen;
+    for (ListNode* cur = head; cur != nullptr; cur = cur-&gt;next) {
+        if (!seen.insert(cur).second) {
+            return true;           // node already visited
+        }
+    }
+    return false;                  // walked off the end, no cycle
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">n node addresses stored</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Advance a slow pointer one node and a fast pointer two nodes per step, and inside a cycle fast closes the gap on slow by one each loop until they land on the <span class="tip" tabindex="0" data-tip="Equal by address, the same ListNode*, not merely equal values.">same node</span>.</p>
+      <div class="board">
+        <div class="anim" data-anim="p20-floyd"></div>
+        <pre class="code" data-sync><code>// struct ListNode { int val; ListNode* next; }; assumed
+// slow +1, fast +2, they meet iff a cycle exists
+bool has_cycle(ListNode* head) {
+    ListNode* slow = head;
+    ListNode* fast = head;
+    while (fast != nullptr &amp;&amp; fast-&gt;next != nullptr) {
+        slow = slow-&gt;next;         // one step
+        fast = fast-&gt;next-&gt;next;   // two steps
+        if (slow == fast) {
+            return true;           // same node, cycle
+        }
+    }
+    return false;                  // fast hit null, acyclic
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">two pointers, no allocation</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>floyd loop, fast advances two nodes</summary>
+      <pre class="code"><code>while (fast != nullptr) {           // missing fast-&gt;next check
+    slow = slow-&gt;next;
+    fast = fast-&gt;next-&gt;next;         // two hops, unguarded
+    if (slow == fast) {
+        return true;
+    }
+}
+return false;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>On an acyclic list fast-&gt;next becomes null, so fast-&gt;next-&gt;next dereferences null and crashes. The loop must check fast and fast-&gt;next before the two hops.</p></details>
+    </details>
+
+    <details class="pit2"><summary>floyd collision test</summary>
+      <pre class="code"><code>slow = slow-&gt;next;
+fast = fast-&gt;next-&gt;next;
+if (slow-&gt;val == fast-&gt;val) {        // compares payloads
+    return true;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Different nodes can hold equal values, so this reports a cycle that is not there. Compare the node addresses with slow == fast, not the payloads.</p></details>
+    </details>
+  </div>
+</section>

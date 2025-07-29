@@ -1,0 +1,84 @@
+<section class="problem" id="p34" data-num="34" data-diff="Hard">
+  <header class="prob-head">
+    <span class="pnum">34</span>
+    <h2>Binary Tree Maximum Path Sum</h2>
+    <span class="badge d-h">Hard</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can node values be negative, must the path include the root, can the tree be empty. Say: one post-order pass, each node returns its best single-arm gain, a global best tracks the largest sum bending through a node. O(n) time, O(h) stack.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 1 to 30000, node values -1000 to 1000.">constraints</span>
+  </header>
+
+  <p class="brief">Find the largest sum over any <span class="tip" tabindex="0" data-tip="A path is a chain of connected nodes, each used at most once. It bends through one node at most and need not touch the root.">path</span> in a binary tree, where a path is a chain of connected nodes and need not pass through the root.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[1,2,3]</code><i>=&gt;</i><code>6</code></span>
+    <span class="ex"><code>[-10,9,20,null,null,15,7]</code><i>=&gt;</i><code>42</code></span>
+    <span class="ex"><code>[-3]</code><i>=&gt;</i><code>-3</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">gain dfs</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Each node hands its parent the best sum of one downward arm, while a global best records the largest sum that bends through any single node using both arms.</p>
+      <div class="board">
+        <div class="anim" data-anim="p34-gain"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// gain(node): best sum of one downward arm starting at node
+int best;                                   // global, seeded with the root value
+int gain(TreeNode* node) {
+    if (node == nullptr) {
+        return 0;                           // a null arm adds nothing
+    }
+    int left = std::max(gain(node-&gt;left), 0);   // drop the left arm if it hurts
+    int right = std::max(gain(node-&gt;right), 0); // drop the right arm if it hurts
+    int through = node-&gt;val + left + right;      // path bending through node
+    best = std::max(best, through);             // a bend here may be the answer
+    return node-&gt;val + std::max(left, right);    // hand parent one arm only
+}
+int max_path_sum(TreeNode* root) {
+    best = root-&gt;val;                           // not 0: the tree may be all negative
+    gain(root);
+    return best;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(h)</b></span><span class="cxnote">h stack frames, the tree height</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>gain returns the sum through both children</summary>
+      <pre class="code"><code>int gain(TreeNode* node) {
+    if (node == nullptr) return 0;
+    int left = std::max(gain(node-&gt;left), 0);
+    int right = std::max(gain(node-&gt;right), 0);
+    int through = node-&gt;val + left + right;
+    best = std::max(best, through);
+    return through;                 // hand the through sum up
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A path bends through a node only once. Returning through lets the parent extend into both of this node's arms, forking a second time and reusing a node. Return node-&gt;val + max(left, right), one arm only.</p></details>
+    </details>
+
+    <details class="pit2"><summary>gain without the zero clamp</summary>
+      <pre class="code"><code>int left = gain(node-&gt;left);    // no max(_, 0)
+int right = gain(node-&gt;right);   // no max(_, 0)
+int through = node-&gt;val + left + right;
+best = std::max(best, through);
+return node-&gt;val + std::max(left, right);</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A negative arm should be dropped, not added. Without max(gain, 0) a losing subtree drags every through sum down, so a node with one strong arm and one negative arm reports far less than its real best. Clamp each arm at 0.</p></details>
+    </details>
+
+    <details class="pit2"><summary>seed the global best at zero</summary>
+      <pre class="code"><code>int best = 0;                       // start at zero
+int max_path_sum(TreeNode* root) {
+    gain(root);
+    return best;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>An all-negative tree has an all-negative answer, but best clamped at 0 never drops below it, so it wrongly returns 0. Seed best with root-&gt;val, a real node value the answer can match.</p></details>
+    </details>
+  </div>
+</section>

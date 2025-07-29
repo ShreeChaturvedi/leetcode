@@ -1,0 +1,86 @@
+<section class="problem" id="p47" data-num="47" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">47</span>
+    <h2>Number of Connected Components</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Graph</span>
+    <span class="chip" tabindex="0" data-pop="Ask: undirected edges, can an edge repeat or self-loop, labels 0 to n-1. Say: union-find, start at n groups and union each edge's endpoints, drop the count only when the two roots differ. Near-constant find, O(E a(n)) overall.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 2000 nodes labeled 0 to n-1. 0 to 5000 undirected edges, each [a, b] with a != b and no repeated pair. Return the number of connected components.">constraints</span>
+  </header>
+
+  <p class="brief">n nodes labeled 0 to n-1 and a list of undirected edges. Return how many <span class="tip" tabindex="0" data-tip="A maximal set of nodes each reachable from the others through edges. An isolated node is its own component.">connected components</span> the graph splits into.</p>
+
+  <div class="exs">
+    <span class="ex"><code>6, [[0,1],[1,2],[0,2],[3,4],[4,5]]</code><i>=&gt;</i><code>2</code></span>
+    <span class="ex"><code>5, [[0,1],[1,2],[3,4]]</code><i>=&gt;</i><code>2</code></span>
+    <span class="ex"><code>5, [[0,1],[1,2],[2,3],[3,4]]</code><i>=&gt;</i><code>1</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">union-find countdown</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Give every node its own group, then for each edge take both endpoints' <span class="tip" tabindex="0" data-tip="A group's representative. Follow a node's parent pointers until one points at itself, that node is the root.">roots</span> and, only when the roots differ, link them and drop the group count by one.</p>
+      <div class="board">
+        <div class="anim" data-anim="p47-count"></div>
+        <pre class="code" data-sync><code>// find with path halving: climb to the root, flattening the path on the way
+int find(std::vector&lt;int&gt;&amp; parent, int x) {
+    while (parent[x] != x) {
+        parent[x] = parent[parent[x]];   // hop x up to its grandparent
+        x = parent[x];
+    }
+    return x;
+}
+
+// start at n groups, drop the count when an edge unites two different roots
+int count_components(int n, const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; edges) {
+    std::vector&lt;int&gt; parent(n);
+    for (int i = 0; i &lt; n; ++i) parent[i] = i;   // every node its own root
+    int count = n;
+    for (const auto&amp; e : edges) {
+        int ra = find(parent, e[0]);
+        int rb = find(parent, e[1]);
+        if (ra == rb) continue;          // already one group, edge changes nothing
+        parent[ra] = rb;                 // union: hang a's root under b's
+        --count;                         // two groups merged into one
+    }
+    return count;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(E α(n))</b></span><span>Space <b>O(n)</b></span><span class="cxnote">α = inverse Ackermann, effectively constant</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>drop the count once per edge</summary>
+      <pre class="code"><code>for (const auto&amp; e : edges) {
+    int ra = find(parent, e[0]);
+    int rb = find(parent, e[1]);
+    parent[ra] = rb;
+    --count;                 // one decrement per edge
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A redundant edge whose endpoints already share a root still runs --count, so the answer comes out too low. On the 6-node example it returns 1 instead of 2. Gate both the union and the decrement on ra != rb.</p></details>
+    </details>
+
+    <details class="pit2"><summary>skip an edge that joins nothing</summary>
+      <pre class="code"><code>int ra = find(parent, e[0]);
+int rb = find(parent, e[1]);
+if (e[0] == e[1]) continue;   // skip self-loops only
+parent[ra] = rb;
+--count;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>e[0] and e[1] are node labels, so this only skips a self-loop. Two nodes already in one group have equal roots but different labels, so the edge still fires --count. Compare ra and rb, the roots, not e[0] and e[1].</p></details>
+    </details>
+
+    <details class="pit2"><summary>count components by dfs over the edges</summary>
+      <pre class="code"><code>// build adjacency for a dfs count instead
+for (const auto&amp; e : edges) {
+    adj[e[0]].push_back(e[1]);   // undirected edge, one direction
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>An undirected edge has to run both ways. With only e[0] -&gt; e[1] pushed, a dfs started at e[1] never walks back to e[0], so one real component gets scanned as several and the count is too high. Push adj[e[1]].push_back(e[0]) as well.</p></details>
+    </details>
+  </div>
+</section>

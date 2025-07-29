@@ -1,0 +1,77 @@
+<section class="problem" id="p66" data-num="66" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">66</span>
+    <h2>Meeting Rooms</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Intervals</span>
+    <span class="chip" tabindex="0" data-pop="Ask: do meetings that touch at an endpoint count as overlapping? Say: no, back to back is fine, so the test is strict less-than. Sorting by start is O(n log n), then a single adjacent scan is enough, O(1) extra space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="0 to 10^4 meetings. each is [start, end] with 0 &lt;= start &lt; end &lt;= 10^6.">constraints</span>
+  </header>
+
+  <p class="brief">Given a set of meeting intervals [start, end], can one person attend all of them? Yes only if no two <span class="tip" tabindex="0" data-tip="Meetings that touch, one ending exactly when the next starts, do not overlap. The conflict test is strict less-than.">overlap</span>.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[[0,5],[5,10],[15,20]]</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>[[0,30],[5,10],[15,20]]</code><i>=&gt;</i><code>false</code></span>
+    <span class="ex"><code>[[7,10],[2,4]]</code><i>=&gt;</i><code>true</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">sort + adjacent check</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Sort the meetings by start time, then any meeting that begins before the one before it ends is an unavoidable conflict.</p>
+      <div class="board">
+        <div class="anim" data-anim="p66-rooms"></div>
+        <pre class="code" data-sync><code>// sort by start (lexicographic on [start, end]), then scan neighbors
+bool can_attend_all(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; intervals) {
+    std::sort(intervals.begin(), intervals.end());
+    for (std::size_t i = 1; i &lt; intervals.size(); ++i) {
+        // meeting i starts before meeting i-1 ends -&gt; overlap
+        if (intervals[i][0] &lt; intervals[i - 1][1]) {
+            return false;
+        }
+    }
+    return true;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n log n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">sort dominates, one adjacent scan</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>reject any two meetings that overlap or touch</summary>
+      <pre class="code"><code>std::sort(intervals.begin(), intervals.end());
+for (std::size_t i = 1; i &lt; intervals.size(); ++i) {
+    if (intervals[i][0] &lt;= intervals[i - 1][1]) {   // &lt;= not &lt;
+        return false;
+    }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A meeting ending at 10 and the next starting at 10 do not overlap, they are back to back. &lt;= rejects them. The overlap test is strict less-than.</p></details>
+    </details>
+
+    <details class="pit2"><summary>scan neighbors for an overlap</summary>
+      <pre class="code"><code>// intervals used in given order, no std::sort
+for (std::size_t i = 1; i &lt; intervals.size(); ++i) {
+    if (intervals[i][0] &lt; intervals[i - 1][1]) {
+        return false;
+    }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Adjacent checks are valid only after sorting by start. Given [[10,20],[0,5]] the two do not overlap, but unsorted the scan sees 0 &lt; 20 and falsely reports a conflict.</p></details>
+    </details>
+
+    <details class="pit2"><summary>overlap when this meeting ends before the last one</summary>
+      <pre class="code"><code>std::sort(intervals.begin(), intervals.end());
+for (std::size_t i = 1; i &lt; intervals.size(); ++i) {
+    if (intervals[i][1] &lt; intervals[i - 1][1]) {   // compares ends
+        return false;
+    }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>This compares end times. Overlap is the current start before the previous end, intervals[i][0] &lt; intervals[i-1][1]. As written, [0,5] then [3,10] wrongly passes.</p></details>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+<section class="problem" id="p19" data-num="19" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">19</span>
+    <h2>Merge Two Sorted Lists</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Linked list</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are both lists sorted ascending, may I splice the input nodes or must I copy, how are ties ordered. Say: one linear pass with a dummy head is O(n+m) time, O(1) extra space. Recursion is O(n+m) time but O(n+m) stack.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Each list 0 to 50 nodes, node values -100 to 100, both lists sorted in non-decreasing order.">constraints</span>
+  </header>
+
+  <p class="brief">Merge two sorted linked lists into one sorted list, <span class="tip" tabindex="0" data-tip="Reuse the existing nodes, just rewire their next pointers. Allocate nothing.">splicing</span> the existing nodes. Return the new head.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[1,2,4]</code><i>+</i><code>[1,3,4]</code><i>=&gt;</i><code>[1,1,2,3,4,4]</code></span>
+    <span class="ex"><code>[]</code><i>+</i><code>[]</code><i>=&gt;</i><code>[]</code></span>
+    <span class="ex"><code>[]</code><i>+</i><code>[0]</code><i>=&gt;</i><code>[0]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">dummy head splice</button>
+      <button class="seg" role="tab">recursive</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Root the result at a throwaway dummy node so the first splice needs no special case, walk a tail pointer down it splicing whichever head is smaller, then hook the leftover list on in one assignment.</p>
+      <div class="board">
+        <div class="anim" data-anim="p19-merge"></div>
+        <pre class="code" data-sync><code>// struct ListNode { int val; ListNode* next; }; assumed
+// splice the smaller head onto a dummy-rooted result
+ListNode* merge_two_lists(ListNode* a, ListNode* b) {
+    ListNode dummy{};                       // next holds the head
+    ListNode* tail = &amp;dummy;
+    while (a != nullptr &amp;&amp; b != nullptr) {
+        if (a-&gt;val &lt;= b-&gt;val) {             // ties take a, stable
+            tail-&gt;next = a;                 // splice a's head
+            a = a-&gt;next;                    // advance the taken list
+        } else {
+            tail-&gt;next = b;
+            b = b-&gt;next;
+        }
+        tail = tail-&gt;next;                  // tail follows the node
+    }
+    tail-&gt;next = (a != nullptr) ? a : b;    // append the survivor
+    return dummy.next;                      // real head, not dummy
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n+m)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, splice in place</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Whichever head is smaller becomes the merged head, and its next is the merge of the rest, bottoming out when either list is empty.</p>
+      <pre class="code"><code>// struct ListNode { int val; ListNode* next; }; assumed
+// the smaller head owns the merge of everything behind it
+ListNode* merge_two_lists(ListNode* a, ListNode* b) {
+    if (a == nullptr) return b;   // a empty, b is the whole merge
+    if (b == nullptr) return a;
+    if (a-&gt;val &lt;= b-&gt;val) {
+        a-&gt;next = merge_two_lists(a-&gt;next, b);
+        return a;
+    }
+    b-&gt;next = merge_two_lists(a, b-&gt;next);
+    return b;
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n+m)</b></span><span>Space <b>O(n+m)</b></span><span class="cxnote">recursion stack depth</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>splice loop, then return the result</summary>
+      <pre class="code"><code>while (a != nullptr &amp;&amp; b != nullptr) {
+    if (a-&gt;val &lt;= b-&gt;val) { tail-&gt;next = a; a = a-&gt;next; }
+    else                  { tail-&gt;next = b; b = b-&gt;next; }
+    tail = tail-&gt;next;
+}
+return dummy.next;   // loop over, one list still has nodes</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When one list empties the loop stops, but the other still holds sorted nodes. Without tail-&gt;next = the survivor, those nodes are lost and the merge truncates. Append the leftover before returning.</p></details>
+    </details>
+
+    <details class="pit2"><summary>dummy-rooted merge, final return</summary>
+      <pre class="code"><code>ListNode dummy{};
+ListNode* tail = &amp;dummy;
+// ... splice loop, then append survivor ...
+return &amp;dummy;   // hands back the sentinel, not the head</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>dummy is the sentinel, its val is garbage and it lives on the stack. The merged head is dummy.next. Returning &amp;dummy gives back the wrong node (and a dangling pointer). Return dummy.next.</p></details>
+    </details>
+  </div>
+</section>

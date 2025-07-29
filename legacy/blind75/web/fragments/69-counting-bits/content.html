@@ -1,0 +1,69 @@
+<section class="problem" id="p69" data-num="69" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">69</span>
+    <h2>Counting Bits</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Bit manipulation</span>
+    <span class="chip" tabindex="0" data-pop="Ask: is the array inclusive of n, may I allocate a fresh one. Say: bits[i] = bits[i&gt;&gt;1] + (i&amp;1) reuses the already-known half i&gt;&gt;1, so O(n) time and O(n) for the output, a single pass.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="n from 0 to 100000.">constraints</span>
+  </header>
+
+  <p class="brief">Return <span class="tip" tabindex="0" data-tip="Popcount, or Hamming weight: how many bits are set to 1 in the binary form of i.">bits[i]</span> = number of 1-bits in i, for every i from 0 to n. The array has n + 1 entries.</p>
+
+  <div class="exs">
+    <span class="ex"><code>2</code><i>=&gt;</i><code>[0,1,1]</code></span>
+    <span class="ex"><code>5</code><i>=&gt;</i><code>[0,1,1,2,1,2]</code></span>
+    <span class="ex"><code>0</code><i>=&gt;</i><code>[0]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">dp on the shift</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Each i is its <span class="tip" tabindex="0" data-tip="i &gt;&gt; 1 is floor(i / 2): i with its lowest bit shifted off. It was filled earlier in the same loop.">half i &gt;&gt; 1</span> plus one low bit, and that half is already in the table, so bits[i] = bits[i &gt;&gt; 1] + (i &amp; 1) costs O(1).</p>
+      <div class="board">
+        <div class="anim" data-anim="p69-table"></div>
+        <pre class="code" data-sync><code>// bits[i] = number of 1-bits in i.
+// i &gt;&gt; 1 is i with its lowest bit dropped, already counted,
+// and that dropped bit is exactly i &amp; 1.
+std::vector&lt;int&gt; count_bits(int n) {
+    std::vector&lt;int&gt; bits(n + 1, 0);
+    for (std::size_t i = 1; i &lt; bits.size(); ++i) {
+        bits[i] = bits[i &gt;&gt; 1] + (i &amp; 1);
+    }
+    return bits;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">the output table, no extra scratch</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>count each number from scratch</summary>
+      <pre class="code"><code>for (std::size_t i = 0; i &lt; bits.size(); ++i) {
+    int x = i, c = 0;
+    while (x) { c += x &amp; 1; x &gt;&gt;= 1; }   // popcount of i
+    bits[i] = c;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Correct, but it recounts every number from zero, O(n log n). The dp reuses bits[i &gt;&gt; 1] in O(1), which drops the whole thing to O(n).</p></details>
+    </details>
+
+    <details class="pit2"><summary>size the table, then fill it</summary>
+      <pre class="code"><code>std::vector&lt;int&gt; bits(n, 0);        // n buckets
+for (std::size_t i = 1; i &lt; bits.size(); ++i) {
+    bits[i] = bits[i &gt;&gt; 1] + (i &amp; 1);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The answer is inclusive of n, so it needs n + 1 buckets. Sizing bits(n) drops bits[n] and returns a short array. Allocate n + 1.</p></details>
+    </details>
+
+    <details class="pit2"><summary>the sibling relation</summary>
+      <pre class="code"><code>// clear the lowest set bit instead of shifting it off
+bits[i] = bits[i &amp; (i - 1)];</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>i &amp; (i - 1) clears the lowest set bit, so bits[i &amp; (i - 1)] holds exactly one fewer set bit. You must add it back: bits[i] = bits[i &amp; (i - 1)] + 1. Both relations are O(1), know one cold.</p></details>
+    </details>
+  </div>
+</section>

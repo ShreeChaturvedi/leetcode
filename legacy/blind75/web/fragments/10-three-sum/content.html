@@ -1,0 +1,85 @@
+<section class="problem" id="p10" data-num="10" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">10</span>
+    <h2>3Sum</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Two pointers</span>
+    <span class="chip" tabindex="0" data-pop="Ask: may an index repeat inside a triplet, no. Ask: can the input contain duplicates, yes, so the output must dedupe. Say: brute force is O(n^3), sort then a two-pointer sweep per anchor is O(n^2) time, O(1) extra beyond the sort.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="nums.length 3 to 3000. nums[i] in -10^5 to 10^5. The same index may not be used twice inside one triplet.">constraints</span>
+  </header>
+
+  <p class="brief">Return all <span class="tip" tabindex="0" data-tip="Two triplets are the same if they hold the same values, order aside. [-1,0,1] and [0,-1,1] count once.">unique triplets</span> nums[i], nums[j], nums[k] that sum to 0. Distinct indices, and the output holds no duplicate triplet.</p>
+
+  <div class="exs">
+    <span class="ex"><code>nums=[-1,0,1,2,-1,-4]</code><i>=&gt;</i><code>[[-1,-1,2],[-1,0,1]]</code></span>
+    <span class="ex"><code>nums=[0,1,1]</code><i>=&gt;</i><code>[]</code></span>
+    <span class="ex"><code>nums=[0,0,0]</code><i>=&gt;</i><code>[[0,0,0]]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">sort, fix i, converge l and r</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Sort the array, fix each number as an anchor, then converge a left and right <span class="tip" tabindex="0" data-tip="In a sorted array raising l can only grow the sum and lowering r can only shrink it, so one comparison decides which end moves.">pointer</span> inward to find the pair that cancels it to 0, skipping equal values at all three positions so no triplet repeats.</p>
+      <div class="board">
+        <div class="anim" data-anim="p10-3sum"></div>
+        <pre class="code" data-sync><code>// nums sorted ascending, then fix i and converge l, r toward a zero sum
+std::vector&lt;std::vector&lt;int&gt;&gt; three_sum(std::vector&lt;int&gt;&amp; nums) {
+    std::ranges::sort(nums);
+    std::vector&lt;std::vector&lt;int&gt;&gt; out;
+    for (std::size_t i = 0; i &lt; nums.size(); ++i) {
+        if (nums[i] &gt; 0) break;                        // sorted: nothing ahead reaches 0
+        if (i &gt; 0 &amp;&amp; nums[i] == nums[i - 1]) continue;  // skip duplicate anchor
+        std::size_t l = i + 1, r = nums.size() - 1;
+        while (l &lt; r) {
+            const int sum = nums[i] + nums[l] + nums[r];
+            if (sum &lt; 0) ++l;                          // too small, raise the floor
+            else if (sum &gt; 0) --r;                     // too big, lower the ceiling
+            else {
+                out.push_back({nums[i], nums[l], nums[r]});
+                ++l; --r;
+                while (l &lt; r &amp;&amp; nums[l] == nums[l - 1]) ++l;   // skip duplicate l
+                while (l &lt; r &amp;&amp; nums[r] == nums[r + 1]) --r;   // skip duplicate r
+            }
+        }
+    }
+    return out;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n&#178;)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">sort is n log n, then each anchor sweeps the rest once, O(1) beyond the output</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>duplicate-anchor guard</summary>
+      <pre class="code"><code>for (std::size_t i = 0; i &lt; nums.size(); ++i) {
+    if (i + 1 &lt; nums.size() &amp;&amp; nums[i] == nums[i + 1]) continue;  // skip duplicate anchor
+    std::size_t l = i + 1, r = nums.size() - 1;
+    // ... two-pointer sweep ...
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Comparing nums[i] to nums[i + 1] skips the first anchor of a duplicate run and keeps the last, which starts l past the repeat. A triplet that needs the repeated value as its middle element is then lost, so [-1,0,1,2,-1,-4] drops [-1,-1,2]. Compare to nums[i - 1].</p></details>
+    </details>
+
+    <details class="pit2"><summary>record the found triplet</summary>
+      <pre class="code"><code>else {                          // nums[i] + nums[l] + nums[r] == 0
+    ++l; --r;
+    while (l &lt; r &amp;&amp; nums[l] == nums[l - 1]) ++l;
+    while (l &lt; r &amp;&amp; nums[r] == nums[r + 1]) --r;
+    out.push_back({nums[i], nums[l], nums[r]});
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The push must come first. Advancing and deduping l and r before recording stores a triplet the sweep never found, and once the pointers cross it reads across them. On [-1,0,1,2,-1,-4] it loses [-1,-1,2]. Record, then ++l, --r, then skip.</p></details>
+    </details>
+
+    <details class="pit2"><summary>advance past a recorded triplet</summary>
+      <pre class="code"><code>else {                          // found a triplet
+    out.push_back({nums[i], nums[l], nums[r]});
+    ++l; --r;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Without the inner skip loops, the next l and r can hold the same values and the identical triplet is pushed again. On [-2,0,0,2,2] it emits [-2,0,2] twice. After recording, skip equal values on both sides.</p></details>
+    </details>
+  </div>
+</section>

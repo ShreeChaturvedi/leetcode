@@ -1,0 +1,84 @@
+<section class="problem" id="p42" data-num="42" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">42</span>
+    <h2>Number of Islands</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Graphs</span>
+    <span class="chip" tabindex="0" data-pop="Ask: may I mutate the grid (yes, sink land to water), do diagonals connect (no). Say: scan every cell, each unvisited land is a new island and a flood fill erases its component. O(m*n) time, O(m*n) stack worst case.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Grid m and n each 1 to 300. Every cell is '1' land or '0' water.">constraints</span>
+  </header>
+
+  <p class="brief">Count the islands in a grid of '1' land and '0' water. Land joins only through <span class="tip" tabindex="0" data-tip="Up, down, left, right. Diagonally touching land is a separate island.">4-directional</span> neighbors.</p>
+
+  <div class="exs">
+    <span class="ex"><code>["11","11"]</code><i>=&gt;</i><code>1</code></span>
+    <span class="ex"><code>["10","01"]</code><i>=&gt;</i><code>2</code></span>
+    <span class="ex"><code>["1100","1001","0000","0110"]</code><i>=&gt;</i><code>3</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">flood fill dfs</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Scan every cell, and each time you meet unvisited land, add one to the count and <span class="tip" tabindex="0" data-tip="Recurse into the four neighbors, overwriting each '1' to '0'. The whole connected component drains to water and is never seen again.">flood fill</span> its whole connected component to water so no other cell in it is ever counted again.</p>
+      <div class="board">
+        <div class="anim" data-anim="p42-flood"></div>
+        <pre class="code" data-sync><code>// sink one island: flip its connected land to water
+void sink(std::vector&lt;std::vector&lt;char&gt;&gt;&amp; grid, std::size_t r, std::size_t c) {
+    if (grid[r][c] != '1') return;              // water, or already sunk
+    grid[r][c] = '0';                           // mark visited BEFORE recursing
+    if (r + 1 &lt; grid.size())    sink(grid, r + 1, c);   // down
+    if (r &gt; 0)                  sink(grid, r - 1, c);   // up
+    if (c + 1 &lt; grid[0].size()) sink(grid, r, c + 1);   // right
+    if (c &gt; 0)                  sink(grid, r, c - 1);   // left
+}
+
+int num_islands(std::vector&lt;std::vector&lt;char&gt;&gt;&amp; grid) {
+    int count = 0;
+    for (std::size_t r = 0; r &lt; grid.size(); ++r) {
+        for (std::size_t c = 0; c &lt; grid[0].size(); ++c) {
+            if (grid[r][c] == '1') {            // unvisited land: a new island
+                ++count;
+                sink(grid, r, c);               // erase its whole component
+            }
+        }
+    }
+    return count;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(m*n)</b></span><span>Space <b>O(m*n)</b></span><span class="cxnote">stack depth up to one full island</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>flood fill, mark then recurse</summary>
+      <pre class="code"><code>if (grid[r][c] != '1') return;
+if (r + 1 &lt; grid.size())    sink(grid, r + 1, c);   // recurse while cell is still '1'
+if (c + 1 &lt; grid[0].size()) sink(grid, r, c + 1);
+// ...up and left...
+grid[r][c] = '0';                                   // marked visited only now</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The cell is still '1' while it recurses into a neighbor, that neighbor recurses right back into the still-'1' cell, and the two bounce forever until the stack overflows. Overwrite to '0' before recursing.</p></details>
+    </details>
+
+    <details class="pit2"><summary>flood fill with a range guard</summary>
+      <pre class="code"><code>void sink(std::vector&lt;std::vector&lt;char&gt;&gt;&amp; grid, int r, int c) {
+    if (grid[r][c] != '1') return;                    // read the cell first...
+    if (r &lt; 0 || r &gt;= rows || c &lt; 0 || c &gt;= cols) return;  // ...check range after
+    grid[r][c] = '0';
+    sink(grid, r - 1, c);                             // can pass r == -1
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>grid[r][c] is indexed before r and c are known to be in range, so the first off-grid neighbor reads out of bounds. Test the bounds before touching grid[r][c], or guard each recursive call.</p></details>
+    </details>
+
+    <details class="pit2"><summary>flood fill, all eight neighbors</summary>
+      <pre class="code"><code>if (c + 1 &lt; grid[0].size()) sink(grid, r, c + 1);        // right
+if (r + 1 &lt; grid.size() &amp;&amp; c + 1 &lt; grid[0].size())
+    sink(grid, r + 1, c + 1);                            // diagonal too</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Islands connect only through up, down, left, right. Sinking diagonal neighbors merges land that should be two separate islands, so the count comes out too low.</p></details>
+    </details>
+  </div>
+</section>

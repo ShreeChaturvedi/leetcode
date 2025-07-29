@@ -1,0 +1,109 @@
+<section class="problem" id="p75" data-num="75" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">75</span>
+    <h2>Set Matrix Zeroes</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Math &amp; geometry</span>
+    <span class="chip" tabindex="0" data-pop="Ask: may I mutate the matrix in place, is 0 the only trigger value. Say: two sets of zero rows and cols costs O(m+n). reusing row 0 and col 0 as the marks, with two bools for those lines, is O(1) extra. mark first, wipe second.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="rows m and cols n each 1 to 200. cell values fit a 32-bit signed int, so 0 is not special beyond being the trigger.">constraints</span>
+  </header>
+
+  <p class="brief">Wherever a cell is 0, blank its entire row and column. Do it <span class="tip" tabindex="0" data-tip="Mutate the given matrix. Do not allocate a second full-size grid.">in place</span>, no full-size copy.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[[1,1,1],[1,0,1],[1,1,1]]</code><i>=&gt;</i><code>[[1,0,1],[0,0,0],[1,0,1]]</code></span>
+    <span class="ex"><code>[[0,1,2,0],[3,4,5,2],[1,3,1,5]]</code><i>=&gt;</i><code>[[0,0,0,0],[0,4,5,0],[0,3,1,0]]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">marker sets</button>
+      <button class="seg" role="tab">first row and column</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Record which rows and which columns contain a zero in two sets, then blank every cell whose row or column was marked in a second pass.</p>
+      <pre class="code"><code>// record every zero row and zero col, then blank them in a second pass
+void set_zeroes(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; m) {
+    std::size_t rows = m.size(), cols = m[0].size();
+    std::unordered_set&lt;std::size_t&gt; zero_rows, zero_cols;
+    for (std::size_t r = 0; r &lt; rows; ++r)
+        for (std::size_t c = 0; c &lt; cols; ++c)
+            if (m[r][c] == 0) {
+                zero_rows.insert(r);
+                zero_cols.insert(c);
+            }
+    for (std::size_t r = 0; r &lt; rows; ++r)
+        for (std::size_t c = 0; c &lt; cols; ++c)
+            if (zero_rows.contains(r) || zero_cols.contains(c))
+                m[r][c] = 0;
+}</code></pre>
+      <div class="cx"><span>Time <b>O(mn)</b></span><span>Space <b>O(m+n)</b></span><span class="cxnote">two sets of marked lines</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Fold every zero into row 0 and column 0 as <span class="tip" tabindex="0" data-tip="Row 0 records which columns must be zeroed, column 0 records which rows. The grid stores its own bookkeeping.">marker banks</span>, keep two bools for whether those two lines started zeroed, then wipe the interior from the marks before clearing the two lines last.</p>
+      <div class="board">
+        <div class="anim" data-anim="p75-zero"></div>
+        <pre class="code" data-sync><code>// row 0 and col 0 hold the markers. two bools remember whether
+// those two lines themselves began with a zero.
+void set_zeroes(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; m) {
+    std::size_t rows = m.size(), cols = m[0].size();
+    bool row0 = false, col0 = false;
+    // pass 1: fold each zero into its row-0 and col-0 marker
+    for (std::size_t r = 0; r &lt; rows; ++r)
+        for (std::size_t c = 0; c &lt; cols; ++c)
+            if (m[r][c] == 0) {
+                if (r == 0) row0 = true;
+                if (c == 0) col0 = true;
+                m[r][0] = 0;
+                m[0][c] = 0;
+            }
+    // pass 2: wipe the interior from the marks, before row 0 / col 0
+    for (std::size_t r = 1; r &lt; rows; ++r)
+        for (std::size_t c = 1; c &lt; cols; ++c)
+            if (m[r][0] == 0 || m[0][c] == 0)
+                m[r][c] = 0;
+    // pass 3: now clear row 0 and col 0 themselves
+    if (row0)
+        for (std::size_t c = 0; c &lt; cols; ++c) m[0][c] = 0;
+    if (col0)
+        for (std::size_t r = 0; r &lt; rows; ++r) m[r][0] = 0;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(mn)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">row 0 and col 0 reused, two bools</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>clear the two marker lines, then wipe the interior</summary>
+      <pre class="code"><code>// pass 3 done before pass 2
+if (row0) for (std::size_t c = 0; c &lt; cols; ++c) m[0][c] = 0;
+if (col0) for (std::size_t r = 0; r &lt; rows; ++r) m[r][0] = 0;
+for (std::size_t r = 1; r &lt; rows; ++r)
+    for (std::size_t c = 1; c &lt; cols; ++c)
+        if (m[r][0] == 0 || m[0][c] == 0)   // markers already erased
+            m[r][c] = 0;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Clearing row 0 and column 0 first blanks the very flags the interior wipe depends on. Once column 0 is zeroed, every row looks marked and the whole grid goes to zero. Wipe the interior first, clear the two lines last.</p></details>
+    </details>
+
+    <details class="pit2"><summary>one corner marker for both row 0 and column 0</summary>
+      <pre class="code"><code>// after marking and wiping the interior from the banks:
+if (m[0][0] == 0) {                 // did row 0 OR col 0 hold a zero?
+    for (std::size_t c = 0; c &lt; cols; ++c) m[0][c] = 0;
+    for (std::size_t r = 0; r &lt; rows; ++r) m[r][0] = 0;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>m[0][0] is the shared flag for row 0 and column 0, so it cannot say which one actually held a zero. A single zero anywhere in column 0 sets it and wrongly blanks all of row 0. Capture two separate bools before marking.</p></details>
+    </details>
+
+    <details class="pit2"><summary>zero the row and column the instant you find a zero</summary>
+      <pre class="code"><code>for (std::size_t r = 0; r &lt; rows; ++r)
+    for (std::size_t c = 0; c &lt; cols; ++c)
+        if (m[r][c] == 0)
+            zero_row_and_col(m, r, c);   // mutate during the scan</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The fresh zeros it writes are read as originals by the same scan, cascading until everything is zero. Record all zero positions first, mutate nothing until the scan finishes.</p></details>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,122 @@
+<section class="problem" id="p05" data-num="05" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">05</span>
+    <h2>Top K Frequent Elements</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Arrays &amp; Hashing</span>
+    <span class="chip" tabindex="0" data-pop="Ask about ties and output order, here any order works. Say: sorting counts is O(n log n), bucketing by frequency is O(n) since a frequency can't exceed n, a size-k min-heap is O(n log k) and wins when data streams in.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="nums.length from 1 to 1e5, nums[i] from -1e4 to 1e4, k is between 1 and the number of distinct elements, the answer is guaranteed unique.">constraints</span>
+  </header>
+
+  <p class="brief">Given an integer array <code>nums</code> and an integer <code>k</code>, return the <code>k</code> most frequent elements. Any output order is accepted.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[1,1,1,2,2,3], k=2</code><i>=&gt;</i><code>[1,2]</code></span>
+    <span class="ex"><code>[1], k=1</code><i>=&gt;</i><code>[1]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">count + sort</button>
+      <button class="seg" role="tab">bucket by frequency</button>
+      <button class="seg" role="tab">min-heap of k</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">One pass counts each value, then a <span class="tip" tabindex="0" data-tip="std::nth_element partitions the pairs around the k-th largest count in O(d) average time, no full sort needed, the middle ground before buckets.">full sort</span> of the distinct (value, count) pairs by count descending puts the top k first.</p>
+      <pre class="code"><code>// count, then sort the distinct (value, count) pairs by count, descending
+// invariant: pairs holds exactly one entry per distinct value in nums
+std::vector&lt;int&gt; top_k_frequent(const std::vector&lt;int&gt;&amp; nums, const std::size_t k) {
+    std::unordered_map&lt;int, std::size_t&gt; counts;
+    for (const int num : nums) ++counts[num];
+
+    std::vector&lt;std::pair&lt;int, std::size_t&gt;&gt; pairs(counts.begin(), counts.end());
+    std::sort(pairs.begin(), pairs.end(),
+              [](const auto&amp; a, const auto&amp; b) { return a.second &gt; b.second; });
+
+    std::vector&lt;int&gt; result;
+    result.reserve(k);
+    for (std::size_t i = 0; i &lt; k; ++i) result.push_back(pairs[i].first);
+    return result;
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n log n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">really O(n + d log d) with d distinct values</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">A frequency can't exceed n, so bucket every value by its count and <span class="tip" tabindex="0" data-tip="std::size_t is unsigned, so a plain c &gt;= 0 test never goes false. c-- &gt; 0 checks then decrements, so it still visits index 0 once before stopping.">walk the buckets from n down</span> for a nonincreasing read, no sort at all.</p>
+      <div class="board">
+        <div class="anim" data-anim="p05-buckets"></div>
+        <pre class="code" data-sync><code>// buckets[c] = values occurring exactly c times, c in 0..n, so n+1 buckets
+// invariant: walking c from n down visits values in nonincreasing frequency
+std::vector&lt;int&gt; top_k_frequent(const std::vector&lt;int&gt;&amp; nums, const std::size_t k) {
+    std::unordered_map&lt;int, std::size_t&gt; counts;
+    for (const int num : nums) ++counts[num];
+
+    std::vector&lt;std::vector&lt;int&gt;&gt; buckets(nums.size() + 1);
+    for (const auto&amp; [value, count] : counts) buckets[count].push_back(value);
+
+    std::vector&lt;int&gt; result;
+    result.reserve(k);
+    for (std::size_t c = buckets.size(); c-- &gt; 0;) {   // safe unsigned countdown
+        for (const int value : buckets[c]) {
+            result.push_back(value);
+            if (result.size() == k) return result;
+        }
+    }
+    return result;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">counting, dropping, and the walk are each one linear pass</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Keep a <span class="tip" tabindex="0" data-tip="std::pair compares lexicographically, count first then value, so ordering by count also carries the matching value along.">(count, value)</span> <span class="tip" tabindex="0" data-tip="priority_queue::top() is the largest element under the comparator. std::greater makes the largest be the smallest count, a min-heap. std::less, the default, builds a max-heap instead.">min-heap</span> capped at k, popping the weakest whenever the size passes k so whatever survives is the top k.</p>
+      <pre class="code"><code>// min-heap of (count, value) capped at k: the root is the weakest of the top k
+// std::greater flips the ordering, so top() is the SMALLEST count (a min-heap)
+std::vector&lt;int&gt; top_k_frequent(const std::vector&lt;int&gt;&amp; nums, const std::size_t k) {
+    std::unordered_map&lt;int, std::size_t&gt; counts;
+    for (const int num : nums) ++counts[num];
+
+    using entry = std::pair&lt;std::size_t, int&gt;;  // count first, it drives the ordering
+    std::priority_queue&lt;entry, std::vector&lt;entry&gt;, std::greater&lt;&gt;&gt; heap;
+    for (const auto&amp; [value, count] : counts) {
+        heap.emplace(count, value);
+        if (heap.size() &gt; k) heap.pop();        // evict the current weakest
+    }
+
+    std::vector&lt;int&gt; result;
+    result.reserve(k);
+    while (!heap.empty()) {
+        result.push_back(heap.top().second);
+        heap.pop();
+    }
+    return result;
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n log k)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">the heap alone is O(k), the win when pairs stream in</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>bucket by frequency, then walk from the top</summary>
+      <pre class="code"><code>std::unordered_map&lt;int, std::size_t&gt; counts;
+for (const int num : nums) ++counts[num];
+
+std::vector&lt;std::vector&lt;int&gt;&gt; buckets(nums.size());
+for (const auto&amp; [value, count] : counts) buckets[count].push_back(value);
+// walk from the highest bucket down, as before</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>One bucket short. A single value can fill the whole array, so count == n while the last valid index is n - 1, buckets[count] writes past the end, undefined behavior. Frequencies span 0..n, allocate nums.size() + 1.</p></details>
+    </details>
+
+    <details class="pit2"><summary>size-k heap meant to keep the top k</summary>
+      <pre class="code"><code>using entry = std::pair&lt;std::size_t, int&gt;;   // (count, value)
+std::priority_queue&lt;entry&gt; heap;
+for (const auto&amp; [value, count] : counts) {
+    heap.emplace(count, value);
+    if (heap.size() &gt; k) heap.pop();         // meant to evict the weakest
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The default comparator std::less builds a max-heap, so top() is the highest count and every pop evicts the strongest candidate, leaving the k least frequent. std::greater puts the smallest count on top, a min-heap, so pop sheds the weakest.</p></details>
+    </details>
+  </div>
+</section>

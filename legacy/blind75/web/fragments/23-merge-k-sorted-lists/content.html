@@ -1,0 +1,99 @@
+<section class="problem" id="p23" data-num="23" data-diff="Hard">
+  <header class="prob-head">
+    <span class="pnum">23</span>
+    <h2>Merge K Sorted Lists</h2>
+    <span class="badge d-h">Hard</span>
+    <span class="badge cat">Linked list</span>
+    <span class="chip" tabindex="0" data-pop="Ask: is every list sorted ascending, may I splice nodes or must I copy, can lists be empty. Say: a min-heap of the k heads pops n nodes at log k each, O(n log k) time, O(k) space. Divide and conquer matches it at O(log k) stack.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="k is 0 to 10^4. Each list has 0 to 500 nodes, sorted ascending. Node values -10^4 to 10^4.">constraints</span>
+  </header>
+
+  <p class="brief">Merge k sorted linked lists into one sorted list, <span class="tip" tabindex="0" data-tip="Reuse the existing nodes, just rewire their next pointers. Allocate nothing.">splicing</span> the existing nodes. Return the new head.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[[1,4,5],[1,3,4],[2,6]]</code><i>=&gt;</i><code>[1,1,2,3,4,4,5,6]</code></span>
+    <span class="ex"><code>[]</code><i>=&gt;</i><code>[]</code></span>
+    <span class="ex"><code>[[]]</code><i>=&gt;</i><code>[]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">min-heap of heads</button>
+      <button class="seg" role="tab">divide and conquer</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Hold one candidate head per list in a min-heap, then repeatedly pop the smallest onto the result and push that node's successor, so each of the n nodes costs one log-k heap step.</p>
+      <div class="board">
+        <div class="anim" data-anim="p23-heap"></div>
+        <pre class="code" data-sync><code>// struct ListNode { int val; ListNode* next; }; assumed
+// min-heap: the comparator returns a-&gt;val &gt; b-&gt;val, so the smallest sits on top
+ListNode* merge_k_lists(std::vector&lt;ListNode*&gt;&amp; lists) {
+    auto worse = [](ListNode* a, ListNode* b) { return a-&gt;val &gt; b-&gt;val; };
+    std::priority_queue&lt;ListNode*, std::vector&lt;ListNode*&gt;, decltype(worse)&gt; heap(worse);
+    for (ListNode* head : lists) {
+        if (head != nullptr) heap.push(head);   // never push a null head
+    }
+    ListNode dummy{};
+    ListNode* tail = &amp;dummy;
+    while (!heap.empty()) {
+        ListNode* node = heap.top();            // current global minimum
+        heap.pop();
+        tail-&gt;next = node;                      // splice it onto the result
+        tail = node;
+        if (node-&gt;next != nullptr) heap.push(node-&gt;next);   // its successor enters
+    }
+    return dummy.next;                          // real head, not dummy
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n log k)</b></span><span>Space <b>O(k)</b></span><span class="cxnote">k heap slots</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Pair the k lists and merge each pair with the problem 19 routine, halving the list count every round, so every node flows through only log k merges.</p>
+      <pre class="code"><code>// struct ListNode { int val; ListNode* next; }; assumed
+// merge_two_lists is problem 19; pair the lists and merge halves
+ListNode* merge_range(std::vector&lt;ListNode*&gt;&amp; lists, std::size_t lo, std::size_t hi) {
+    if (lo == hi) return lists[lo];             // single list, nothing to merge
+    std::size_t mid = lo + (hi - lo) / 2;
+    ListNode* left = merge_range(lists, lo, mid);
+    ListNode* right = merge_range(lists, mid + 1, hi);
+    return merge_two_lists(left, right);        // reuse the two-list merge
+}
+ListNode* merge_k_lists(std::vector&lt;ListNode*&gt;&amp; lists) {
+    if (lists.empty()) return nullptr;          // no lists, empty result
+    return merge_range(lists, 0, lists.size() - 1);
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n log k)</b></span><span>Space <b>O(log k)</b></span><span class="cxnote">recursion depth</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>min-heap comparator for the k heads</summary>
+      <pre class="code"><code>auto cmp = [](ListNode* a, ListNode* b) { return a-&gt;val &lt; b-&gt;val; };
+std::priority_queue&lt;ListNode*, std::vector&lt;ListNode*&gt;, decltype(cmp)&gt; heap(cmp);
+// wanted the smallest on top, this pops 6, 5, 4, ...</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>std::priority_queue is a max-heap. The comparator answers does a rank below b, so with &lt; the largest val ranks highest and pops first. A min-heap needs &gt; (std::greater on val), which floats the smallest to the top.</p></details>
+    </details>
+
+    <details class="pit2"><summary>refill the heap after popping the min</summary>
+      <pre class="code"><code>ListNode* node = heap.top();
+heap.pop();
+tail-&gt;next = node;
+tail = node;
+heap.push(node-&gt;next);   // refill from the same list</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When node is a list's last element, node-&gt;next is null. Pushing it makes the next heap.top() comparison dereference a null pointer and crash. Guard the push with if (node-&gt;next != nullptr).</p></details>
+    </details>
+
+    <details class="pit2"><summary>merge the k lists left to right</summary>
+      <pre class="code"><code>ListNode* acc = lists[0];
+for (std::size_t i = 1; i &lt; lists.size(); ++i) {
+    acc = merge_two_lists(acc, lists[i]);   // fold one list into the running merge
+}
+return acc;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Right answer, wrong cost. The accumulator is re-walked on every merge, so the first list's nodes pass through all k merges: O(nk). A heap or pairwise divide and conquer brings it to O(n log k).</p></details>
+    </details>
+  </div>
+</section>

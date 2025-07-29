@@ -1,0 +1,78 @@
+<section class="problem" id="p40" data-num="40" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">40</span>
+    <h2>Word Search</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Backtracking</span>
+    <span class="chip" tabindex="0" data-pop="Ask: reuse a cell within one path (no), diagonal moves (no), may I mutate the board (yes, I restore it). Say: DFS from each cell, mark on-path, un-mark on retreat. Time O(m*n*4^L), space O(L) for recursion.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Grid m and n each 1 to 6. Word length 1 to 15. Board and word are English letters. The same cell may not be reused within one path.">constraints</span>
+  </header>
+
+  <p class="brief">In grid ABCE / SFCS / ADEE, return true if <code>word</code> traces a path of <span class="tip" tabindex="0" data-tip="Up, down, left, or right. No diagonals.">4-directional</span> neighbors, each cell used at most once.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"ABCCED"</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>"SEE"</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>"ABCB"</code><i>=&gt;</i><code>false</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">grid dfs, unmark on retreat</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">From each cell, match the word letter by letter across the four neighbors, marking every cell you step on so it cannot be reused, then <span class="tip" tabindex="0" data-tip="Restore the cell to its letter on the way out, so sibling branches and later start cells can use it again.">un-marking</span> it the instant a branch dead-ends.</p>
+      <div class="board">
+        <div class="anim" data-anim="p40-grid"></div>
+        <pre class="code" data-sync><code>// grid mutated in place: '#' marks a cell currently on the path
+bool dfs(std::vector&lt;std::vector&lt;char&gt;&gt;&amp; b, const std::string&amp; w,
+         std::size_t r, std::size_t c, std::size_t pos) {
+    if (b[r][c] != w[pos]) return false;       // cell can't extend the match
+    if (pos + 1 == w.size()) return true;      // whole word matched
+    char saved = b[r][c];                      // remember this letter
+    b[r][c] = '#';                             // mark on-path, block revisits
+    if (r + 1 &lt; b.size()    &amp;&amp; dfs(b, w, r + 1, c, pos + 1)) return true;    // down
+    if (r &gt; 0               &amp;&amp; dfs(b, w, r - 1, c, pos + 1)) return true;    // up
+    if (c + 1 &lt; b[0].size() &amp;&amp; dfs(b, w, r, c + 1, pos + 1)) return true;    // right
+    if (c &gt; 0               &amp;&amp; dfs(b, w, r, c - 1, pos + 1)) return true;    // left
+    b[r][c] = saved;                           // retreat: restore for others
+    return false;                              // dead end, this cell fails
+}
+
+bool exist(std::vector&lt;std::vector&lt;char&gt;&gt;&amp; b, const std::string&amp; w) {
+    for (std::size_t r = 0; r &lt; b.size(); ++r)
+        for (std::size_t c = 0; c &lt; b[0].size(); ++c)
+            if (dfs(b, w, r, c, 0)) return true;   // try every start cell
+    return false;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(m*n*4^L)</b></span><span>Space <b>O(L)</b></span><span class="cxnote">L = word length, recursion depth</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>grid dfs, the retreat step</summary>
+      <pre class="code"><code>b[r][c] = '#';                    // mark on-path
+if (r + 1 &lt; b.size() &amp;&amp; dfs(b, w, r + 1, c, pos + 1)) return true;
+if (c + 1 &lt; b[0].size() &amp;&amp; dfs(b, w, r, c + 1, pos + 1)) return true;
+return false;                     // ...and just returns</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A failed branch leaves its cells stuck as '#'. A later start or sibling path that needs one of those cells finds it blocked, so a word that really is present gets missed. Restore b[r][c] before returning false.</p></details>
+    </details>
+
+    <details class="pit2"><summary>explore the cell below</summary>
+      <pre class="code"><code>// step down, then confirm the row exists
+if (dfs(b, w, r + 1, c, pos + 1) &amp;&amp; r + 1 &lt; b.size())
+    return true;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>dfs(r + 1, c, ...) runs and indexes b[r + 1][c] before r + 1 &lt; b.size() is ever tested. && evaluates left to right, so the bound must be the left operand to short-circuit before the out-of-range read.</p></details>
+    </details>
+
+    <details class="pit2"><summary>match the current cell</summary>
+      <pre class="code"><code>if (b[r][c] != w[pos + 1]) return false;   // this cell vs the word
+if (pos + 1 == w.size()) return true;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The current cell should equal w[pos], not w[pos + 1]. This skips w[0] entirely and reads one past the end of w when matching the final letter.</p></details>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+<section class="problem" id="p07" data-num="07" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">07</span>
+    <h2>Product of Array Except Self</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Arrays &amp; hashing</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can the array hold zeros or negatives, and does the output array count as extra space. Say: prefix products then a running suffix, O(n) time and O(1) extra, no division so a zero cannot break it.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="2 to 10^5 elements, each value -30 to 30, the full product is guaranteed to fit in an int, and division is not allowed.">constraints</span>
+  </header>
+
+  <p class="brief">Return an array where out[i] is the product of all elements except nums[i]. <span class="tip" tabindex="0" data-tip="Dividing the whole-array product by nums[i] divides by zero the moment any element is zero. Multiply instead.">No division</span>, and the output array itself does not count as extra space.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[1,2,3,4]</code><i>=&gt;</i><code>[24,12,8,6]</code></span>
+    <span class="ex"><code>[-1,1,0,-3,3]</code><i>=&gt;</i><code>[0,0,9,0,0]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">prefix then suffix pass</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Fill the output with left products in a forward pass, then walk backward multiplying in a running product of everything to the right.</p>
+      <div class="board">
+        <div class="anim" data-anim="p07-prefix"></div>
+        <pre class="code" data-sync><code>// prefix pass: out[i] = product of everything left of i
+// suffix pass: multiply in a running product of everything right of i
+std::vector&lt;int&gt; product_except_self(const std::vector&lt;int&gt;&amp; nums) {
+    std::vector&lt;int&gt; out;
+    out.reserve(nums.size());
+    out.push_back(1);                        // nothing left of index 0
+    for (std::size_t i = 1; i &lt; nums.size(); ++i) {
+        out.push_back(nums[i - 1] * out.back());   // extend the left product
+    }
+    int right = 1;                           // running product of the right side
+    for (std::size_t i = nums.size(); i-- &gt; 0; ) {   // n-1 .. 0, no size_t underflow
+        out[i] *= right;                     // fold in everything right of i
+        right *= nums[i];                    // extend right to include i
+    }
+    return out;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>divide the whole-array product by each element</summary>
+      <pre class="code"><code>int total = 1;
+for (int x : nums) total *= x;          // whole-array product
+for (std::size_t i = 0; i &lt; nums.size(); ++i)
+    out[i] = total / nums[i];           // divide self back out</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A single zero makes total zero, so total / nums[i] is zero everywhere, and the 0 / 0 at the zero itself is undefined. Division is also banned here.</p></details>
+    </details>
+
+    <details class="pit2"><summary>walk the suffix pass from the last index down to 0</summary>
+      <pre class="code"><code>int right = 1;
+for (std::size_t i = nums.size() - 1; i &gt;= 0; --i) {
+    out[i] *= right;
+    right *= nums[i];                    // i wraps past 0, loop never ends
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>std::size_t is unsigned, so i &gt;= 0 is always true. After i hits 0 it wraps to a huge value and the walk runs off the end forever. Count down with i-- &gt; 0, or use a signed int.</p></details>
+    </details>
+
+    <details class="pit2"><summary>run the suffix pass with a running product</summary>
+      <pre class="code"><code>int right = 0;                          // meant the identity for a product
+for (std::size_t i = nums.size(); i-- &gt; 0; ) {
+    out[i] *= right;
+    right *= nums[i];
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>0 is the additive identity, not the multiplicative one, so right = 0 zeros every out[i]. The product over an empty right side is 1, so seed right = 1.</p></details>
+    </details>
+  </div>
+</section>

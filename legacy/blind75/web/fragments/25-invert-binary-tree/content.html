@@ -1,0 +1,90 @@
+<section class="problem" id="p25" data-num="25" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">25</span>
+    <h2>Invert Binary Tree</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: may I mutate the tree in place, is it a plain binary tree not a BST. Say: recursion is O(n) time and O(h) stack for height h, iterative BFS is O(n) time and O(n) for the queue. I default to recursion for the shorter code.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 0 to 100, node values -100 to 100.">constraints</span>
+  </header>
+
+  <p class="brief">Return the <span class="tip" tabindex="0" data-tip="Every left child becomes a right child and vice versa, at every level. The shape is reflected across a vertical line.">mirror image</span> of a binary tree by swapping the two children of every node.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[4,2,7,1,3,6,9]</code><i>=&gt;</i><code>[4,7,2,9,6,3,1]</code></span>
+    <span class="ex"><code>[2,1,3]</code><i>=&gt;</i><code>[2,3,1]</code></span>
+    <span class="ex"><code>[]</code><i>=&gt;</i><code>[]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">recursive swap</button>
+      <button class="seg" role="tab">iterative queue</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Swap this node's two children, then invert its left and right subtrees the same way.</p>
+      <div class="board">
+        <div class="anim" data-anim="p25-invert"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// swap this node's children, then invert each subtree
+TreeNode* invert(TreeNode* root) {
+    if (root == nullptr) {
+        return nullptr;             // empty subtree, nothing to flip
+    }
+    std::swap(root-&gt;left, root-&gt;right);   // flip the two children
+    invert(root-&gt;left);                   // recurse into the new left
+    invert(root-&gt;right);                  // recurse into the new right
+    return root;                          // this subtree is inverted
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(h)</b></span><span class="cxnote">h stack frames, height of the tree</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Level-order walk with a queue: pop a node, swap its children, push the non-null children, until the queue is empty.</p>
+      <pre class="code"><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// BFS: swap each node's children as it comes off the queue
+TreeNode* invert(TreeNode* root) {
+    if (root == nullptr) {
+        return nullptr;
+    }
+    std::queue&lt;TreeNode*&gt; q;
+    q.push(root);
+    while (!q.empty()) {
+        TreeNode* node = q.front();
+        q.pop();
+        std::swap(node-&gt;left, node-&gt;right);
+        if (node-&gt;left != nullptr) q.push(node-&gt;left);
+        if (node-&gt;right != nullptr) q.push(node-&gt;right);
+    }
+    return root;
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">queue holds up to a full level</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>swap by reassigning left, then right</summary>
+      <pre class="code"><code>TreeNode* invert(TreeNode* root) {
+    if (root == nullptr) return nullptr;
+    root-&gt;left = invert(root-&gt;right);
+    root-&gt;right = invert(root-&gt;left);   // left was already overwritten
+    return root;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>root-&gt;left now holds the inverted right subtree, so the second call inverts that again and the original left is lost. Save the old left first, or use std::swap.</p></details>
+    </details>
+
+    <details class="pit2"><summary>recursive invert, no guard at the top</summary>
+      <pre class="code"><code>TreeNode* invert(TreeNode* root) {
+    std::swap(root-&gt;left, root-&gt;right);   // no null check first
+    invert(root-&gt;left);
+    invert(root-&gt;right);
+    return root;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>At a leaf, invert(root-&gt;left) is called with nullptr and the swap dereferences it. Without the root == nullptr base case the recursion crashes at the bottom of the tree.</p></details>
+    </details>
+  </div>
+</section>

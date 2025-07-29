@@ -1,0 +1,72 @@
+<section class="problem" id="p16" data-num="16" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">16</span>
+    <h2>Find Minimum in Rotated Sorted Array</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Binary search</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are values distinct (this assumes no duplicates), is the array guaranteed non-empty. Say: a rotated sorted array has one drop point, binary search comparing mid to the fixed right end finds it in O(log n) time, O(1) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="n from 1 to 5000, values distinct, -5000 to 5000, the array is an ascending run rotated between 1 and n times.">constraints</span>
+  </header>
+
+  <p class="brief">An ascending array was <span class="tip" tabindex="0" data-tip="The sorted run is cut once and the front slice moves to the back, so [1,2,4,7] can become [4,7,1,2].">rotated</span> at an unknown pivot, so it reads as two sorted runs with one drop. Find the minimum in O(log n).</p>
+
+  <div class="exs">
+    <span class="ex"><code>[4,5,6,7,0,1,2]</code><i>=&gt;</i><code>0</code></span>
+    <span class="ex"><code>[3,4,5,1,2]</code><i>=&gt;</i><code>1</code></span>
+    <span class="ex"><code>[1]</code><i>=&gt;</i><code>1</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">binary search vs right end</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Compare nums[mid] to the fixed right end nums[hi], go strictly right when mid is larger, otherwise keep mid and pull hi in, until lo and hi meet on the drop.</p>
+      <div class="board">
+        <div class="anim" data-anim="p16-binsearch"></div>
+        <pre class="code" data-sync><code>// smallest value = the single drop in a rotated ascending run
+// compare nums[mid] against the fixed right end nums[hi]
+int find_min(const std::vector&lt;int&gt;&amp; nums) {
+    std::size_t lo = 0;
+    std::size_t hi = nums.size() - 1;
+    while (lo &lt; hi) {
+        std::size_t mid = lo + (hi - lo) / 2;
+        if (nums[mid] &gt; nums[hi]) {
+            lo = mid + 1;              // min is strictly right of mid
+        } else {
+            hi = mid;                  // mid may be the min, keep it
+        }
+    }
+    return nums[lo];                   // lo == hi lands on the min
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(log n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">window halves each step</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>binary search comparing mid to the left end</summary>
+      <pre class="code"><code>while (lo &lt; hi) {
+    std::size_t mid = lo + (hi - lo) / 2;
+    if (nums[mid] &gt; nums[lo]) {   // vs lo?
+        lo = mid + 1;
+    } else {
+        hi = mid;
+    }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>On a non-rotated array like [1,2,3,4,5] every nums[mid] beats nums[lo], so lo keeps climbing and it returns a large element instead of 1. nums[lo] moves, only nums[hi] is a fixed reference for the drop.</p></details>
+    </details>
+
+    <details class="pit2"><summary>else branch shrinks past mid</summary>
+      <pre class="code"><code>if (nums[mid] &gt; nums[hi]) {
+    lo = mid + 1;
+} else {
+    hi = mid - 1;   // shrink past mid
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>mid itself can be the minimum, so mid - 1 steps over it. On [3,1,2] hi jumps to 0 and it returns 3. Use hi = mid to keep mid in the window. mid - 1 also underflows std::size_t when mid is 0.</p></details>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+<section class="problem" id="p28" data-num="28" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">28</span>
+    <h2>Subtree of Another Tree</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can node values repeat, is it a plain binary tree not a BST. Say: anchor scan runs same_tree at every node of root, O(nm) time and O(h) stack. The serialize plus KMP trick reaches O(n+m) if they push.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="root node count 1 to 2000, sub node count 1 to 1000, node values -10000 to 10000.">constraints</span>
+  </header>
+
+  <p class="brief">Return true if <span class="tip" tabindex="0" data-tip="A subtree is any node of root taken together with all of its descendants. A matching value is not enough, the whole shape below must match too.">some subtree</span> of root is identical to sub in both shape and node values.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[3,4,5,1,2], [4,1,2]</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>[3,4,5,1,2,null,null,null,null,0], [4,1,2]</code><i>=&gt;</i><code>false</code></span>
+    <span class="ex"><code>[1,1], [1]</code><i>=&gt;</i><code>true</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">anchor scan + same tree</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">At every node of root, treat it as an anchor and run a <span class="tip" tabindex="0" data-tip="Serialize both trees to strings with null markers, then run KMP. sub is a subtree iff its serialization is a substring of root's, which gives O(n+m) time.">same-tree check</span> against sub, matching value and shape in lockstep top to bottom.</p>
+      <div class="board">
+        <div class="anim" data-anim="p28-subtree"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// does sub match the tree rooted right here, value and shape?
+bool same_tree(TreeNode* a, TreeNode* b) {
+    if (a == nullptr || b == nullptr) {
+        return a == b;                 // both null match, one null fails
+    }
+    if (a-&gt;val != b-&gt;val) {
+        return false;                  // values differ, stop
+    }
+    return same_tree(a-&gt;left, b-&gt;left)
+        &amp;&amp; same_tree(a-&gt;right, b-&gt;right);
+}
+// try sub as an anchor at every node of root
+bool is_subtree(TreeNode* root, TreeNode* sub) {
+    if (root == nullptr) {
+        return false;              // ran off root, no anchor left
+    }
+    if (same_tree(root, sub)) {
+        return true;               // anchor here matches sub
+    }
+    return is_subtree(root-&gt;left, sub)
+        || is_subtree(root-&gt;right, sub);
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(nm)</b></span><span>Space <b>O(h)</b></span><span class="cxnote">n root nodes, each anchor runs same_tree up to m</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>anchor check by value alone</summary>
+      <pre class="code"><code>bool is_subtree(TreeNode* root, TreeNode* sub) {
+    if (root == nullptr) return false;
+    if (root-&gt;val == sub-&gt;val) {
+        return true;                   // same value here, call it a match
+    }
+    return is_subtree(root-&gt;left, sub)
+        || is_subtree(root-&gt;right, sub);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Equal values at the anchor do not mean the subtrees match. sub's whole shape and every descendant value must line up. Call same_tree(root, sub), not a bare value compare.</p></details>
+    </details>
+
+    <details class="pit2"><summary>give up as soon as a value hits</summary>
+      <pre class="code"><code>bool is_subtree(TreeNode* root, TreeNode* sub) {
+    if (root == nullptr) return false;
+    if (same_tree(root, sub)) return true;
+    if (root-&gt;val == sub-&gt;val) {
+        return false;                  // shape did not match, give up here
+    }
+    return is_subtree(root-&gt;left, sub)
+        || is_subtree(root-&gt;right, sub);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A value hit whose same_tree fails does not settle the answer. The real anchor can sit deeper, so recurse into both subtrees anyway. Never stop the scan on a value match.</p></details>
+    </details>
+  </div>
+</section>

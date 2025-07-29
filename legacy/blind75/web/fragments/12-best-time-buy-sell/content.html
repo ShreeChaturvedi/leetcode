@@ -1,0 +1,81 @@
+<section class="problem" id="p12" data-num="12" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">12</span>
+    <h2>Best Time to Buy and Sell Stock</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Sliding window</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can I buy and sell the same day, are short sales allowed, can the array be empty. Say: one pass tracking the cheapest buy so far is O(n) time O(1) space. Buy must precede sell, so a global max minus min overcounts.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 &lt;= prices.length &lt;= 10^5, 0 &lt;= prices[i] &lt;= 10^4. One buy then one later sell, or skip trading for 0.">constraints</span>
+  </header>
+
+  <p class="brief">Given daily prices, buy on one day and sell on a later day for the maximum profit. Return that profit, <span class="tip" tabindex="0" data-tip="You may skip trading entirely, so a market that only falls yields 0, never a loss.">or 0</span> if no profitable trade exists.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[7,1,5,3,6,4]</code><i>=&gt;</i><code>5</code></span>
+    <span class="ex"><code>[7,6,4,3,1]</code><i>=&gt;</i><code>0</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">lowest so far</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Sweep left to right holding the cheapest price seen so far, and at each day take the profit of selling into that low, keeping the best.</p>
+      <div class="board">
+        <div class="anim" data-anim="p12-stock"></div>
+        <pre class="code" data-sync><code>// track the cheapest buy seen so far, best profit if we sell today
+int max_profit(const std::vector&lt;int&gt;&amp; prices) {
+    int result = 0;
+    int lowest = prices[0];
+    for (std::size_t pos = 1; pos &lt; prices.size(); ++pos) {
+        int diff = prices[pos] - lowest;   // signed, negative on a down day
+        if (diff &gt; result) {
+            result = diff;                 // a better sell than any before
+        }
+        lowest = std::min(lowest, prices[pos]);
+    }
+    return result;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, one running low</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>global max minus min</summary>
+      <pre class="code"><code>// max and min ignore the buy-before-sell order
+int max_profit(std::vector&lt;int&gt;&amp; prices) {
+    int hi = *std::max_element(prices.begin(), prices.end());
+    int lo = *std::min_element(prices.begin(), prices.end());
+    return hi - lo;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>max and min ignore order. on [7,6,4,3,1] this returns 6, but the low of 1 falls after the high of 7, so no legal trade exists and the answer is 0. the buy must come before the sell.</p></details>
+    </details>
+
+    <details class="pit2"><summary>unsigned diff</summary>
+      <pre class="code"><code>int lowest = prices[0];
+unsigned result = 0;
+for (std::size_t pos = 1; pos &lt; prices.size(); ++pos) {
+    unsigned diff = prices[pos] - lowest;   // unsigned diff
+    if (diff &gt; result) result = diff;
+    lowest = std::min(lowest, prices[pos]);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>on a down day prices[pos] is below lowest, so the subtraction wraps to a huge unsigned value that sails past result. keep diff a signed int, a loss stays negative and is ignored.</p></details>
+    </details>
+
+    <details class="pit2"><summary>advance the low only on a profit</summary>
+      <pre class="code"><code>int lowest = prices[0], result = 0;
+for (std::size_t pos = 1; pos &lt; prices.size(); ++pos) {
+    int diff = prices[pos] - lowest;
+    if (diff &gt; result) {
+        result = diff;
+        lowest = std::min(lowest, prices[pos]);   // only here
+    }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>lowest only advances inside the profit branch, so at the price 1 down day it never leaves 7. on [7,1,5,3,6,4] this returns 0. the low update has to run every iteration, before or after the check both work.</p></details>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+<section class="problem" id="p27" data-num="27" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">27</span>
+    <h2>Same Tree</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: can either tree be empty, must structure and values both match, are values plain ints. Say: a parallel DFS visits each node once, O(n) time and O(h) stack for height h. I short-circuit the moment a pair disagrees.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 0 to 100 per tree, node values -10000 to 10000.">constraints</span>
+  </header>
+
+  <p class="brief">Return true when two binary trees are <span class="tip" tabindex="0" data-tip="Every node must line up: same position, same value, and a null must be matched by a null.">the same</span>, identical in shape and in every node value.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[1,2,3], [1,2,3]</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>[1,2], [1,null,2]</code><i>=&gt;</i><code>false</code></span>
+    <span class="ex"><code>[1,2,1], [1,1,2]</code><i>=&gt;</i><code>false</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">parallel dfs</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Recurse both trees in lockstep, returning false the instant a pair is null on one side only or the two values differ, and otherwise requiring both subtrees to match.</p>
+      <div class="board">
+        <div class="anim" data-anim="p27-same"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// walk both trees in lockstep, compare each node against its partner
+bool is_same(TreeNode* p, TreeNode* q) {
+    if (p == nullptr &amp;&amp; q == nullptr) {
+        return true;             // both ran out together, this pair matches
+    }
+    if (p == nullptr || q == nullptr) {
+        return false;            // one ran out first, the shapes differ
+    }
+    if (p-&gt;val != q-&gt;val) {
+        return false;            // same slot, values disagree
+    }
+    return is_same(p-&gt;left, q-&gt;left)       // left subtrees must match
+        &amp;&amp; is_same(p-&gt;right, q-&gt;right);    // and right subtrees too
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(h)</b></span><span class="cxnote">one visit per node, h stack frames</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>compare the values, then handle the nulls</summary>
+      <pre class="code"><code>bool is_same(TreeNode* p, TreeNode* q) {
+    if (p-&gt;val != q-&gt;val) {
+        return false;                 // read the values first...
+    }
+    if (p == nullptr &amp;&amp; q == nullptr) {
+        return true;                  // ...null check comes too late
+    }
+    // ... recurse into the children
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When either p or q is null, p-&gt;val dereferences a null pointer, undefined behavior and a likely crash, before the null branch ever runs. Every leaf recurses into null children, so this fires almost immediately. Guard both-null and one-null first, then read the values.</p></details>
+    </details>
+
+    <details class="pit2"><summary>one null check to cover both cases</summary>
+      <pre class="code"><code>if (p == nullptr || q == nullptr) {
+    return true;                 // any null pair counts as a match?
+}
+if (p-&gt;val != q-&gt;val) {
+    return false;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The or check sends one-null pairs into the true branch, so a real node lined up against null passes as a match and a taller tree reads as equal. Only both-null is true. Exactly one null must return false.</p></details>
+    </details>
+  </div>
+</section>

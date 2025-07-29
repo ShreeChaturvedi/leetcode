@@ -1,0 +1,76 @@
+<section class="problem" id="p39" data-num="39" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">39</span>
+    <h2>Combination Sum</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Backtracking</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are candidates distinct, is reuse unlimited, can any be zero or negative. Say: DFS from a start index, take a candidate or move on, and prune once the sum passes target. Time exponential in the tree, space O(target) depth.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 30 candidates, all distinct, each 2 to 40. Target 1 to 40. Fewer than 150 combinations exist for any valid input.">constraints</span>
+  </header>
+
+  <p class="brief">Return every <span class="tip" tabindex="0" data-tip="Same multiset in any order counts once. Reuse is unlimited, so [2,2,3] is a single combination.">unique combination</span> of the candidates that sums to target, reusing any candidate as often as you like.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[2,3,7], 7</code><i>=&gt;</i><code>[[2,2,3],[7]]</code></span>
+    <span class="ex"><code>[2,3,5], 8</code><i>=&gt;</i><code>[[2,2,2,2],[2,3,3],[3,5]]</code></span>
+    <span class="ex"><code>[2], 1</code><i>=&gt;</i><code>[]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">dfs with reuse from a start index</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">DFS from a start index: take a candidate and recurse from the same index so it can repeat, or let the loop move on to the next one, and prune any branch whose running sum passes the target.</p>
+      <div class="board">
+        <div class="anim" data-anim="p39-tree"></div>
+        <pre class="code" data-sync><code>// out collects every combination, path is the one being built
+void search(const std::vector&lt;int&gt;&amp; cand, int target, std::size_t start,
+            std::vector&lt;int&gt;&amp; path, std::vector&lt;std::vector&lt;int&gt;&gt;&amp; out) {
+    if (target == 0) {
+        out.push_back(path);                 // path sums to the target
+        return;
+    }
+    for (std::size_t i = start; i &lt; cand.size(); ++i) {
+        if (cand[i] &gt; target) {
+            continue;                        // overshoot, skip this candidate
+        }
+        path.push_back(cand[i]);             // take candidates[i]
+        search(cand, target - cand[i], i, path, out);   // stay at i, reuse it
+        path.pop_back();                     // undo, then move on to i + 1
+    }
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(N<sup>T/M</sup>)</b></span><span>Space <b>O(T/M)</b></span><span class="cxnote">T target, M smallest candidate</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>reuse a candidate, then recurse into the next index</summary>
+      <pre class="code"><code>path.push_back(cand[i]);
+search(cand, target - cand[i], i + 1, path, out);
+path.pop_back();</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Passing i + 1 forbids taking candidates[i] again, so [2, 2, 3] never forms and only [7] survives. Recurse from i to keep the current candidate in play.</p></details>
+    </details>
+
+    <details class="pit2"><summary>take a candidate, recurse, loop on</summary>
+      <pre class="code"><code>path.push_back(cand[i]);
+search(cand, target - cand[i], i, path, out);
+// no pop_back before the next i</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Without pop_back the path keeps every value pushed by earlier branches, so later combinations carry a stale prefix and the recorded results overshoot the target. Undo the push before the next i.</p></details>
+    </details>
+
+    <details class="pit2"><summary>loop the candidates from the front each call</summary>
+      <pre class="code"><code>for (std::size_t i = 0; i &lt; cand.size(); ++i) {
+    if (cand[i] &gt; target) continue;
+    path.push_back(cand[i]);
+    search(cand, target - cand[i], path, out);
+    path.pop_back();
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Starting from 0 every call lets a deeper level pick a smaller-indexed candidate, so [2, 2, 3], [2, 3, 2] and [3, 2, 2] all get recorded. Loop from start so each combination is emitted once in nondecreasing index order.</p></details>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+<section class="problem" id="p73" data-num="73" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">73</span>
+    <h2>Rotate Image</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Math &amp; geometry</span>
+    <span class="chip" tabindex="0" data-pop="Ask: always square n x n, and must I rotate in place with no second grid. Say: transpose across the main diagonal then reverse each row gives a 90 clockwise turn, O(n^2) time touching each cell about twice, O(1) extra space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Square matrix n x n, n from 1 to 20, cell values -1000 to 1000. Rotate 90 degrees clockwise in place.">constraints</span>
+  </header>
+
+  <p class="brief">Rotate an n x n <span class="tip" tabindex="0" data-tip="Rotate the given matrix itself by moving values between its cells. Allocate no second matrix, O(1) extra space.">in place</span> matrix 90 degrees clockwise. No extra grid.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[[1,2,3],[4,5,6],[7,8,9]]</code><i>=&gt;</i><code>[[7,4,1],[8,5,2],[9,6,3]]</code></span>
+    <span class="ex"><code>[[1,2],[3,4]]</code><i>=&gt;</i><code>[[3,1],[4,2]]</code></span>
+    <span class="ex"><code>[[5]]</code><i>=&gt;</i><code>[[5]]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">transpose then reverse rows</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Mirror the matrix across its <span class="tip" tabindex="0" data-tip="The cells where row index equals column index, top-left to bottom-right. Reflecting across it swaps matrix[i][j] with matrix[j][i].">main diagonal</span> to <span class="tip" tabindex="0" data-tip="Turn rows into columns. After transposing, the old first row becomes the new first column.">transpose</span> it, then reverse each row, which composes to a 90 degree clockwise turn.</p>
+      <div class="board">
+        <div class="anim" data-anim="p73-rotate"></div>
+        <pre class="code" data-sync><code>// rotate an n x n image 90 clockwise, in place
+// transpose across the main diagonal, then reverse each row
+void rotate(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; matrix) {
+    std::size_t n = matrix.size();
+    for (std::size_t i = 0; i &lt; n; ++i) {
+        for (std::size_t j = i; j &lt; n; ++j) {   // j = i, swap each pair once
+            std::swap(matrix[i][j], matrix[j][i]);
+        }
+    }
+    for (std::size_t i = 0; i &lt; n; ++i) {
+        std::reverse(matrix[i].begin(), matrix[i].end());
+    }
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n<sup>2</sup>)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">each cell touched about twice, no extra grid</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>transpose loop, inner starts at 0</summary>
+      <pre class="code"><code>for (std::size_t i = 0; i &lt; n; ++i) {
+    for (std::size_t j = 0; j &lt; n; ++j) {   // j = 0, not i
+        std::swap(matrix[i][j], matrix[j][i]);
+    }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Every pair (i,j) and (j,i) is swapped twice, once from each side, so the second swap undoes the first and the transpose is a no-op. Start the inner loop at j = i.</p></details>
+    </details>
+
+    <details class="pit2"><summary>transpose, then reverse each column</summary>
+      <pre class="code"><code>// transpose already done above
+for (std::size_t i = 0; i &lt; n / 2; ++i) {
+    std::swap(matrix[i], matrix[n - 1 - i]);   // flip rows top to bottom
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Reversing the columns (swapping top and bottom rows) after the transpose rotates 90 degrees counterclockwise, the mirror of what was asked. Reverse each row left to right instead.</p></details>
+    </details>
+
+    <details class="pit2"><summary>rotate into a fresh matrix</summary>
+      <pre class="code"><code>std::vector&lt;std::vector&lt;int&gt;&gt; out(n, std::vector&lt;int&gt;(n));
+for (std::size_t i = 0; i &lt; n; ++i) {
+    for (std::size_t j = 0; j &lt; n; ++j) {
+        out[j][n - 1 - i] = matrix[i][j];
+    }
+}
+return out;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The mapping is correct, but this allocates a whole second grid and returns it, while the problem wants an in-place void rotate with O(1) extra space. Do it with transpose plus row reversal.</p></details>
+    </details>
+  </div>
+</section>

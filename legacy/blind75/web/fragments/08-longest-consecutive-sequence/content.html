@@ -1,0 +1,76 @@
+<section class="problem" id="p08" data-num="08" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">08</span>
+    <h2>Longest Consecutive Sequence</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Arrays &amp; hashing</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are duplicates allowed, can values be negative, is the empty array valid. Say: a hash set plus expanding only from run starts is O(n) time, O(n) space, one amortized pass. Sorting is the O(n log n) fallback, not the asked bound.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="0 to 1e5 elements, values -1e9 to 1e9, duplicates possible, answer fits in an int.">constraints</span>
+  </header>
+
+  <p class="brief">Return the length of the longest run of <span class="tip" tabindex="0" data-tip="Integers that differ by 1, like 1,2,3,4. Their order in the array does not matter.">consecutive integers</span> in an unsorted array. Target <span class="tip" tabindex="0" data-tip="Sorting would be O(n log n). A hash-set scan reaches O(n).">O(n)</span>, so no sort.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[100,4,200,1,3,2]</code><i>=&gt;</i><code>4</code></span>
+    <span class="ex"><code>[0,3,7,2,5,8,4,6,0,1]</code><i>=&gt;</i><code>9</code></span>
+    <span class="ex"><code>[]</code><i>=&gt;</i><code>0</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">set + run starts</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Drop every value into a hash set, then start counting only from a value whose predecessor is missing, so each number is walked at most once.</p>
+      <div class="board">
+        <div class="anim" data-anim="p08-runs"></div>
+        <pre class="code" data-sync><code>// dump all values into a hash set: dedup + O(1) membership
+std::size_t longest_consecutive(const std::vector&lt;int&gt;&amp; nums) {
+    std::unordered_set&lt;int&gt; set(nums.begin(), nums.end());
+    std::size_t best = 0;
+    for (int n : set) {
+        if (set.contains(n - 1)) continue;   // only expand from a run's START
+        int length = 1;
+        while (set.contains(n + length)) ++length;   // walk the run upward
+        best = std::max(best, static_cast&lt;std::size_t&gt;(length));
+    }
+    return best;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">amortized: only run-starts walk, each value visited once</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>expand every value, take the max</summary>
+      <pre class="code"><code>for (int n : set) {                    // no start guard
+    int length = 1;
+    while (set.contains(n + length)) ++length;
+    best = std::max(best, static_cast&lt;std::size_t&gt;(length));
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The answer is right, the cost is not. Without the start guard, every member of a run re-walks that whole run, so one length-k run does k + (k-1) + ... + 1 work. That is O(n^2). The if (set.contains(n - 1)) continue line makes each value expand exactly once.</p></details>
+    </details>
+
+    <details class="pit2"><summary>walk the run against the array</summary>
+      <pre class="code"><code>if (set.contains(n - 1)) continue;
+int length = 1;
+// inner test hits the vector, not the set
+while (std::find(nums.begin(), nums.end(), n + length) != nums.end()) ++length;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>std::find rescans the whole array on every step, so each membership test is O(n) instead of O(1) and the whole thing degrades to O(n^2). The set exists for O(1) probes, so probe the set with set.contains(n + length).</p></details>
+    </details>
+
+    <details class="pit2"><summary>sort, then count consecutive</summary>
+      <pre class="code"><code>std::sort(nums.begin(), nums.end());
+std::size_t best = 1, cur = 1;
+for (std::size_t i = 1; i &lt; nums.size(); ++i) {
+    if (nums[i] == nums[i - 1] + 1) ++cur;
+    else cur = 1;
+    best = std::max(best, cur);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>An equal neighbor falls into the else and resets the run, so [1,2,2,3] returns 2 not 3. Skip duplicates with an else if (nums[i] != nums[i - 1]). Even fixed this is O(n log n), the O(n) target still wants the hash set.</p></details>
+    </details>
+  </div>
+</section>

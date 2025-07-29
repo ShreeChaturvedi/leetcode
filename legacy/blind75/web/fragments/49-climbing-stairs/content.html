@@ -1,0 +1,77 @@
+<section class="problem" id="p49" data-num="49" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">49</span>
+    <h2>Climbing Stairs</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: only 1 or 2 steps per move, does order matter, how large is n. Say: this is Fibonacci, ways(i) = ways(i-1) + ways(i-2). Two rolling ints give O(n) time and O(1) space with no array.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 &lt;= n &lt;= 45. Each move is exactly 1 or 2 steps. Different orderings count as distinct. ways(45) = 1836311903 still fits in a signed int, so no overflow.">constraints</span>
+  </header>
+
+  <p class="brief">Climb a staircase of n steps, moving 1 or 2 steps at a time. Count the <span class="tip" tabindex="0" data-tip="Order matters. 1 then 2 is a different way from 2 then 1.">distinct</span> ways to reach the top.</p>
+
+  <div class="exs">
+    <span class="ex"><code>n = 2</code><i>=&gt;</i><code>2</code></span>
+    <span class="ex"><code>n = 3</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>n = 5</code><i>=&gt;</i><code>8</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">fibonacci rolling pair</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Every path to step i ends with a 1-step from step i-1 or a 2-step from step i-2, so ways(i) = ways(i-1) + ways(i-2), and two rolling variables carry it with no table.</p>
+      <div class="board">
+        <div class="anim" data-anim="p49-stairs"></div>
+        <pre class="code" data-sync><code>// ways(i) = ways(i-1) + ways(i-2), two rolling variables, no table
+int climb_stairs(int n) {
+    int prev = 1;                 // ways to stand at the ground, step 0
+    int cur = 1;                  // ways to reach step 1
+    for (int i = 2; i &lt;= n; ++i) {
+        int next = prev + cur;    // ways(i) from the two steps below
+        prev = cur;               // slide the window up
+        cur = next;
+    }
+    return cur;                   // ways to reach step n
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, two ints</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>seed the pair like plain fibonacci</summary>
+      <pre class="code"><code>int prev = 0;                 // "fib starts at 0"
+int cur = 1;
+for (int i = 2; i &lt;= n; ++i) {
+    int next = prev + cur;
+    prev = cur;
+    cur = next;
+}
+return cur;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>With prev = 0 and cur = 1 the run is 1, 1, 2, 3, 5, which is fib(n), one slot short. climb(1) reads 1 by luck, climb(2) returns 1 not 2. Seed both to 1, step 0 and step 1 each have exactly one way.</p></details>
+    </details>
+
+    <details class="pit2"><summary>count every path by recursion</summary>
+      <pre class="code"><code>int climb_stairs(int n) {
+    if (n &lt;= 2) return n;              // 1 way for step 1, 2 for step 2
+    return climb_stairs(n - 1) + climb_stairs(n - 2);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The answer is right, but each call re-solves the same subtrees, so it branches to O(2^n) and times out near n = 45. Cache each n, or carry the two rolling values bottom up, for O(n).</p></details>
+    </details>
+
+    <details class="pit2"><summary>stop the loop before n</summary>
+      <pre class="code"><code>for (int i = 2; i &lt; n; ++i) {         // stop before n
+    int next = prev + cur;
+    prev = cur;
+    cur = next;
+}
+return cur;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>i &lt; n runs one iteration too few, so cur holds ways(n-1). climb(5) returns 5, not 8. Step n itself still needs filling, so the bound is i &lt;= n.</p></details>
+    </details>
+  </div>
+</section>

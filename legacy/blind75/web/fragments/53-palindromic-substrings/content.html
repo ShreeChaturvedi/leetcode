@@ -1,0 +1,86 @@
+<section class="problem" id="p53" data-num="53" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">53</span>
+    <h2>Palindromic Substrings</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: contiguous substrings not subsequences, does a single character count, are equal palindromes at different spots counted separately. Say: expand around all 2n-1 centers, every successful widening is one palindrome. O(n^2) time, O(1) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 1000 characters, lowercase English letters. Answer fits in int, at most n(n+1)/2 palindromes.">constraints</span>
+  </header>
+
+  <p class="brief">Count the <span class="tip" tabindex="0" data-tip="Contiguous slice s[i..j], not a subsequence.">substrings</span> of s that read the same both ways. Single characters count, and the same palindrome at different positions counts each time.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"abc"</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>"aaa"</code><i>=&gt;</i><code>6</code></span>
+    <span class="ex"><code>"aba"</code><i>=&gt;</i><code>4</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">expand around center, counting</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Every palindrome has a <span class="tip" tabindex="0" data-tip="There are 2n-1 centers: n single characters (odd length) and n-1 gaps between neighbors (even length).">center</span>, so grow outward from each while the ends match and count one substring for every widening that still matches.</p>
+      <div class="board">
+        <div class="anim" data-anim="p53-count"></div>
+        <pre class="code" data-sync><code>// expand a center while both ends match; every step is one more palindrome
+int expand(const std::string&amp; s, std::size_t lo, std::size_t hi) {
+    int found = 0;
+    while (hi &lt; s.size() &amp;&amp; s[lo] == s[hi]) {
+        ++found;                       // [lo, hi] is a palindrome
+        if (lo == 0) break;            // guard: --lo would wrap size_t
+        --lo;
+        ++hi;
+    }
+    return found;
+}
+// try every odd center (c, c) and even center (c, c + 1)
+int count_substrings(const std::string&amp; s) {
+    int total = 0;
+    for (std::size_t c = 0; c &lt; s.size(); ++c) {
+        total += expand(s, c, c);
+        total += expand(s, c, c + 1);
+    }
+    return total;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n<sup>2</sup>)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">2n-1 centers, each expands up to O(n)</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>count each center's palindromes</summary>
+      <pre class="code"><code>int expand(const std::string&amp; s, std::size_t lo, std::size_t hi) {
+    int widest = 0;
+    while (hi &lt; s.size() &amp;&amp; s[lo] == s[hi]) {
+        widest = 1;                    // this center has a palindrome
+        if (lo == 0) break;
+        --lo;
+        ++hi;
+    }
+    return widest;                     // counted once per center
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The loop's whole point is that every widening is a fresh palindrome, so this drops all but one per center. On "aaa" center 1 yields both "a" and "aaa" but scores 1, and the total lands at 5, not 6. Increment inside the loop.</p></details>
+    </details>
+
+    <details class="pit2"><summary>sum palindromes over every center</summary>
+      <pre class="code"><code>for (std::size_t c = 0; c &lt; s.size(); ++c) {
+    total += expand(s, c, c);          // odd centers only
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Even-length palindromes like "aa" and "abba" sit between two indices, so they need a center at (c, c + 1). Without it every even palindrome is missed. On "aaa" this returns 4, dropping both "aa". Add the even center call.</p></details>
+    </details>
+
+    <details class="pit2"><summary>expand outward from the center</summary>
+      <pre class="code"><code>while (hi &lt; s.size() &amp;&amp; s[lo] == s[hi]) {
+    ++found;
+    --lo;                              // lo is std::size_t
+    ++hi;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When lo is 0, --lo wraps to a huge std::size_t and the next s[lo] reads far off the front of the string. Guard with if (lo == 0) break before the decrement.</p></details>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,79 @@
+<section class="problem" id="p32" data-num="32" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">32</span>
+    <h2>Kth Smallest Element in a BST</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: is k guaranteed 1 to n, will one tree take many queries. Say: inorder visits a BST in sorted order, so tick k down and stop at the kth, O(h + k) time, O(h) stack. For repeated queries, store each subtree's size in the node.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 1 to 10^4. 1 &lt;= k &lt;= node count, so k is always valid. Node values 0 to 10^4.">constraints</span>
+  </header>
+
+  <p class="brief">Return the kth smallest value in this <span class="tip" tabindex="0" data-tip="Binary search tree: every node exceeds all values in its left subtree and is below all in its right subtree.">BST</span>, k is 1-indexed. An <span class="tip" tabindex="0" data-tip="Recurse left, visit the node, recurse right. On a BST that emits values in increasing order.">inorder</span> walk hands the values back sorted.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[3,1,4,null,2], k=1</code><i>=&gt;</i><code>1</code></span>
+    <span class="ex"><code>[5,3,6,2,4,null,null,1], k=3</code><i>=&gt;</i><code>3</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">inorder countdown</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Walk the tree inorder, which emits values in increasing order, ticking k down at each node and freezing the moment it hits zero.</p>
+      <div class="board">
+        <div class="anim" data-anim="p32-inorder"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// inorder yields sorted values, tick k down and freeze at the kth
+void inorder(TreeNode* node, int&amp; k, int&amp; answer) {
+    if (node == nullptr) {
+        return;                        // ran off a branch
+    }
+    inorder(node-&gt;left, k, answer);     // smaller values first
+    if (k == 0) {
+        return;                        // found, stop unwinding
+    }
+    --k;                               // visit this node in order
+    if (k == 0) {
+        answer = node-&gt;val;            // this is the kth smallest
+        return;
+    }
+    inorder(node-&gt;right, k, answer);    // larger values next
+}
+int kth_smallest(TreeNode* root, int k) {
+    int answer = 0;
+    inorder(root, k, answer);
+    return answer;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(h + k)</b></span><span>Space <b>O(h)</b></span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>inorder that ticks k down and records the kth</summary>
+      <pre class="code"><code>void inorder(TreeNode* node, int&amp; k, int&amp; answer) {
+    if (node == nullptr) return;
+    inorder(node-&gt;left, k, answer);
+    if (--k == 0) answer = node-&gt;val;   // found the kth...
+    inorder(node-&gt;right, k, answer);    // ...but recurse right anyway
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>It returns the right value but never stops. After k hits 0 it still walks node 3's right subtree and every ancestor's right subtree, so it visits all n nodes, O(n) instead of O(h + k). Propagate a found flag: right after the left recursion, if k == 0 return at once.</p></details>
+    </details>
+
+    <details class="pit2"><summary>count up to k with a 0-based counter</summary>
+      <pre class="code"><code>// count starts at 0, k is 1-indexed
+void inorder(TreeNode* node, int k, int&amp; count, int&amp; answer) {
+    if (node == nullptr) return;
+    inorder(node-&gt;left, k, count, answer);
+    if (count == k) answer = node-&gt;val;   // check before the bump
+    ++count;
+    inorder(node-&gt;right, k, count, answer);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>count starts at 0 while k is 1-indexed, and the check runs before the bump. On the example tree with k=3 it reaches node 3 at count 2, skips it, then sets answer at node 4 with count 3, returning 4, the (k+1)th. Bump count before comparing, or tick k down and stop at 0.</p></details>
+    </details>
+  </div>
+</section>

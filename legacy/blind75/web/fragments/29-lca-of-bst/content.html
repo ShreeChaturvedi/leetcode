@@ -1,0 +1,75 @@
+<section class="problem" id="p29" data-num="29" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">29</span>
+    <h2>Lowest Common Ancestor of a BST</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Trees</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are p and q guaranteed present, may a node be its own descendant (LCA allows p or q to be the ancestor). Say: comparing both values to each node steers the walk left or right, O(h) time, O(1) space, no recursion.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Node count 2 to 10^5, values unique in range -10^9 to 10^9, p and q distinct and both present in the tree.">constraints</span>
+  </header>
+
+  <p class="brief">Given a BST and two of its nodes p and q, return their <span class="tip" tabindex="0" data-tip="The deepest node whose subtree holds both p and q. If p sits above q, p is its own ancestor and the answer.">lowest common ancestor</span>. A node may be its own descendant.</p>
+
+  <div class="exs">
+    <span class="ex"><code>p=2, q=8</code><i>=&gt;</i><code>6</code></span>
+    <span class="ex"><code>p=3, q=5</code><i>=&gt;</i><code>4</code></span>
+    <span class="ex"><code>p=2, q=4</code><i>=&gt;</i><code>2</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">ordered walk</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Compare both targets to the current node: if both are smaller go left, if both are larger go right, otherwise the node sits between them and is the split point, the lowest common ancestor.</p>
+      <div class="board">
+        <div class="anim" data-anim="p29-lca"></div>
+        <pre class="code" data-sync><code>// struct TreeNode { int val; TreeNode* left; TreeNode* right; }; assumed
+// walk down the BST, an ordered compare steers each step
+TreeNode* lca(TreeNode* root, TreeNode* p, TreeNode* q) {
+    TreeNode* cur = root;
+    while (cur != nullptr) {
+        if (p-&gt;val &lt; cur-&gt;val &amp;&amp; q-&gt;val &lt; cur-&gt;val) {
+            cur = cur-&gt;left;         // both smaller, answer is left
+        } else if (p-&gt;val &gt; cur-&gt;val &amp;&amp; q-&gt;val &gt; cur-&gt;val) {
+            cur = cur-&gt;right;        // both larger, answer is right
+        } else {
+            return cur;              // split point, this is the LCA
+        }
+    }
+    return nullptr;                  // unreachable when p and q exist
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(h)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">h is the tree height, no recursion</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>LCA that recurses into both subtrees</summary>
+      <pre class="code"><code>TreeNode* lca(TreeNode* root, TreeNode* p, TreeNode* q) {
+    if (root == nullptr || root == p || root == q) return root;
+    TreeNode* l = lca(root-&gt;left, p, q);
+    TreeNode* r = lca(root-&gt;right, p, q);
+    if (l != nullptr &amp;&amp; r != nullptr) return root;
+    return l != nullptr ? l : r;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>This returns the right node, but it ignores the BST order and visits every node, O(n) time and O(h) stack. Comparing p and q to each node lets you pick one child and finish in O(h) with no recursion.</p></details>
+    </details>
+
+    <details class="pit2"><summary>ordered walk with &lt;= and &gt;= at the branches</summary>
+      <pre class="code"><code>while (cur != nullptr) {
+    if (p-&gt;val &lt;= cur-&gt;val &amp;&amp; q-&gt;val &lt;= cur-&gt;val) {
+        cur = cur-&gt;left;
+    } else if (p-&gt;val &gt;= cur-&gt;val &amp;&amp; q-&gt;val &gt;= cur-&gt;val) {
+        cur = cur-&gt;right;
+    } else {
+        return cur;
+    }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When cur equals p or q, &lt;= and &gt;= still count that node as on one side, so the walk steps past it. For p an ancestor of q it descends into p's subtree and returns a deeper node. Strict &lt; and &gt; let an equal value fall to the else and stop.</p></details>
+    </details>
+  </div>
+</section>

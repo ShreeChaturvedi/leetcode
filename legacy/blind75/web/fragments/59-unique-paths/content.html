@@ -1,0 +1,78 @@
+<section class="problem" id="p59" data-num="59" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">59</span>
+    <h2>Unique Paths</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: only right and down moves, any obstacles, does the count fit in a signed 32-bit int. Say: dp[r][c] = above + left, seed the top row and left column to 1. A single rolling row gives O(m*n) time and O(n) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 &lt;= m, n &lt;= 100. Moves are right or down only. The answer is guaranteed to fit in a signed 32-bit integer.">constraints</span>
+  </header>
+
+  <p class="brief">A robot sits at the top-left of an m by n grid and moves only right or down. Count the <span class="tip" tabindex="0" data-tip="Every path takes exactly m-1 downs and n-1 rights in some order, so the count is the binomial C(m+n-2, m-1).">distinct paths</span> to the bottom-right corner.</p>
+
+  <div class="exs">
+    <span class="ex"><code>3, 7</code><i>=&gt;</i><code>28</code></span>
+    <span class="ex"><code>3, 4</code><i>=&gt;</i><code>10</code></span>
+    <span class="ex"><code>1, 1</code><i>=&gt;</i><code>1</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">rolling row dp</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Each cell counts paths as the cell above plus the cell to the left, and because a pass only ever reads the row directly above, the whole table collapses to a single row updated left to right.</p>
+      <div class="board">
+        <div class="anim" data-anim="p59-grid"></div>
+        <pre class="code" data-sync><code>// dp[r][c] = paths from above + from the left; keep one rolling row
+int unique_paths(int m, int n) {
+    std::vector&lt;int&gt; row(n, 1);        // top row and left column seed to 1
+    for (int r = 1; r &lt; m; ++r) {
+        for (int c = 1; c &lt; n; ++c) {
+            row[c] += row[c - 1];      // row[c] is up, row[c-1] is left
+        }
+    }
+    return row[n - 1];                 // bottom-right corner
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(m&#183;n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">one rolling row of width n</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>full table, sum only the interior cells</summary>
+      <pre class="code"><code>std::vector&lt;std::vector&lt;int&gt;&gt; dp(m, std::vector&lt;int&gt;(n, 0));
+for (int r = 0; r &lt; m; ++r) {
+    for (int c = 0; c &lt; n; ++c) {
+        if (r &amp;&amp; c) {
+            dp[r][c] = dp[r - 1][c] + dp[r][c - 1];
+        }
+    }
+}
+return dp[m - 1][n - 1];</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The top row and left column are left at 0, so dp[1][1] adds 0 + 0 and that zero cascades to the corner, returning 0. Seed row 0 and column 0 to 1 before the sums.</p></details>
+    </details>
+
+    <details class="pit2"><summary>rolling row, inner bound swapped</summary>
+      <pre class="code"><code>std::vector&lt;int&gt; row(n, 1);
+for (int r = 1; r &lt; m; ++r) {
+    for (int c = 1; c &lt; m; ++c) {   // width is n, not m
+        row[c] += row[c - 1];
+    }
+}
+return row[n - 1];</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>row has width n, so the inner loop must run to n. Bounding it by m skips real columns when m &lt; n and indexes past the row when m &gt; n. Tie each bound to its own dimension: rows to m, columns to n.</p></details>
+    </details>
+
+    <details class="pit2"><summary>closed form from separate factorials</summary>
+      <pre class="code"><code>// paths = C(m + n - 2, m - 1), fact(x) = x!
+long long paths(int m, int n) {
+    return fact(m + n - 2) / (fact(m - 1) * fact(n - 1));
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>For an 18 by 18 grid the answer 2333606220 fits, but the numerator 34! overflows long long first, so the division runs on garbage. Build the binomial incrementally, multiplying one numerator term and dividing by one denominator term in lockstep, keeping the running value no larger than the answer.</p></details>
+    </details>
+  </div>
+</section>

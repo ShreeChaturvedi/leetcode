@@ -1,0 +1,105 @@
+<section class="problem" id="p04" data-num="04" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">04</span>
+    <h2>Group Anagrams</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Arrays &amp; Hashing</span>
+    <span class="chip" tabindex="0" data-pop="Ask: lowercase letters only, licenses a 26-count key. Confirm output order is free. Brute force is O(n^2 k) pairwise comparisons. A canonical key per word gives one map pass, O(n k log k) sorting or O(n k) counting.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 10^4 strings, each length 0 to 100 characters, lowercase English letters only.">constraints</span>
+  </header>
+
+  <p class="brief">Group an array of strings so <span class="tip" tabindex="0" data-tip="Two words are anagrams when one is a rearrangement of the other's letters, every letter used exactly once. Same letters, same counts, different order.">anagrams</span> end up together. Return the groups in any order.</p>
+
+  <div class="exs">
+    <span class="ex"><code>["eat","tea","tan","ate","nat","bat"]</code><i>=&gt;</i><code>[["eat","tea","ate"],["tan","nat"],["bat"]]</code></span>
+    <span class="ex"><code>[""]</code><i>=&gt;</i><code>[[""]]</code></span>
+    <span class="ex"><code>["a"]</code><i>=&gt;</i><code>[["a"]]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">sorted key</button>
+      <button class="seg" role="tab">count key + custom hash</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Sort a copy of each word into a <span class="tip" tabindex="0" data-tip="One agreed representative for the whole class. All orderings of the same letters sort to the identical string, so two words are anagrams exactly when their sorted copies match.">canonical</span> key, push the original into that key's bucket, and return the map's buckets as the answer.</p>
+      <div class="board">
+        <div class="anim" data-anim="p04-buckets"></div>
+        <pre class="code" data-sync><code>// sort a copy of each word, the sorted string names its group
+// invariant: groups[key] holds every word seen whose sorted letters equal key
+std::vector&lt;std::vector&lt;std::string&gt;&gt; group_anagrams(const std::vector&lt;std::string&gt;&amp; strs) {
+    std::unordered_map&lt;std::string, std::vector&lt;std::string&gt;&gt; groups;
+    for (const std::string&amp; s : strs) {
+        std::string key = s;
+        std::ranges::sort(key);
+        groups[key].push_back(s);      // key by the sorted copy, store the original
+    }
+
+    std::vector&lt;std::vector&lt;std::string&gt;&gt; result;
+    result.reserve(groups.size());
+    for (auto&amp; [key, group] : groups) result.push_back(std::move(group));
+    return result;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n k log k)</b></span><span>Space <b>O(n k)</b></span><span class="cxnote">n words, longest word k, the keys hold a sorted copy of every word</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Anagrams share one 26-letter <span class="tip" tabindex="0" data-tip="Two words are anagrams exactly when this count array matches: 26 slots, one per letter, incremented once per occurrence.">count array</span> as a key, hashed by a custom <span class="tip" tabindex="0" data-tip="A struct with operator(), passed as the map's Hash template parameter. std::array already defines operator==, so no custom KeyEqual is needed. When a key type recurs across a codebase, the cleaner idiom is your own wrapper struct plus a std::hash specialization for it.">functor</span> since the stdlib defines no hash for std::array.</p>
+      <pre class="code"><code>// anagrams share one 26-count signature, so count instead of sort
+// std::hash&lt;std::array&lt;int, 26&gt;&gt; does not exist and cannot legally be added,
+// so the map takes a hash functor as its third template argument
+struct count_hash {
+    std::size_t operator()(const std::array&lt;int, 26&gt;&amp; counts) const noexcept {
+        std::size_t h = 0;
+        for (const int x : counts) h = h * 31 + x;   // odd, &gt; 26, 2^5 - 1
+        return h;
+    }
+};
+
+// invariant: groups[key] holds every word seen with letter counts equal to key
+std::vector&lt;std::vector&lt;std::string&gt;&gt; group_anagrams(const std::vector&lt;std::string&gt;&amp; strs) {
+    std::unordered_map&lt;std::array&lt;int, 26&gt;, std::vector&lt;std::string&gt;, count_hash&gt; groups;
+    for (const std::string&amp; s : strs) {
+        std::array&lt;int, 26&gt; key{};                   // zeroed counts
+        for (const char ch : s) ++key[ch - 'a'];
+        groups[key].push_back(s);
+    }
+
+    std::vector&lt;std::vector&lt;std::string&gt;&gt; result;
+    result.reserve(groups.size());
+    for (auto&amp; [key, group] : groups) result.push_back(std::move(group));
+    return result;
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n k)</b></span><span>Space <b>O(n k)</b></span><span class="cxnote">wins only for long words, k &lt;= 100 here so sorting passes too</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>the count-key hash, written the impressive way at the whiteboard</summary>
+      <pre class="code"><code>struct count_hash {
+    std::size_t operator()(const std::array&lt;int, 26&gt;&amp; counts) const noexcept {
+        std::size_t h = 0;
+        for (const int x : counts) h ^= x + 0x9e3779b97f4a7b15 + (h &lt;&lt; 6) + (h &gt;&gt; 2);
+        return h;
+    }
+};</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The constant is misremembered. The 64-bit golden-ratio hash_combine everyone copies uses 0x9e3779b97f4a7c15 and this says 7b15, yet it compiles, runs, and groups correctly, so nobody can tell. Under pressure say "I would use boost::hash_combine" or fold with h = h * 31 + x, which you can rederive: odd so invertible mod 2^64, above 26, and 2^5 - 1 compiles to shift and subtract.</p></details>
+    </details>
+
+    <details class="pit2"><summary>making unordered_map&lt;std::array&lt;int, 26&gt;, V&gt; work everywhere with no functor to thread through</summary>
+      <pre class="code"><code>template &lt;&gt;
+struct std::hash&lt;std::array&lt;int, 26&gt;&gt; {
+    std::size_t operator()(const std::array&lt;int, 26&gt;&amp; a) const noexcept {
+        std::size_t h = 0;
+        for (const int x : a) h = h * 31 + x;
+        return h;
+    }
+};</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Illegal. A program may specialize a std template only when the specialization depends on at least one program-defined type, and everything here belongs to the stdlib. Ill-formed, no diagnostic required, so it compiles and appears to work. Wrap the array in your own struct with a defaulted operator== and specialize std::hash for that, or pass the functor to the map.</p></details>
+    </details>
+  </div>
+</section>

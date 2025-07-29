@@ -1,0 +1,70 @@
+<section class="problem" id="p68" data-num="68" data-diff="Easy">
+  <header class="prob-head">
+    <span class="pnum">68</span>
+    <h2>Number of 1 Bits</h2>
+    <span class="badge d-e">Easy</span>
+    <span class="badge cat">Bit manipulation</span>
+    <span class="chip" tabindex="0" data-pop="Ask: is the input unsigned and how wide, 32 or 64 bits. Say: n &amp; (n - 1) drops the lowest set bit each pass, so it runs once per set bit, O(set bits) time and O(1) space. In production I reach for std::popcount.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Input is a 32-bit unsigned integer, values 0 to 4294967295. It fits in unsigned int on this platform.">constraints</span>
+  </header>
+
+  <p class="brief">Count the bits set to 1 in an <span class="tip" tabindex="0" data-tip="Signed values make &gt;&gt; implementation-defined and the loop can trap on the sign bit. Take the input as unsigned int so shifts and the test stay well defined.">unsigned</span> integer, its <span class="tip" tabindex="0" data-tip="The count of 1 bits in the binary form. std::popcount(n) from the &lt;bit&gt; header returns it in one call.">Hamming weight</span>.</p>
+
+  <div class="exs">
+    <span class="ex"><code>0b1011</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>0b10000000</code><i>=&gt;</i><code>1</code></span>
+    <span class="ex"><code>0b10110100</code><i>=&gt;</i><code>4</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">n &amp; (n-1)</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Each pass, <span class="tip" tabindex="0" data-tip="n - 1 flips the lowest set bit to 0 and every 0 below it to 1, so the AND keeps the shared higher bits and wipes exactly that one bit.">n &amp; (n - 1)</span> clears the lowest set bit, so the loop runs once per 1 bit while <span class="tip" tabindex="0" data-tip="std::popcount(n) from the &lt;bit&gt; header counts set bits in one call and is the production answer. This hand loop is the from-scratch version an interviewer wants.">std::popcount</span> is the one-call production form.</p>
+      <div class="board">
+        <div class="anim" data-anim="p68-bits"></div>
+        <pre class="code" data-sync><code>// count set bits, n unsigned so the shifts and loop stay well defined
+// n &amp; (n - 1) clears the lowest set bit, one loop pass per set bit
+int count_set_bits(unsigned int n) {        // unsigned int is 32-bit here
+    int count = 0;
+    while (n != 0) {
+        n &amp;= n - 1;    // drop the lowest set bit
+        ++count;       // one more set bit tallied
+    }
+    return count;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(k)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">k set bits, at most the word width, so effectively constant</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>shift-and-count, signed input</summary>
+      <pre class="code"><code>int count_set_bits(int n) {
+    int count = 0;
+    while (n != 0) {
+        count += n &amp; 1;
+        n &gt;&gt;= 1;
+    }
+    return count;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>On a negative n the sign bit refills on every arithmetic &gt;&gt;, so n never reaches 0 and the loop spins forever. Signed &gt;&gt; is implementation-defined too. Take the input as unsigned int.</p></details>
+    </details>
+
+    <details class="pit2"><summary>n &amp; (n-1) loop, do-while form</summary>
+      <pre class="code"><code>int count_set_bits(unsigned int n) {
+    int count = 0;
+    do {
+        n &amp;= n - 1;
+        ++count;
+    } while (n != 0);
+    return count;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>do-while runs the body once before the test, so n = 0 drops nothing yet still counts 1. The answer for 0 is 0. Use a plain while so an all-zero input skips the body.</p></details>
+    </details>
+  </div>
+</section>

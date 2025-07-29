@@ -1,0 +1,86 @@
+<section class="problem" id="p51" data-num="51" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">51</span>
+    <h2>House Robber II</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">1-D dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: is it always a full ring, can values be zero, what to return for one house. Say: the ring only forbids taking both ends, so I run the linear House Robber twice, once on houses 0..n-2 and once on 1..n-1, then take the max. O(n) time, O(1) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 100 houses, each holds 0 to 1000. Houses form a cycle, so house 0 and house n-1 are adjacent. Return the max total robbed with no two adjacent houses taken.">constraints</span>
+  </header>
+
+  <p class="brief">Houses arranged in a <span class="tip" tabindex="0" data-tip="House 0 and the last house are neighbors too, the one extra rule versus a straight street.">circle</span>. Adjacent houses can't both be robbed. Return the maximum total you can rob.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[2,3,2]</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>[1,2,3,1]</code><i>=&gt;</i><code>4</code></span>
+    <span class="ex"><code>[1]</code><i>=&gt;</i><code>1</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">two passes on the broken circle</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">The circle only forbids robbing both ends, so run the plain linear robber twice, once dropping the last house and once dropping the first, and keep the larger haul.</p>
+      <div class="board">
+        <div class="anim" data-anim="p51-circle"></div>
+        <pre class="code" data-sync><code>// straight-row robber over houses nums[lo..hi], two rolling sums
+int rob_line(const std::vector&lt;int&gt;&amp; nums, std::size_t lo, std::size_t hi) {
+    int prev = 0;                       // best loot ending two houses back
+    int cur = 0;                        // best loot ending at the previous house
+    for (std::size_t i = lo; i &lt;= hi; ++i) {
+        int take = prev + nums[i];      // rob house i
+        prev = cur;                     // slide the window forward one house
+        cur = std::max(cur, take);      // keep the better of skip i or take i
+    }
+    return cur;
+}
+
+// circle: run the linear robber twice, never taking both ends
+int rob(const std::vector&lt;int&gt;&amp; nums) {
+    std::size_t n = nums.size();
+    if (n == 1) return nums[0];         // lone house, no neighbor to fight
+    int drop_last = rob_line(nums, 0, n - 2);
+    int drop_first = rob_line(nums, 1, n - 1);
+    return std::max(drop_last, drop_first);
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">two linear passes</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>run both passes with no single-house guard</summary>
+      <pre class="code"><code>int rob(const std::vector&lt;int&gt;&amp; nums) {
+    std::size_t n = nums.size();
+    int drop_last = rob_line(nums, 0, n - 2);   // no n == 1 check
+    int drop_first = rob_line(nums, 1, n - 1);
+    return std::max(drop_last, drop_first);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>For one house both windows should be empty and the answer is just nums[0]. But n is std::size_t, so n - 2 wraps to a huge unsigned value and the inclusive loop walks far off the array. Guard n == 1 up front and return nums[0].</p></details>
+    </details>
+
+    <details class="pit2"><summary>first pass drops the last house</summary>
+      <pre class="code"><code>int drop_last = rob_line(nums, 0, n - 1);   // meant to skip the last house
+int drop_first = rob_line(nums, 1, n - 1);</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>rob_line(nums, 0, n - 1) is the whole ring flattened into a straight row, so it can pick both house 0 and house n-1, the one pair the circle forbids. The last house sits at index n-1, so dropping it means stopping at n-2.</p></details>
+    </details>
+
+    <details class="pit2"><summary>fold the wrap into one pass with a flag</summary>
+      <pre class="code"><code>int prev = 0, cur = 0;
+bool took_first = false;
+for (std::size_t i = 0; i &lt; n; ++i) {
+    int take = prev + nums[i];
+    if (i == 0) took_first = true;
+    if (i == n - 1 &amp;&amp; took_first) take = cur;   // ban the wrap... always
+    prev = cur;
+    cur = std::max(cur, take);
+}
+return cur;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The flag flips the moment house 0 is visited, not when it is actually robbed, so this degenerates to always banning the last house and misses answers that need it (e.g. [1,1,1,1,10] should give 11, this gives 2). Honest coupling means carrying two full dp tracks to the end, which is the two passes in disguise. Run the linear robber twice.</p></details>
+    </details>
+  </div>
+</section>

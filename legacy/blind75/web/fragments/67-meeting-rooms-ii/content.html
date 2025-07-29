@@ -1,0 +1,117 @@
+<section class="problem" id="p67" data-num="67" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">67</span>
+    <h2>Meeting Rooms II</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Intervals</span>
+    <span class="chip" tabindex="0" data-pop="Ask: if one meeting ends exactly when another starts ([5,10],[10,15]), do they share a room. Say: sweep two sorted arrays, or a min-heap of end times. Both O(n log n) time, O(n) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 10^4 meetings, each [start, end] with 0 &lt;= start &lt; end &lt;= 10^6.">constraints</span>
+  </header>
+
+  <p class="brief">Given meetings as <code>[start, end]</code>, return the fewest rooms so no two <span class="tip" tabindex="0" data-tip="Two meetings overlap when one starts before the other ends. Touching at an endpoint ([5,10] then [10,15]) does not overlap, so they can share a room.">overlapping</span> meetings share one. The answer is the busiest overlap.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[[0,30],[5,10],[15,20]]</code><i>=&gt;</i><code>2</code></span>
+    <span class="ex"><code>[[7,10],[2,4]]</code><i>=&gt;</i><code>1</code></span>
+    <span class="ex"><code>[[1,5],[5,10]]</code><i>=&gt;</i><code>1</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">two sorted arrays sweep</button>
+      <button class="seg" role="tab">min-heap of end times</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Sort the starts and the ends into two separate sorted arrays, then sweep them together so each start opens a room and each passed end frees one, and the highest room count reached is the answer.</p>
+      <div class="board">
+        <div class="anim" data-anim="p67-sweep"></div>
+        <pre class="code" data-sync><code>// intervals[i] = [start, end]; sort starts and ends into two arrays
+int min_meeting_rooms(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; intervals) {
+    std::size_t n = intervals.size();
+    std::vector&lt;int&gt; starts(n), ends(n);
+    for (std::size_t i = 0; i &lt; n; ++i) {
+        starts[i] = intervals[i][0];
+        ends[i] = intervals[i][1];
+    }
+    std::sort(starts.begin(), starts.end());
+    std::sort(ends.begin(), ends.end());
+    int rooms = 0, peak = 0;
+    std::size_t s = 0, e = 0;
+    while (s &lt; n) {
+        if (starts[s] &lt; ends[e]) {
+            ++rooms;                     // a meeting opens before the soonest end
+            peak = std::max(peak, rooms);
+            ++s;
+        } else {
+            --rooms;                     // the soonest end passed, free a room
+            ++e;
+        }
+    }
+    return peak;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n log n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">two sorts dominate, the sweep is one linear merge</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Sort meetings by start and keep a min-heap of end times, so for each meeting you free the soonest-ending room when it closes before this one begins, otherwise you add a room, and the heap size is the peak.</p>
+      <pre class="code"><code>// intervals[i] = [start, end]; heap top = the room that frees soonest
+int min_meeting_rooms(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; intervals) {
+    std::sort(intervals.begin(), intervals.end());      // by start time
+    std::priority_queue&lt;int, std::vector&lt;int&gt;, std::greater&lt;int&gt;&gt; ends;
+    for (const auto&amp; iv : intervals) {
+        if (!ends.empty() &amp;&amp; ends.top() &lt;= iv[0]) {
+            ends.pop();               // soonest-freeing room is done, reuse it
+        }
+        ends.push(iv[1]);             // occupy a room until this meeting ends
+    }
+    return static_cast&lt;int&gt;(ends.size());
+}</code></pre>
+      <div class="cx"><span>Time <b>O(n log n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">sort plus n heap ops, the heap holds the concurrent meetings</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>sweep comparing start against the soonest end</summary>
+      <pre class="code"><code>while (s &lt; n) {
+    if (starts[s] &lt;= ends[e]) {      // &lt;= treats a touching end as overlap
+        ++rooms;
+        peak = std::max(peak, rooms);
+        ++s;
+    } else {
+        --rooms;
+        ++e;
+    }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>When a meeting ends exactly as the next begins ([1,5] then [5,10]), the room is already free. The &lt;= opens a new room on that tie and reports 2 instead of 1. Use strict &lt;, letting the equal end free its room first.</p></details>
+    </details>
+
+    <details class="pit2"><summary>sweep, then return the room count</summary>
+      <pre class="code"><code>while (s &lt; n) {
+    if (starts[s] &lt; ends[e]) {
+        ++rooms;
+        peak = std::max(peak, rooms);   // peak is tracked...
+        ++s;
+    } else {
+        --rooms;
+        ++e;
+    }
+}
+return rooms;                           // ...but the running count is returned</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>rooms rises and falls during the sweep. At the loop's end it is only the meetings still open at the last start, not the busiest moment. On [[1,4],[2,5],[7,8]] it unwinds to 1 while the peak was 2. Return peak.</p></details>
+    </details>
+
+    <details class="pit2"><summary>sort the starts, then sweep both arrays</summary>
+      <pre class="code"><code>std::sort(starts.begin(), starts.end());
+// ends never sorted, still in the meetings' original order
+while (s &lt; n) {
+    if (starts[s] &lt; ends[e]) { ++rooms; peak = std::max(peak, rooms); ++s; }
+    else { --rooms; ++e; }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>ends[e] must be the soonest end still pending, which only holds if ends is sorted on its own. Left unsorted on [[0,30],[5,10],[15,20]], ends[0]=30 never frees a room in time and it reports 3 rooms instead of 2. Sort both arrays independently.</p></details>
+    </details>
+  </div>
+</section>

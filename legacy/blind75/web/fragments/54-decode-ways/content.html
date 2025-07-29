@@ -1,0 +1,80 @@
+<section class="problem" id="p54" data-num="54" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">54</span>
+    <h2>Decode Ways</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: always digits, can it be empty, is a lone '0' ever valid. Say: ways(i) over the first i digits is the one-digit branch plus the two-digit branch, so two rolling ints give O(n) time, O(1) space, one pass.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 &lt;= s.length &lt;= 100, digits only. The count fits in a signed int. A code is two digits only when it reads 10 to 26, never 00 to 09.">constraints</span>
+  </header>
+
+  <p class="brief">Digits 1 to 26 encode the letters A to Z. Count the distinct ways a digit string decodes back into letters, where a <span class="tip" tabindex="0" data-tip="'0' has no letter of its own. It only survives inside '10' or '20'. A lone '0' and any leading zero like '06' decode nothing.">zero</span> is only legal inside 10 or 20.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"226"</code><i>=&gt;</i><code>3</code></span>
+    <span class="ex"><code>"12"</code><i>=&gt;</i><code>2</code></span>
+    <span class="ex"><code>"06"</code><i>=&gt;</i><code>0</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">rolling two-way dp</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Read the digits left to right and let ways(i) be the number of decodings of the first i digits, so each new digit adds ways(i-1) when it stands alone as 1 to 9 and adds ways(i-2) when it pairs with the digit before it as 10 to 26, all carried by two rolling ints.</p>
+      <div class="board">
+        <div class="anim" data-anim="p54-decode"></div>
+        <pre class="code" data-sync><code>// ways(i) counts decodings of the first i digits, two rolling ints
+int num_decodings(const std::string&amp; s) {
+    if (s.empty()) return 0;
+    int prev2 = 1;                          // empty prefix, the seed that makes it work
+    int prev1 = (s[0] != '0') ? 1 : 0;      // first digit, 0 ways if it is '0'
+    for (std::size_t i = 1; i &lt; s.size(); ++i) {
+        int cur = 0;
+        if (s[i] != '0') cur += prev1;              // s[i] alone as 1..9
+        int two = (s[i - 1] - '0') * 10 + (s[i] - '0');
+        if (two &gt;= 10 &amp;&amp; two &lt;= 26) cur += prev2;   // s[i-1..i] as 10..26
+        prev2 = prev1;                              // slide the pair forward
+        prev1 = cur;
+    }
+    return prev1;                                   // ways for the whole string
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, two ints</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>seed the empty prefix at zero</summary>
+      <pre class="code"><code>int prev2 = 0;                    // "nothing decoded yet, so 0"
+int prev1 = (s[0] != '0') ? 1 : 0;
+for (std::size_t i = 1; i &lt; s.size(); ++i) {
+    int cur = 0;
+    if (s[i] != '0') cur += prev1;
+    int two = (s[i - 1] - '0') * 10 + (s[i] - '0');
+    if (two &gt;= 10 &amp;&amp; two &lt;= 26) cur += prev2;   // adds 0 the first time
+    prev2 = prev1;
+    prev1 = cur;
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The empty prefix has exactly one decoding, the empty message, so prev2 must seed to 1. At 0 the first two-digit code adds nothing and "12" returns 1, not 2. That seed of 1 is what the recurrence multiplies through.</p></details>
+    </details>
+
+    <details class="pit2"><summary>accept any pair 26 or under</summary>
+      <pre class="code"><code>if (s[i] != '0') cur += prev1;
+int two = (s[i - 1] - '0') * 10 + (s[i] - '0');
+if (two &lt;= 26) cur += prev2;          // dropped the lower bound</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>two &lt;= 26 also lets 00 through 09 pass as codes, so "06" reads as a valid pair and returns 1. A leading zero has no letter, so the pair counts only when 10 &lt;= two &lt;= 26.</p></details>
+    </details>
+
+    <details class="pit2"><summary>take the single digit unconditionally</summary>
+      <pre class="code"><code>int cur = 0;
+cur += prev1;                     // one digit, no zero check
+int two = (s[i - 1] - '0') * 10 + (s[i] - '0');
+if (two &gt;= 10 &amp;&amp; two &lt;= 26) cur += prev2;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Without the s[i] != '0' guard a lone '0' counts as a letter, so "10" returns 2 instead of 1. Zero only decodes inside "10" or "20", never on its own.</p></details>
+    </details>
+  </div>
+</section>

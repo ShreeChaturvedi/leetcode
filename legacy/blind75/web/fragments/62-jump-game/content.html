@@ -1,0 +1,68 @@
+<section class="problem" id="p62" data-num="62" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">62</span>
+    <h2>Jump Game</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Greedy</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are values always non-negative, do I return just reachable or the min jumps. Say: keep the furthest reachable index and pass once left to right. If i outruns it, fail, else extend it. O(n) time, O(1) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 &lt;= nums.length &lt;= 10^4. 0 &lt;= nums[i] &lt;= 10^5. You start at index 0, each nums[i] is the max jump length from index i.">constraints</span>
+  </header>
+
+  <p class="brief">Each <span class="tip" tabindex="0" data-tip="From index i you may land on any index from i+1 up to i+nums[i].">nums[i]</span> is the most you may jump from index i. Starting at index 0, can you reach the last index?</p>
+
+  <div class="exs">
+    <span class="ex"><code>[2,3,1,1,4]</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>[3,2,1,0,4]</code><i>=&gt;</i><code>false</code></span>
+    <span class="ex"><code>[0]</code><i>=&gt;</i><code>true</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">furthest reach</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Sweep left to right tracking the furthest index reachable so far, fail the moment an index sits past that frontier, otherwise stretch the frontier to i + nums[i].</p>
+      <div class="board">
+        <div class="anim" data-anim="p62-reach"></div>
+        <pre class="code" data-sync><code>// greedy frontier: reach = furthest index reachable so far
+bool can_jump(const std::vector&lt;int&gt;&amp; nums) {
+    std::size_t reach = 0;                     // stuck at index 0 to start
+    for (std::size_t i = 0; i &lt; nums.size(); ++i) {
+        if (i &gt; reach) {                       // i outran the frontier?
+            return false;                      // index i is stranded
+        }
+        reach = std::max(reach, i + nums[i]);  // extend as far as i throws you
+    }
+    return true;                               // never stranded, last index reachable
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, one int</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>extend the frontier, then check the index</summary>
+      <pre class="code"><code>for (std::size_t i = 0; i &lt; nums.size(); ++i) {
+    reach = std::max(reach, i + nums[i]);   // extend first...
+    if (i &gt; reach) return false;            // ...then check, too late
+}
+return true;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>By the time you test i, reach already absorbed i + nums[i], so a stranded index vouches for itself. On [3,2,1,0,4] index 4 adds 4 + 4 = 8 and 4 &gt; 8 is false, so it returns true. Check i against the frontier before extending it.</p></details>
+    </details>
+
+    <details class="pit2"><summary>paint every reachable landing spot</summary>
+      <pre class="code"><code>std::vector&lt;bool&gt; ok(n, false);
+ok[0] = true;
+for (std::size_t i = 0; i &lt; n; ++i) {
+    if (!ok[i]) continue;
+    for (std::size_t j = 1; j &lt;= nums[i] &amp;&amp; i + j &lt; n; ++j)
+        ok[i + j] = true;              // mark each spot i can reach
+}
+return ok[n - 1];</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Correct, but every reachable index repaints a whole span, so with large jumps it is O(n^2) and times out near n = 10^4. The greedy frontier folds all of that marking into one running max, O(n).</p></details>
+    </details>
+  </div>
+</section>

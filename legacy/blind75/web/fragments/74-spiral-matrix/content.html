@@ -1,0 +1,81 @@
+<section class="problem" id="p74" data-num="74" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">74</span>
+    <h2>Spiral Matrix</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Math &amp; geometry</span>
+    <span class="chip" tabindex="0" data-pop="Ask: rectangular and non-empty? do I return a flat list? Say: four walls, peel one edge then pull that wall in, two guards before the inner passes. Each cell once, so O(mn) time and O(1) beyond the output.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="Rows m and cols n each 1 to 10. Cell values -100 to 100. The matrix is rectangular and non-empty.">constraints</span>
+  </header>
+
+  <p class="brief">Return every element of the m x n matrix in <span class="tip" tabindex="0" data-tip="Top row left to right, right column down, bottom row right to left, left column up, then step one ring inward and repeat.">spiral order</span>, clockwise from the top-left corner.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[[1,2,3],[4,5,6],[7,8,9]]</code><i>=&gt;</i><code>[1,2,3,6,9,8,7,4,5]</code></span>
+    <span class="ex"><code>[[1,2,3,4],[5,6,7,8],[9,10,11,12]]</code><i>=&gt;</i><code>[1,2,3,4,8,12,11,10,9,5,6,7]</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">four shrinking walls</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Track four walls around the unvisited block, peel one edge into the output, pull that wall inward, and recheck a crossing guard before each of the two inner passes.</p>
+      <div class="board">
+        <div class="anim" data-anim="p74-spiral"></div>
+        <pre class="code" data-sync><code>// four walls: top, bottom, left, right. peel an edge, pull that wall in.
+std::vector&lt;int&gt; spiral_order(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; matrix) {
+    std::vector&lt;int&gt; out;
+    int top = 0, bottom = static_cast&lt;int&gt;(matrix.size()) - 1;
+    int left = 0, right = static_cast&lt;int&gt;(matrix[0].size()) - 1;
+    while (top &lt;= bottom &amp;&amp; left &lt;= right) {
+        for (int c = left; c &lt;= right; ++c) out.push_back(matrix[top][c]);
+        ++top;                                       // top row done, drop it
+        for (int r = top; r &lt;= bottom; ++r) out.push_back(matrix[r][right]);
+        --right;                                     // right col done, drop it
+        if (top &lt;= bottom) {                          // rows left below?
+            for (int c = right; c &gt;= left; --c) out.push_back(matrix[bottom][c]);
+            --bottom;                                // bottom row done, drop it
+        }
+        if (left &lt;= right) {                          // columns left?
+            for (int r = bottom; r &gt;= top; --r) out.push_back(matrix[r][left]);
+            ++left;                                  // left col done, drop it
+        }
+    }
+    return out;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(mn)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">every cell visited once, output aside</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>peel all four edges every lap</summary>
+      <pre class="code"><code>++top;
+for (int r = top; r &lt;= bottom; ++r) out.push_back(matrix[r][right]);
+--right;
+for (int c = right; c &gt;= left; --c) out.push_back(matrix[bottom][c]);
+--bottom;
+for (int r = bottom; r &gt;= top; --r) out.push_back(matrix[r][left]);
+++left;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>On a lone leftover row, ++top pushes top past bottom, then the bottom pass rewalks that same row, and a lone column gets double-walked the same way. Guard the two inner passes: if (top &lt;= bottom) and if (left &lt;= right).</p></details>
+    </details>
+
+    <details class="pit2"><summary>retire a wall after the top row</summary>
+      <pre class="code"><code>for (int c = left; c &lt;= right; ++c) out.push_back(matrix[top][c]);
+--bottom;   // just walked the top row</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The top row was consumed, so the top wall moves: ++top. Shrinking bottom rewalks the top row next lap and never reaches the real bottom row. Each pass retires its own wall: top row to ++top, right col to --right, bottom row to --bottom, left col to ++left.</p></details>
+    </details>
+
+    <details class="pit2"><summary>unsigned wall bounds</summary>
+      <pre class="code"><code>std::size_t top = 0, bottom = matrix.size() - 1;
+while (top &lt;= bottom &amp;&amp; left &lt;= right) {
+    // ... --bottom runs when top == bottom == 0
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Once bottom is decremented below top it wraps to a huge value instead of going negative, so top &lt;= bottom stays true and the walk runs off the matrix. Crossing bounds must be signed int.</p></details>
+    </details>
+  </div>
+</section>

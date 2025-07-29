@@ -1,0 +1,83 @@
+<section class="problem" id="p41" data-num="41" data-diff="Hard">
+  <header class="prob-head">
+    <span class="pnum">41</span>
+    <h2>Find Median from Data Stream</h2>
+    <span class="badge d-h">Hard</span>
+    <span class="badge cat">Heap</span>
+    <span class="chip" tabindex="0" data-pop="Ask: integers only, how often is findMedian called versus addNum, any deletions. Say: two heaps give O(log n) add and O(1) median. A sorted array is O(n) per insert, a balanced BST works too but heaps are simpler here.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="num is between -100000 and 100000. Up to 50000 total addNum and findMedian calls. findMedian is only called after at least one addNum.">constraints</span>
+  </header>
+
+  <p class="brief">Ingest numbers one at a time and return the <span class="tip" tabindex="0" data-tip="Reported after every insert, so the structure stays query ready instead of sorting once at the end.">running median</span> at any point, the middle of the sorted stream or the average of the two middles when the count is even.</p>
+
+  <div class="exs">
+    <span class="ex"><code>add 1,2</code><i>=&gt;</i><code>1.5</code></span>
+    <span class="ex"><code>add 5,2,8,1,9</code><i>=&gt;</i><code>5</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">two heaps</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Keep the smaller half in a max-heap and the larger half in a min-heap, balanced within one element, so the median is always one heap top or the average of both.</p>
+      <div class="board">
+        <div class="anim" data-anim="p41-heaps"></div>
+        <pre class="code" data-sync><code>// lo = max-heap (low half), hi = min-heap (high half)
+std::priority_queue&lt;int&gt; lo;
+std::priority_queue&lt;int, std::vector&lt;int&gt;, std::greater&lt;int&gt;&gt; hi;
+
+void add_num(int num) {
+    if (lo.empty() || num &lt;= lo.top()) {
+        lo.push(num);              // belongs in the low half
+    } else {
+        hi.push(num);              // belongs in the high half
+    }
+    if (lo.size() &gt; hi.size() + 1) {
+        hi.push(lo.top());         // spill lo's max up
+        lo.pop();
+    } else if (hi.size() &gt; lo.size()) {
+        lo.push(hi.top());         // spill hi's min down
+        hi.pop();
+    }
+}
+
+double find_median() {
+    if (lo.size() &gt; hi.size()) {
+        return lo.top();           // odd count, lo holds the middle
+    }
+    return (lo.top() + hi.top()) / 2.0;   // even, average both tops
+}</code></pre>
+      </div>
+      <div class="cx"><span>add <b>O(log n)</b></span><span>median <b>O(1)</b></span><span>Space <b>O(n)</b></span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>route each number by heap size</summary>
+      <pre class="code"><code>void add_num(int num) {
+    if (lo.size() &lt;= hi.size()) {
+        lo.push(num);          // just keep the sizes even
+    } else {
+        hi.push(num);
+    }
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Balancing sizes ignores value. num can land in lo even when it tops every high-half element, so lo's max is no longer the true low-half boundary and the median is wrong. Route by comparing num with lo's top, then rebalance sizes.</p></details>
+    </details>
+
+    <details class="pit2"><summary>declare the high-half heap</summary>
+      <pre class="code"><code>std::priority_queue&lt;int&gt; hi;   // meant to be the min-heap</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A default priority_queue uses std::less, so it is a max-heap. hi.top() then returns the high half's largest, not the smallest sitting next to the median. std::greater&lt;int&gt; as the comparator is what flips it into a min-heap.</p></details>
+    </details>
+
+    <details class="pit2"><summary>even-count median</summary>
+      <pre class="code"><code>int find_median() {
+    return (lo.top() + hi.top()) / 2;   // average the two tops
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Both tops are int and so is 2, so this truncates: tops 2 and 5 give 3, not 3.5. Return double and divide by 2.0 to average in floating point.</p></details>
+    </details>
+  </div>
+</section>

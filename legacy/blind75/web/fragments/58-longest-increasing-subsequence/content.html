@@ -1,0 +1,94 @@
+<section class="problem" id="p58" data-num="58" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">58</span>
+    <h2>Longest Increasing Subsequence</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: strictly increasing or non-decreasing, return the length or the sequence itself, may I use extra space. Say: dp[i] is the LIS ending at i, an O(n^2) double loop. The patience tails array with lower_bound gives O(n log n).">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 2500 elements, each value -10^4 to 10^4. The subsequence keeps the original order and need not be contiguous. Return its length.">constraints</span>
+  </header>
+
+  <p class="brief">Return the length of the longest strictly increasing <span class="tip" tabindex="0" data-tip="Keep the original order, drop any elements you like. The picks need not be adjacent.">subsequence</span>.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[10,9,2,5,3,7,101,18]</code><i>=&gt;</i><code>4</code></span>
+    <span class="ex"><code>[0,1,0,3,2,3]</code><i>=&gt;</i><code>4</code></span>
+    <span class="ex"><code>[7,7,7,7]</code><i>=&gt;</i><code>1</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">o(n^2) dp</button>
+      <button class="seg" role="tab">tails + lower_bound</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">For each element, dp[i] is one plus the best dp[j] over earlier elements smaller than nums[i], and the answer is the largest dp value.</p>
+      <div class="board">
+        <div class="anim" data-anim="p58-dp"></div>
+        <pre class="code" data-sync><code>// dp[i] = length of the longest increasing subsequence ending at i
+int length_of_lis(const std::vector&lt;int&gt;&amp; nums) {
+    std::size_t n = nums.size();
+    std::vector&lt;int&gt; dp(n, 1);             // each element alone: length 1
+    int best = n == 0 ? 0 : 1;
+    for (std::size_t i = 1; i &lt; n; ++i) {
+        for (std::size_t j = 0; j &lt; i; ++j) {
+            if (nums[j] &lt; nums[i]) {           // needs nums[j] &lt; nums[i]
+                dp[i] = std::max(dp[i], dp[j] + 1);
+            }
+        }
+        best = std::max(best, dp[i]);
+    }
+    return best;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n<sup>2</sup>)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">a scan over every earlier pair</span></div>
+    </div>
+
+    <div class="approach">
+      <p class="idea">Keep tails[k] as the smallest tail of any increasing run of length k + 1, then for each value overwrite the first tail at least as large or append when none is, so tails.size() is the answer.</p>
+      <div class="board">
+        <div class="anim" data-anim="p58-tails"></div>
+        <pre class="code" data-sync><code>// tails[k] = smallest tail of any increasing subsequence of length k + 1
+int length_of_lis(const std::vector&lt;int&gt;&amp; nums) {
+    std::vector&lt;int&gt; tails;
+    for (const int x : nums) {
+        auto it = std::lower_bound(tails.begin(), tails.end(), x);
+        if (it == tails.end()) {
+            tails.push_back(x);            // x extends the longest run
+        } else {
+            *it = x;                       // x undercuts an existing tail
+        }
+    }
+    return static_cast&lt;int&gt;(tails.size());
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n log n)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">one binary search per element</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>n log n walk, but with upper_bound</summary>
+      <pre class="code"><code>auto it = std::upper_bound(tails.begin(), tails.end(), x);
+if (it == tails.end()) tails.push_back(x);
+else *it = x;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>upper_bound lands on the first tail strictly greater than x, so a value equal to an existing tail appends instead of overwriting. That measures the longest non-decreasing run and overcounts the strictly increasing length. Use lower_bound so equal values replace.</p></details>
+    </details>
+
+    <details class="pit2"><summary>return the tails array as the subsequence</summary>
+      <pre class="code"><code>std::vector&lt;int&gt; tails;   // filled by the n log n walk
+// ... every value processed ...
+return tails;             // "the longest increasing subsequence"</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>tails.size() is the right length, but its contents need not be a real subsequence. On 2,6,8,3,4,5,1 the walk leaves tails = 1,3,4,5, yet the 1 sits at the last position, so no such increasing run exists. Only the length is meaningful, reconstruct with parent pointers if you need the sequence.</p></details>
+    </details>
+
+    <details class="pit2"><summary>o(n^2) inner loop, relax on every earlier element</summary>
+      <pre class="code"><code>for (std::size_t j = 0; j &lt; i; ++j) {
+    dp[i] = std::max(dp[i], dp[j] + 1);   // relax on every j
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>Without the nums[j] &lt; nums[i] guard every earlier element extends the chain regardless of order, so dp[i] becomes i + 1 and the answer collapses to n. Only relax when nums[j] &lt; nums[i].</p></details>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+<section class="problem" id="p56" data-num="56" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">56</span>
+    <h2>Maximum Product Subarray</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: are zeros and negatives present, does one element count as a subarray, does the product fit in int. Say: carry a running max and min since a negative swaps them, each element the candidates are x, max*x, min*x. O(n) time, O(1) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 2*10^4 elements, each value -10 to 10. The product of any prefix is guaranteed to fit in int, so plain int never overflows.">constraints</span>
+  </header>
+
+  <p class="brief">Return the largest product of any <span class="tip" tabindex="0" data-tip="A run of adjacent elements. The empty subarray does not count, every answer uses at least one element.">contiguous</span> subarray. A negative flips big to small, so carry the running max and min together.</p>
+
+  <div class="exs">
+    <span class="ex"><code>[2,3,-2,4]</code><i>=&gt;</i><code>6</code></span>
+    <span class="ex"><code>[-2,3,-4]</code><i>=&gt;</i><code>24</code></span>
+    <span class="ex"><code>[-2,0,-1]</code><i>=&gt;</i><code>0</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">track max and min</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Sweep once holding the max and min product ending here, since a negative x turns the largest into the smallest, and refresh both each step from x, prev_max times x, and cur_min times x.</p>
+      <div class="board">
+        <div class="anim" data-anim="p56-prod"></div>
+        <pre class="code" data-sync><code>// carry both extremes: a negative x swaps the roles of max and min
+// freeze the old max before overwriting, the new min still needs it
+int max_product(const std::vector&lt;int&gt;&amp; nums) {
+    int best = nums[0];
+    int cur_max = nums[0];
+    int cur_min = nums[0];
+    for (std::size_t i = 1; i &lt; nums.size(); ++i) {
+        int x = nums[i];
+        int prev_max = cur_max;
+        cur_max = std::max({x, prev_max * x, cur_min * x});
+        cur_min = std::min({x, prev_max * x, cur_min * x});
+        best = std::max(best, cur_max);
+    }
+    return best;
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n)</b></span><span>Space <b>O(1)</b></span><span class="cxnote">one pass, two rolling extremes</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>track only the running max</summary>
+      <pre class="code"><code>int cur_max = nums[0], best = nums[0];
+for (std::size_t i = 1; i &lt; nums.size(); ++i) {
+    cur_max = std::max(nums[i], cur_max * nums[i]);
+    best = std::max(best, cur_max);
+}</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>A negative x turns the biggest product into the smallest, so the peak you want is hiding in the min you never kept. On [-2,3,-4] the two negatives should multiply back to 24, this returns 3. Carry cur_min alongside.</p></details>
+    </details>
+
+    <details class="pit2"><summary>freeze the old max, then update both</summary>
+      <pre class="code"><code>int prev_max = cur_max;
+cur_max = std::max({x, prev_max * x, cur_min * x});
+cur_min = std::min({x, cur_max * x, cur_min * x});   // meant prev_max</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>The min line multiplies by cur_max, which the line above already overwrote, so it builds on this step's max instead of the previous one. The temp prev_max exists, it just was not used here. On [-3,-3,-3,-3] the over-negative min feeds back and inflates the answer from 81 to 729.</p></details>
+    </details>
+
+    <details class="pit2"><summary>drop the bare x candidate</summary>
+      <pre class="code"><code>cur_max = std::max(prev_max * x, cur_min * x);
+cur_min = std::min(prev_max * x, cur_min * x);</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>With no lone x option a zero multiplies both extremes to 0 and pins them there, and no subarray can start fresh after it. On [0,2] this returns 0 instead of 2. The bare x lets the window restart at index i.</p></details>
+    </details>
+  </div>
+</section>

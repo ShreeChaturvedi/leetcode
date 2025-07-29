@@ -1,0 +1,82 @@
+<section class="problem" id="p57" data-num="57" data-diff="Medium">
+  <header class="prob-head">
+    <span class="pnum">57</span>
+    <h2>Word Break</h2>
+    <span class="badge d-m">Medium</span>
+    <span class="badge cat">Dynamic programming</span>
+    <span class="chip" tabindex="0" data-pop="Ask: may a word repeat, is wordDict unique, is it case sensitive. Say: dp[i] marks cut i reachable when a reachable cut j has s[j,i) in a word set. n^2 slice-and-lookup pairs, O(n) space.">interviewer</span>
+    <span class="chip" tabindex="0" data-pop="1 to 300 chars in s, 1 to 1000 words, each word 1 to 20 chars, all lowercase english, wordDict has distinct words.">constraints</span>
+  </header>
+
+  <p class="brief">Return true if <code>s</code> can be split into a sequence of one or more dictionary words. Each word is <span class="tip" tabindex="0" data-tip="A word may appear any number of times in the split, and order is free.">reusable</span>.</p>
+
+  <div class="exs">
+    <span class="ex"><code>"leetcode", ["leet","code"]</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>"applepenapple", ["apple","pen"]</code><i>=&gt;</i><code>true</code></span>
+    <span class="ex"><code>"catsandog", ["cats","dog","sand","and","cat"]</code><i>=&gt;</i><code>false</code></span>
+  </div>
+
+  <div class="approaches">
+    <div class="segbar" role="tablist">
+      <button class="seg is-active" role="tab">reachable cut points</button>
+    </div>
+
+    <div class="approach is-active">
+      <p class="idea">Fill dp over the n + 1 cut points, marking cut i reachable when some already-reachable cut j sits exactly one dictionary word before it.</p>
+      <div class="board">
+        <div class="anim" data-anim="p57-break"></div>
+        <pre class="code" data-sync><code>// dp[i] = prefix s[0..i) splits into dict words, cut i reachable
+bool word_break(const std::string&amp; s, const std::vector&lt;std::string&gt;&amp; dict) {
+    std::unordered_set&lt;std::string&gt; words(dict.begin(), dict.end());
+    std::size_t n = s.size();
+    std::vector&lt;bool&gt; dp(n + 1, false);
+    dp[0] = true;                         // empty prefix is reachable
+    for (std::size_t i = 1; i &lt;= n; ++i) {
+        for (std::size_t j = 0; j &lt; i; ++j) {
+            if (dp[j] &amp;&amp; words.contains(s.substr(j, i - j))) {
+                dp[i] = true;             // cut i reachable from cut j
+                break;
+            }
+        }
+    }
+    return dp[n];
+}</code></pre>
+      </div>
+      <div class="cx"><span>Time <b>O(n<sup>2</sup>&#183;L)</b></span><span>Space <b>O(n)</b></span><span class="cxnote">L = max word length, the cost of each slice and hash</span></div>
+    </div>
+  </div>
+
+  <div class="pitrow">
+    <span class="pitlab">spot the bug</span>
+
+    <details class="pit2"><summary>fill dp with no base case</summary>
+      <pre class="code"><code>std::vector&lt;bool&gt; dp(n + 1, false);
+// (no dp[0] = true)
+for (std::size_t i = 1; i &lt;= n; ++i)
+    for (std::size_t j = 0; j &lt; i; ++j)
+        if (dp[j] &amp;&amp; words.contains(s.substr(j, i - j)))
+            dp[i] = true;
+return dp[n];</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>With dp[0] left false the guard dp[j] is false for every j, so no slice is ever tested and dp stays all false. Seed dp[0] = true, the empty prefix, so the first word has a reachable start to grow from.</p></details>
+    </details>
+
+    <details class="pit2"><summary>loop over the cut points</summary>
+      <pre class="code"><code>dp[0] = true;
+for (std::size_t i = 1; i &lt; n; ++i) {        // over the cuts
+    for (std::size_t j = 0; j &lt; i; ++j)
+        if (dp[j] &amp;&amp; words.contains(s.substr(j, i - j)))
+            dp[i] = true;
+}
+return dp[n];</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>There are n + 1 cut points, 0 through n, but only n characters. i &lt; n stops one cut short, so dp[n], the cut at the end of the string, is never filled and the answer is always false. Use i &lt;= n.</p></details>
+    </details>
+
+    <details class="pit2"><summary>test membership against the word list</summary>
+      <pre class="code"><code>// dict left as a std::vector&lt;std::string&gt;
+if (dp[j] &amp;&amp;
+    std::find(dict.begin(), dict.end(), s.substr(j, i - j)) != dict.end())
+    dp[i] = true;</code></pre>
+      <details class="reveal"><summary>reveal</summary><p>std::find walks the whole dict on every (j, i) pair, so the O(n^2) fill balloons toward O(n^3). Load the words into one std::unordered_set up front and call contains, an average O(1) lookup.</p></details>
+    </details>
+  </div>
+</section>

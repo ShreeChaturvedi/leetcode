@@ -1,0 +1,498 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind 75 Drill Console</title>
+<style>
+/* ---------- tokens: two-voice terminal. mono = structure, sans = prose.
+   accent is reserved for the board: line sync, active seg, slider, current nav. ---------- */
+:root {
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --bg: #f6f7f9;       --panel: #ffffff;    --ink: #1c2129;     --muted: #5d6673;
+  --line: #e7eaf0;     --code-bg: #f1f3f7;  --dot: #dde2e9;
+  --accent: #2757c8;   --ok: #1e7a5a;       --warn: #9a6210;    --bad: #b0413a;
+  --sy-k: #7c3aad; --sy-t: #2757c8; --sy-s: #1e7a5a; --sy-n: #9a6210; --sy-c: #8b93a0; --sy-p: #b0413a;
+  --shadow: 0 1px 2px rgba(22, 27, 35, 0.05), 0 6px 18px rgba(22, 27, 35, 0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111419;     --panel: #181c23;    --ink: #e7eaef;     --muted: #9aa3b1;
+    --line: #272d38;   --code-bg: #13171e;  --dot: #252b36;
+    --accent: #7aa2ff; --ok: #4cc59a;       --warn: #e0a95c;    --bad: #e57e75;
+    --sy-k: #bd93d8; --sy-t: #7aa2ff; --sy-s: #4cc59a; --sy-n: #e0a95c; --sy-c: #6b7482; --sy-p: #e57e75;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.28);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111419;     --panel: #181c23;    --ink: #e7eaef;     --muted: #9aa3b1;
+  --line: #272d38;   --code-bg: #13171e;  --dot: #252b36;
+  --accent: #7aa2ff; --ok: #4cc59a;       --warn: #e0a95c;    --bad: #e57e75;
+  --sy-k: #bd93d8; --sy-t: #7aa2ff; --sy-s: #4cc59a; --sy-n: #e0a95c; --sy-c: #6b7482; --sy-p: #e57e75;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+:root[data-theme="light"] {
+  --bg: #f6f7f9;     --panel: #ffffff;    --ink: #1c2129;     --muted: #5d6673;
+  --line: #e7eaf0;   --code-bg: #f1f3f7;  --dot: #dde2e9;
+  --accent: #2757c8; --ok: #1e7a5a;       --warn: #9a6210;    --bad: #b0413a;
+  --sy-k: #7c3aad; --sy-t: #2757c8; --sy-s: #1e7a5a; --sy-n: #9a6210; --sy-c: #8b93a0; --sy-p: #b0413a;
+  --shadow: 0 1px 2px rgba(22, 27, 35, 0.05), 0 6px 18px rgba(22, 27, 35, 0.05);
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+code { font: 0.92em var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; }
+sup { font-size: 0.7em; }
+h2 { font-family: var(--mono); text-wrap: balance; }
+
+#app { display: flex; min-height: 100vh; }
+
+/* ---------- sidebar rail ---------- */
+#side {
+  width: 272px; flex: none; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  border-right: 1px solid var(--line); background: var(--panel); padding: 18px 0 32px;
+}
+.brand { padding: 0 18px 2px; }
+.brand .b-k { font: 700 16px var(--mono); letter-spacing: -0.02em; }
+.brand .b-k em { font-style: normal; color: var(--accent); }
+.brand .b-sub { display: block; font: 9.5px var(--mono); text-transform: lowercase; letter-spacing: 0.07em; color: color-mix(in srgb, var(--muted) 75%, transparent); margin-top: 3px; }
+.side-tools { padding: 10px 18px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; }
+.kbd-hint { font: 10px var(--mono); color: var(--muted); letter-spacing: 0.04em; }
+#quizToggle::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); margin-right: 7px; vertical-align: 1px; }
+#quizToggle.is-on::before { background: var(--accent); }
+
+#nav { padding: 8px 8px 0; }
+.navcat { font: 600 9.5px var(--mono); text-transform: lowercase; letter-spacing: 0.08em; color: color-mix(in srgb, var(--muted) 80%, transparent); padding: 16px 10px 4px; }
+.navrow { display: flex; align-items: center; border-radius: 4px; }
+.navrow > a, .navrow > .nrow {
+  flex: 1; display: flex; align-items: baseline; gap: 8px; min-width: 0;
+  padding: 4px 10px; text-decoration: none; color: var(--ink); font: 12.5px var(--sans); border-radius: 4px;
+}
+.navrow .nn { font: 10.5px var(--mono); color: color-mix(in srgb, var(--muted) 75%, transparent); font-variant-numeric: tabular-nums; }
+.navrow .nt { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: lowercase; }
+.navrow .nd { font: 600 9.5px var(--mono); }
+.nd.d-e { color: var(--ok); } .nd.d-m { color: var(--warn); } .nd.d-h { color: var(--bad); }
+.navrow.is-stub { opacity: 0.38; }
+.navrow.is-stub .nrow { cursor: default; }
+.navrow > a:hover { background: var(--bg); }
+.navrow.is-current > a { background: var(--bg); box-shadow: inset 2px 0 0 var(--accent); }
+button.mark {
+  flex: none; width: 22px; height: 22px; margin-right: 4px; border: 0; background: none; cursor: pointer;
+  font: 11px var(--mono); color: var(--muted); border-radius: 4px; padding: 0; opacity: 0;
+}
+.navrow:hover button.mark, button.mark:focus-visible,
+.navrow.m-done button.mark, .navrow.m-review button.mark { opacity: 1; }
+@media (hover: none) { button.mark { opacity: 0.55; } }
+button.mark:hover { background: var(--bg); }
+.navrow.m-done button.mark { color: var(--ok); }
+.navrow.m-review button.mark { color: var(--warn); }
+
+/* ---------- main column ---------- */
+#main { flex: 1; min-width: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 8px 40px 120px; }
+section.problem { padding: 64px 0 56px; border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
+
+/* header: tiny eyebrow (difficulty / category, summon chips right), then number + title.
+   flex order + ::after break line the frozen child order into two quiet rows. */
+.prob-head { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; row-gap: 7px; margin-bottom: 12px; }
+.prob-head .badge { order: 1; }
+.prob-head .chip { order: 2; }
+.prob-head::after { content: ''; order: 3; flex-basis: 100%; height: 0; }
+.prob-head .pnum { order: 4; }
+.prob-head h2 { order: 5; flex: 1 1 0; min-width: 0; }
+.prob-head .pnum { font: 600 17px/1.4 var(--mono); color: color-mix(in srgb, var(--muted) 70%, transparent); font-variant-numeric: tabular-nums; }
+.prob-head h2 { margin: 0; font-size: 17px; font-weight: 650; line-height: 1.4; letter-spacing: -0.01em; text-transform: lowercase; }
+.badge { font: 600 10px/1.5 var(--mono); text-transform: lowercase; letter-spacing: 0.05em; padding: 0; border: 0; border-radius: 0; color: var(--muted); background: none; }
+.badge.d-e { color: var(--ok); }
+.badge.d-m { color: var(--warn); }
+.badge.d-h { color: var(--bad); }
+.badge.cat::before { content: '/'; color: color-mix(in srgb, var(--muted) 40%, transparent); margin-right: 10px; }
+.prob-head .chip:first-of-type { margin-left: auto; }
+
+/* summon chips: dashed underline = more behind this (same language as tips, idea, pitfalls) */
+.chip {
+  display: inline-flex; align-items: baseline; font: 500 10px var(--mono); letter-spacing: 0.05em; color: var(--muted);
+  border: 0; border-bottom: 1px dashed color-mix(in srgb, var(--muted) 50%, transparent); border-radius: 0;
+  padding: 0 0 1px; cursor: help; position: relative; background: none;
+}
+.chip:hover, .chip:focus-visible { color: var(--ink); border-bottom-color: var(--muted); }
+.chip:hover::after, .chip:focus-visible::after {
+  content: attr(data-pop); position: absolute; top: calc(100% + 7px); right: 0; z-index: 30;
+  background: var(--ink); color: var(--bg); padding: 9px 12px; border-radius: 6px;
+  width: max-content; max-width: min(420px, 82vw); font: 12.5px/1.55 var(--sans); white-space: normal; pointer-events: none;
+}
+
+.brief { margin: 0 0 8px; font-size: 14.5px; line-height: 1.6; max-width: 64ch; }
+.exs { display: flex; gap: 4px 26px; flex-wrap: wrap; margin: 0 0 4px; }
+.ex { display: inline-flex; align-items: center; gap: 8px; font: 12px var(--mono); color: var(--muted); border: 0; background: none; border-radius: 0; padding: 0; }
+.ex code { background: none; border: 0; padding: 0; color: inherit; font-size: 12px; }
+.ex i { font-style: normal; color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.ex:hover { color: var(--ink); }
+
+/* ---------- approaches: text tabs + board ---------- */
+.approaches { margin-top: 20px; }
+.segbar { display: inline-flex; gap: 18px; border: 0; border-radius: 0; padding: 0; background: none; }
+.seg { border: 0; background: none; cursor: pointer; color: var(--muted); font: 500 12px var(--mono); padding: 4px 1px 5px; border-bottom: 2px solid transparent; border-radius: 0; }
+.seg:hover { color: var(--ink); }
+.seg.is-active { color: var(--ink); border-bottom-color: var(--accent); }
+.approach { display: none; }
+.approach.is-active { display: block; }
+.approach > pre.code { max-width: 820px; }
+
+/* idea folds to a dashed label, hover or focus to read */
+.approach .idea { display: inline-block; margin: 10px 0 12px; color: var(--muted); font-size: 0; line-height: 1.55; max-width: 640px; cursor: help; }
+.approach .idea::before {
+  content: 'idea'; display: inline-block; font: 600 10px var(--mono); letter-spacing: 0.08em; color: var(--muted);
+  border-bottom: 1px dashed color-mix(in srgb, var(--muted) 50%, transparent); margin-right: 10px;
+}
+.approach .idea:hover, .approach .idea:focus, .approach .idea:focus-within { font-size: 13.5px; }
+
+.board { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.board pre.code { margin: 0; max-height: 480px; overflow: auto; box-shadow: var(--shadow); }
+
+/* ---------- code ---------- */
+pre.code { position: relative; margin: 12px 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+pre.code > code { display: block; background: none; border: 0; padding: 0; font: 13px/1.6 var(--mono); }
+.sy-k { color: var(--sy-k); } .sy-t { color: var(--sy-t); } .sy-s { color: var(--sy-s); }
+.sy-n { color: var(--sy-n); } .sy-c { color: var(--sy-c); font-style: italic; } .sy-p { color: var(--sy-p); }
+.ln { display: block; padding: 0 8px; margin: 0 -8px; border-left: 2px solid transparent; }
+.ln.hl { background: color-mix(in srgb, var(--accent) 13%, transparent); border-left-color: var(--accent); }
+
+/* complexity demoted to a whisper under the board */
+.cx { display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; font: 11px var(--mono); color: var(--muted); margin-top: 9px; opacity: 0.75; }
+.cx:hover { opacity: 1; }
+.cx b { color: var(--ink); font-weight: 600; }
+.cx .cxnote { font-size: 11px; color: color-mix(in srgb, var(--muted) 80%, transparent); }
+
+/* ---------- quiz mode ---------- */
+body.quiz pre.code:not(.revealed) > code { filter: blur(7px); user-select: none; pointer-events: none; }
+body.quiz pre.code:not(.revealed)::after {
+  content: 'tap to reveal'; position: absolute; inset: 0; display: grid; place-items: center;
+  font: 600 10px var(--mono); text-transform: lowercase; letter-spacing: 0.09em; color: var(--muted); cursor: pointer;
+}
+body.quiz .cx:not(.revealed) b { filter: blur(6px); cursor: pointer; }
+#quizToggle.is-on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+/* ---------- pitfalls: one quiet line of summons, open one becomes a card ---------- */
+.pitrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-top: 28px; }
+.pitlab { font: 600 10px var(--mono); letter-spacing: 0.08em; text-transform: lowercase; color: var(--warn); }
+details.pit2 { border: 0; border-radius: 8px; background: none; min-width: 0; }
+details.pit2 > summary {
+  cursor: pointer; padding: 0 0 1px; font: 500 12px var(--mono); color: var(--muted); list-style: none;
+  border-bottom: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+}
+details.pit2 > summary::-webkit-details-marker { display: none; }
+details.pit2 > summary:hover { color: var(--ink); border-bottom-color: var(--muted); }
+details.pit2[open] { flex-basis: 100%; border: 1px solid var(--line); background: var(--panel); padding: 10px 14px 12px; }
+details.pit2[open] > summary { border-bottom: 0; color: var(--ink); font-weight: 600; }
+details.pit2 > *:not(summary) { margin-left: 0; margin-right: 0; }
+details.pit2 > pre.code { margin: 8px 0 0; max-width: 640px; }
+details.reveal { margin: 10px 0 2px; }
+details.reveal > summary { cursor: pointer; font: 600 10px var(--mono); text-transform: lowercase; letter-spacing: 0.08em; color: var(--muted); list-style: none; }
+details.reveal > summary::-webkit-details-marker { display: none; }
+details.reveal > summary:hover { color: var(--ink); }
+details.reveal[open] > summary { color: var(--ink); }
+details.reveal p { margin: 6px 0 0; font-size: 13.5px; max-width: 62ch; }
+
+/* ---------- tooltips ---------- */
+.tip { border-bottom: 1px dashed color-mix(in srgb, var(--muted) 60%, transparent); cursor: help; position: relative; }
+.tip:hover::after, .tip:focus-visible::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+  z-index: 30; background: var(--ink); color: var(--bg); padding: 8px 11px; border-radius: 5px;
+  width: max-content; max-width: min(320px, 78vw); font: 12.5px/1.5 var(--sans); white-space: normal; pointer-events: none;
+}
+.side-tools .tip:hover::after, .side-tools .tip:focus-visible::after {
+  bottom: auto; top: calc(100% + 6px); left: 0; right: auto; transform: none; max-width: 150px;
+}
+
+/* ---------- animation panels (the whiteboard, the one elevated surface) ---------- */
+.anim {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 16px 16px;
+  box-shadow: var(--shadow);
+}
+.anim-stage { padding: 18px 18px 8px; min-height: 220px; }
+@media (prefers-reduced-motion: no-preference) {
+  .anim-stage > * { animation: stagein .16s ease-out; }
+  @keyframes stagein { from { opacity: 0.35; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+}
+.anim-cap { padding: 4px 18px 10px; font: 12px/1.55 var(--mono); color: var(--muted); min-height: 3em; }
+.anim-cap::before { content: '// '; color: color-mix(in srgb, var(--muted) 55%, transparent); }
+.anim-cap:empty::before { content: none; }
+.anim-bar { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-top: 1px solid var(--line); background: var(--panel); border-radius: 0 0 8px 8px; flex-wrap: wrap; }
+.anim-bar input[type=range] { flex: 1; min-width: 80px; accent-color: var(--accent); }
+.anim-bar button.mini { border-color: transparent; background: none; color: var(--muted); padding: 4px 8px; }
+.anim-bar button.mini:hover { color: var(--accent); border-color: transparent; }
+.anim-bar button.step { font-size: 15px; line-height: 1; padding: 3px 8px; }
+.anim-bar button.play-toggle { min-width: 52px; text-align: center; }
+.anim-count { font: 11px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.anim-extra { display: flex; align-items: center; gap: 6px; padding: 0 12px 10px; flex-wrap: wrap; }
+
+button.mini, input.mini {
+  font: 500 11px var(--mono); color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 5px; padding: 5px 10px;
+}
+button.mini { cursor: pointer; text-transform: lowercase; }
+button.mini:hover { border-color: var(--accent); color: var(--accent); }
+input.mini { width: 72px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .seg, button.mini, .navrow > a, .chip, .ex, details.pit2 > summary, button.mark {
+    transition: color .12s, border-color .12s, background .12s, opacity .12s;
+  }
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 1100px) {
+  .board { grid-template-columns: 1fr; }
+}
+@media (max-width: 940px) {
+  #app { display: block; }
+  #side { position: static; width: auto; height: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .wrap { padding: 8px 18px 80px; }
+  section.problem { padding: 44px 0 40px; }
+}
+</style>
+
+<div id="app">
+  <aside id="side">
+    <div class="brand">
+      <span class="b-k">blind<em>75</em></span>
+      <span class="b-sub">apple onsite · c++ drill console</span>
+    </div>
+    <div class="side-tools">
+      <button id="quizToggle" class="mini" type="button" aria-pressed="false">quiz</button>
+      <span class="kbd-hint tip" tabindex="0" data-tip="j/k problems · 1-9 approach · q quiz">keys</span>
+    </div>
+    <nav id="nav"><!--NAV--></nav>
+  </aside>
+  <main id="main"><div class="wrap">
+<!--SECTIONS-->
+  </div></main>
+</div>
+
+<script>
+'use strict';
+/* ---------- dom helpers (exposed to anim fragments) ---------- */
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function applyAttrs(el, attrs) {
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+}
+function appendKids(el, kids) {
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+}
+function h(tag, attrs, ...kids) { const el = document.createElement(tag); applyAttrs(el, attrs); appendKids(el, kids); return el; }
+function svg(tag, attrs, ...kids) { const el = document.createElementNS('http://www.w3.org/2000/svg', tag); applyAttrs(el, attrs); appendKids(el, kids); return el; }
+
+/* ---------- anim registry ---------- */
+const ANIM_REG = Object.create(null);
+function registerAnim(name, build) { ANIM_REG[name] = build; }
+
+const MOTION_OK = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+class Stepper {
+  constructor(host, spec, codeEl) {
+    this.spec = spec; this.codeEl = codeEl || null; this.i = 0; this.timer = null; this.speed = 1;
+    this.stage = h('div', { class: 'anim-stage' });
+    this.cap = h('div', { class: 'anim-cap' });
+    this.count = h('span', { class: 'anim-count' });
+    this.slider = h('input', { type: 'range', min: 0, max: Math.max(0, spec.states.length - 1), value: 0, 'aria-label': 'step' });
+    this.slider.addEventListener('input', () => { this.pause(); this.go(Number(this.slider.value)); });
+    this.playBtn = h('button', { class: 'mini play-toggle', type: 'button' }, 'play');
+    this.playBtn.addEventListener('click', () => this.timer ? this.pause() : this.play());
+    this.speedBtn = h('button', { class: 'mini', type: 'button' }, '1x');
+    this.speedBtn.addEventListener('click', () => {
+      this.speed = { 1: 2, 2: 0.5, 0.5: 1 }[this.speed];
+      this.speedBtn.textContent = this.speed + 'x';
+      if (this.timer) { this.pause(); this.play(); }
+    });
+    const prev = h('button', { class: 'mini step', type: 'button', 'aria-label': 'previous step' }, '‹');
+    prev.addEventListener('click', () => { this.pause(); this.go(this.i - 1); });
+    const next = h('button', { class: 'mini step', type: 'button', 'aria-label': 'next step' }, '›');
+    next.addEventListener('click', () => { this.pause(); this.go(this.i + 1); });
+    const bar = h('div', { class: 'anim-bar' }, prev, this.playBtn, next, this.slider, this.speedBtn, this.count);
+    host.append(this.stage, this.cap, bar);
+    if (spec.controls) host.append(h('div', { class: 'anim-extra' }, spec.controls));
+    this.go(0);
+  }
+  go(i) {
+    const n = this.spec.states.length;
+    this.i = Math.max(0, Math.min(n - 1, i));
+    const s = this.spec.states[this.i];
+    this.stage.replaceChildren(this.spec.render(s, this.i));
+    this.cap.textContent = s && s.caption || '';
+    this.count.textContent = (this.i + 1) + '/' + n;
+    this.slider.value = this.i;
+    this.syncLine(s);
+  }
+  syncLine(s) {
+    if (!this.codeEl) return;
+    this.codeEl.querySelectorAll('.ln.hl').forEach(x => x.classList.remove('hl'));
+    if (!s || s.line == null) return;
+    const ln = this.codeEl.querySelector('.ln[data-ln="' + s.line + '"]');
+    if (!ln) return;
+    ln.classList.add('hl');
+    const pre = this.codeEl.parentElement;
+    const top = ln.offsetTop - pre.clientHeight / 2 + ln.offsetHeight;
+    pre.scrollTo({ top: Math.max(0, top), behavior: MOTION_OK ? 'smooth' : 'auto' });
+  }
+  play() {
+    if (this.i >= this.spec.states.length - 1) this.go(0);
+    this.playBtn.textContent = 'pause';
+    const delay = (MOTION_OK ? 950 : 1600) / this.speed;
+    this.timer = setInterval(() => { this.i >= this.spec.states.length - 1 ? this.pause() : this.go(this.i + 1); }, delay);
+  }
+  pause() { clearInterval(this.timer); this.timer = null; this.playBtn.textContent = 'play'; }
+  reset(states) { this.pause(); this.spec.states = states; this.slider.max = Math.max(0, states.length - 1); this.go(0); }
+}
+
+/* ---------- c++ syntax highlighting ---------- */
+const CPP_RX = new RegExp([
+  String.raw`(\/\/[^\n]*|\/\*[\s\S]*?\*\/)`,                                   // 1 comment
+  String.raw`("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')`,                        // 2 string/char
+  String.raw`(^[ \t]*#[^\n]*)`,                                                 // 3 preprocessor
+  String.raw`\b(alignas|break|case|catch|class|const|constexpr|continue|default|delete|do|else|enum|explicit|false|final|for|friend|if|inline|mutable|namespace|new|noexcept|nullptr|operator|override|private|public|return|sizeof|static|struct|switch|template|this|throw|true|try|typename|using|virtual|while)\b`, // 4 keyword
+  String.raw`(std::\w+|\b(?:void|bool|char|int|long|short|float|double|unsigned|signed|size_t|auto)\b)`, // 5 type
+  String.raw`\b(\d(?:[\d'.]|[xXbB][\da-fA-F]+|[eE][+-]?\d+)*[uUlLfF]*)\b`,       // 6 number
+].join('|'), 'gm');
+function highlightCpp(src) {
+  let out = '', last = 0, m;
+  CPP_RX.lastIndex = 0;
+  while ((m = CPP_RX.exec(src)) !== null) {
+    out += esc(src.slice(last, m.index));
+    const cls = m[1] ? 'sy-c' : m[2] ? 'sy-s' : m[3] ? 'sy-p' : m[4] ? 'sy-k' : m[5] ? 'sy-t' : 'sy-n';
+    out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+    last = m.index + m[0].length;
+  }
+  return out + esc(src.slice(last));
+}
+
+/* ---------- boot ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  // syntax highlight. Synced blocks get per-line spans for step highlighting.
+  document.querySelectorAll('pre.code > code').forEach(el => {
+    if (el.parentElement.hasAttribute('data-sync')) {
+      const lines = el.textContent.replace(/\n$/, '').split('\n');
+      el.innerHTML = lines.map((l, i) =>
+        '<span class="ln" data-ln="' + (i + 1) + '">' + (l ? highlightCpp(l) : '&nbsp;') + '</span>').join('');
+    } else {
+      el.innerHTML = highlightCpp(el.textContent);
+    }
+  });
+
+  // folded idea lines are keyboard-reachable (css reveals on focus)
+  document.querySelectorAll('.approach .idea').forEach(p => { p.tabIndex = 0; });
+
+  // segmented approach switching (matched by index)
+  document.querySelectorAll('.approaches').forEach(t => {
+    const segs = [...t.querySelectorAll(':scope > .segbar > .seg')];
+    const apps = [...t.querySelectorAll(':scope > .approach')];
+    segs.forEach((b, idx) => {
+      b.setAttribute('aria-selected', b.classList.contains('is-active'));
+      b.addEventListener('click', () => {
+        segs.forEach((x, j) => { x.classList.toggle('is-active', j === idx); x.setAttribute('aria-selected', j === idx); });
+        apps.forEach((p, j) => p.classList.toggle('is-active', j === idx));
+      });
+    });
+  });
+
+  // animations, with optional code sync inside the same board
+  document.querySelectorAll('.anim[data-anim]').forEach(el => {
+    const build = ANIM_REG[el.dataset.anim];
+    if (!build) { el.append(h('div', { class: 'anim-cap' }, 'animation "' + el.dataset.anim + '" not found')); return; }
+    const board = el.closest('.board');
+    const codeEl = board ? board.querySelector('pre[data-sync] > code') : null;
+    const ctx = { reset(states) { if (ctx._s) ctx._s.reset(states); } };
+    const spec = build(ctx);
+    ctx._s = new Stepper(el, spec, codeEl);
+  });
+
+  // quiz mode
+  const quizBtn = document.getElementById('quizToggle');
+  const setQuiz = on => {
+    document.body.classList.toggle('quiz', on);
+    quizBtn.classList.toggle('is-on', on);
+    quizBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    localStorage.setItem('b75.quiz', on ? '1' : '');
+    if (!on) document.querySelectorAll('.revealed').forEach(x => x.classList.remove('revealed'));
+  };
+  quizBtn.addEventListener('click', () => setQuiz(!document.body.classList.contains('quiz')));
+  setQuiz(Boolean(localStorage.getItem('b75.quiz')));
+  document.addEventListener('click', e => {
+    if (!document.body.classList.contains('quiz')) return;
+    const blk = e.target.closest('pre.code, .cx');
+    if (blk) blk.classList.add('revealed');
+  });
+
+  // per-problem marks: none -> done -> review -> none
+  const marks = JSON.parse(localStorage.getItem('b75.marks') || '{}');
+  const GLYPH = { '': '○', done: '✓', review: '↻' };
+  const TITLE = { '': 'mark done', done: 'done. click for review', review: 'needs review. click to clear' };
+  document.querySelectorAll('button.mark').forEach(b => {
+    const p = b.dataset.p, row = b.closest('.navrow');
+    const apply = () => {
+      const st = marks[p] || '';
+      b.textContent = GLYPH[st]; b.title = TITLE[st];
+      row.classList.toggle('m-done', st === 'done');
+      row.classList.toggle('m-review', st === 'review');
+    };
+    b.addEventListener('click', () => {
+      marks[p] = { '': 'done', done: 'review', review: '' }[marks[p] || ''];
+      localStorage.setItem('b75.marks', JSON.stringify(marks));
+      apply();
+    });
+    apply();
+  });
+
+  // scrollspy
+  const sections = [...document.querySelectorAll('section.problem')];
+  const rowFor = id => { const a = document.querySelector('#nav a[href="#' + id + '"]'); return a && a.closest('.navrow'); };
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      document.querySelectorAll('.navrow.is-current').forEach(r => r.classList.remove('is-current'));
+      const row = rowFor(en.target.id);
+      if (row) row.classList.add('is-current');
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  // keyboard: j/k problems, 1-9 approaches, q quiz
+  const currentSection = () => {
+    let cur = sections[0];
+    for (const s of sections) if (s.getBoundingClientRect().top <= 90) cur = s;
+    return cur;
+  };
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'j' || e.key === 'k') {
+      const idx = sections.indexOf(currentSection());
+      const nxt = sections[Math.max(0, Math.min(sections.length - 1, idx + (e.key === 'j' ? 1 : -1)))];
+      if (nxt) nxt.scrollIntoView({ behavior: MOTION_OK ? 'smooth' : 'auto', block: 'start' });
+    } else if (e.key === 'q') {
+      quizBtn.click();
+    } else if (/^[1-9]$/.test(e.key)) {
+      const sec = currentSection();
+      if (!sec) return;
+      const seg = sec.querySelectorAll('.segbar > .seg')[Number(e.key) - 1];
+      if (seg) seg.click();
+    }
+  });
+});
+</script>
+
+<script>
+'use strict';
+/*ANIMS*/
+</script>
