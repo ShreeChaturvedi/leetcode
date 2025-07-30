@@ -75,10 +75,12 @@ int main() {
     {                                                           // N = 1e4, K = 100: O(N^2) pairwise dies
         vector<string> big;
         big.reserve(10000);
+        mt19937 rng(1);
         for (int i = 0; i < 10000; ++i) {
             string s(100, 'a');
-            s[i % 100] = 'b';                                   // 100 distinct signatures, 100 each
-            big.push_back(s);
+            for (int j = 0; j < i % 100; ++j) s[j] = 'b';        // vary the COUNT of 'b', not its
+            shuffle(s.begin(), s.end(), rng);                    // position: position is what an
+            big.push_back(s);                                   // anagram key must ignore
         }
         auto got = Solution().groupAnagrams(big);
         assert(got.size() == 100);
