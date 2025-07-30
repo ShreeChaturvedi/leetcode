@@ -22,6 +22,21 @@ fi
 
 MSG="$1"; shift
 
+# Guard against a bulk pathspec. `tools/commit.sh "..." bank` sweeps up whatever every other agent
+# has half-written at that instant and buries it under an unrelated message. Committed that mistake
+# once already: 13 in-flight solution.cpp files landed inside "bank: metadata for all 665 problems".
+# Coordinator-only escape hatch: LC_COMMIT_ALLOW_BULK=1.
+if [ "${LC_COMMIT_ALLOW_BULK:-0}" != "1" ]; then
+    for p in "$@"; do
+        case "${p%/}" in
+            .|..|bank|views|lists|legacy|tools|"")
+                echo "commit.sh: refusing the bulk pathspec '$p'. Name your own files, e.g." >&2
+                echo "  tools/commit.sh \"two-sum: hash map solution\" bank/two-sum/solution.cpp" >&2
+                exit 2 ;;
+        esac
+    done
+fi
+
 LOCK="$ROOT/.git/lc-commit.lock"
 exec 200>"$LOCK"
 if ! flock -w 300 200; then
