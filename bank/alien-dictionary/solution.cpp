@@ -143,7 +143,7 @@ int main() {
     {                                                // isolated letters must still appear: 'q' and
         vector<string> w{"aq", "ba"};                // 'b' are in no constraint from position 0
         string o = Solution().alienOrder(w);
-        assert(validOrder(w, o) && o.size() == 4);   // a, q, b all present -> 3... plus none other
+        assert(validOrder(w, o) && o.size() == 3);   // a, q, b all present, nothing else
     }
     {                                                // 26 letters, a total order, forced answer
         vector<string> w;
