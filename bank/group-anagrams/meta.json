@@ -27,8 +27,13 @@
   "Meta": 72.5,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "26-count encoded key",
+  "sorted-string key"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
