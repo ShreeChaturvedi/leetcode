@@ -24,8 +24,14 @@
   "Meta": 56.7,
   "Microsoft": 78.7
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "expand around center",
+  "dp table",
+  "manacher"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
