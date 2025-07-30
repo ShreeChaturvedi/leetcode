@@ -11,8 +11,13 @@
   "blind75"
  ],
  "companies": {},
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "expand around center",
+  "dp table"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
