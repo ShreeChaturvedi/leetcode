@@ -28,7 +28,8 @@ commit. A ten-problem batch should leave 30 to 50 commits behind.
 4. **Decide on Python/Java** using the four tests in `CLAUDE.md`. The default answer is no. When you do
    add one, the file header says in one line why it earns its place.
 5. **Verify.** `python3 tools/verify.py <slug>`. Fix until it passes. This is not optional and it is
-   not something you claim without running.
+   not something you claim without running. Always name your slugs. A bare `python3 tools/verify.py`
+   recompiles the whole bank, and with 15 other agents doing the same it buries the machine.
 6. **Update `bank/<slug>/meta.json`**: set `status` to `done`, fill `approaches` (short names, primary
    first) and `langs` (`["cpp"]`, `["cpp","py"]`, ...). Touch no other field.
 
