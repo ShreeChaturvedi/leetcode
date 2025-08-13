@@ -24,8 +24,14 @@
   "Meta": 64.4,
   "Microsoft": 50.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "26-slot count table",
+  "sort both",
+  "hash map counts (unicode)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
