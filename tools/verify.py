@@ -78,13 +78,80 @@ def verify_java(path, tmp):
     return True, out.strip()[-400:]
 
 
+SQL_SPLIT = "-- ===== TEST"
+
+
+def strip_sql_comments(text):
+    out = []
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("--") or not s:
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
+def verify_sql(path, tmp):
+    """Run the query against SQLite over the fixture in test.sql, diff against expected.txt.
+
+    LeetCode runs MySQL. SQLite 3.46 takes most of what these problems need (CTEs, window
+    functions, IFNULL). A query using MySQL-only syntax marks itself `-- verify: manual` and
+    explains in a comment how it was checked instead.
+    """
+    d = os.path.dirname(path)
+    src = open(path).read()
+    if "-- verify: manual" in src:
+        return None, "MySQL-only syntax, marked manual"
+    fixture, expected = os.path.join(d, "test.sql"), os.path.join(d, "expected.txt")
+    for f in (fixture, expected):
+        if not os.path.exists(f):
+            return False, f"missing {os.path.basename(f)} (SQL problems need both)"
+
+    import sqlite3
+    exp_lines = [l.rstrip("\n") for l in open(expected).read().strip().splitlines()]
+    ordered = False
+    if exp_lines and exp_lines[0].strip().lower() in ("#ordered", "#unordered"):
+        ordered = exp_lines.pop(0).strip().lower() == "#ordered"
+    if exp_lines and not exp_lines[0].startswith("|"):
+        exp_lines = exp_lines[1:]                       # drop the column-name header
+    want = [l.strip().strip("|") for l in exp_lines if l.strip()]
+
+    try:
+        con = sqlite3.connect(":memory:")
+        con.executescript(open(fixture).read())
+        query = strip_sql_comments(src)
+        rows = con.execute(query).fetchall()
+    except Exception as e:
+        return False, f"SQL FAILED: {type(e).__name__}: {e}"
+    got = ["|".join("NULL" if v is None else str(v) for v in r) for r in rows]
+    a, b = (got, want) if ordered else (sorted(got), sorted(want))
+    if a != b:
+        return False, ("ROWS DIFFER\n  got:  " + "\n        ".join(got[:12])
+                       + "\n  want: " + "\n        ".join(want[:12]))
+    return True, f"{len(rows)} rows, {'ordered' if ordered else 'unordered'}"
+
+
+def verify_sh(path, tmp):
+    """Shell problems: test.sh sets up its fixture, runs solution.sh, and exits non-zero on mismatch."""
+    d = os.path.dirname(path)
+    t = os.path.join(d, "test.sh")
+    if not os.path.exists(t):
+        return False, "missing test.sh"
+    rc, out = _run(["bash", t], cwd=d)
+    if rc != 0:
+        return False, f"FAILED (exit {rc})\n" + out[-3000:]
+    return True, out.strip()[-400:]
+
+
 def verify_problem(slug, use_pch):
     d = os.path.join(BANK, slug)
     res = {"slug": slug, "langs": {}, "ok": True, "empty": True}
     with tempfile.TemporaryDirectory(prefix=f"lcv-{slug}-") as tmp:
         for fname, fn in (("solution.cpp", lambda p, t: verify_cpp(p, t, use_pch)),
                           ("solution.py", verify_py),
-                          ("Solution.java", verify_java)):
+                          ("Solution.java", verify_java),
+                          ("solution.sql", verify_sql),
+                          ("solution.sh", verify_sh)):
             p = os.path.join(d, fname)
             if not os.path.exists(p):
                 continue
@@ -103,7 +170,7 @@ def fingerprint(slug):
     d = os.path.join(BANK, slug)
     h = hashlib.sha256()
     for f in sorted(os.listdir(d)):
-        if f.endswith((".cpp", ".py", ".java")):
+        if f.endswith((".cpp", ".py", ".java", ".sql", ".sh", ".txt")):
             h.update(f.encode())
             with open(os.path.join(d, f), "rb") as fh:
                 h.update(fh.read())
