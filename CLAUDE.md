@@ -65,6 +65,27 @@ python3 tools/verify.py              # everything
 g++ 14.2 (`-std=c++20`), Python 3.13, javac (if installed). Never report a problem finished on a
 solution you did not run. If verify.py fails, fix it; do not leave a broken file and note it.
 
+## SQL problems (36 of them) and shell problems (1)
+
+A problem tagged `Database` has no C++ answer. It gets three files instead:
+
+- `solution.sql`: the query, MySQL dialect, pasteable into LeetCode unchanged. Header comment with
+  slug/id/difficulty/url like the C++ files, plus the one real insight (which join, why the obvious
+  one is wrong).
+- `test.sql`: `CREATE TABLE` plus `INSERT` for the fixture from the problem statement. Add rows the
+  statement does not have when they expose a bug: a NULL, a tie, an employee with no manager.
+- `expected.txt`: first line `#unordered` or `#ordered`, then a `col|col|col` header line, then one
+  row per line, pipe separated, `NULL` for null.
+
+`verify.py` runs the query against SQLite 3.46 over your fixture and diffs the rows. SQLite handles
+CTEs, window functions, and `IFNULL`, so most LeetCode answers run unchanged. If the query genuinely
+needs MySQL-only syntax (`DATE_ADD`, `DATEDIFF`, `GROUP_CONCAT SEPARATOR`), put `-- verify: manual`
+in `solution.sql` with a comment saying how you checked it, and verify.py will skip rather than
+false-fail. Prefer syntax that runs in both. `bank/combine-two-tables/` is the worked example.
+
+Shell problems get `solution.sh` plus `test.sh`, where `test.sh` builds its fixture, runs the
+solution, and exits non-zero on a mismatch.
+
 ## When to add a language beyond C++
 
 Default is C++ only. Add Python or Java ONLY when one of these is true, and say which in the file header:
