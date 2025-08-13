@@ -11,8 +11,13 @@
   "blind75"
  ],
  "companies": {},
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "length-prefixed framing",
+  "4-byte binary length header"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
