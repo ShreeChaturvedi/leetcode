@@ -29,8 +29,14 @@
   "Google": 42.7,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "frequency bucket sort",
+  "min-heap of size k",
+  "nth_element on counts"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
