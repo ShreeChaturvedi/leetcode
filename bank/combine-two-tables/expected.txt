@@ -1,0 +1,4 @@
+#unordered
+firstName|lastName|city|state
+Allen|Wang|NULL|NULL
+Bob|Alice|New York City|New York
