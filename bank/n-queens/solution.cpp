@@ -1,5 +1,5 @@
 // n-queens | LC 51 | Hard | https://leetcode.com/problems/n-queens/
-// Approaches: 1) backtracking with column + two diagonal marks O(n!) <- primary
+// Approaches: 1) backtracking with column + two diagonal marks O(n!) <- primary  2) bitmask backtracking
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -35,12 +35,45 @@ private:
     }
 };
 
+// ===== Approach 2: same search, three ints instead of three arrays. Time O(n!), Space O(n).
+// `free = ~(col | diag | anti) & full` is the set of safe columns in this row. `p = free & -free`
+// pops the lowest set bit. Descending, the diagonal masks shift by one: a queen at column c blocks
+// c-1 on the next row's "/" and c+1 on its "\".
+class SolutionBits {
+public:
+    vector<vector<string>> solveNQueens(int n) {
+        vector<vector<string>> out;
+        vector<int> pos;
+        int full = (1 << n) - 1;
+        function<void(int, int, int)> place = [&](int col, int diag, int anti) {
+            if (col == full) {
+                vector<string> board(n, string(n, '.'));
+                for (int r = 0; r < n; ++r) board[r][pos[r]] = 'Q';
+                out.push_back(board);
+                return;
+            }
+            int free = ~(col | diag | anti) & full;
+            while (free) {
+                int p = free & -free;
+                free ^= p;
+                pos.push_back(__builtin_ctz(p));
+                place(col | p, (diag | p) >> 1, (anti | p) << 1 & full);
+                pos.pop_back();
+            }
+        };
+        place(0, 0, 0);
+        return out;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 static vector<vector<string>> norm(vector<vector<string>> v) {
     sort(v.begin(), v.end());                            // board order is not specified
     return v;
 }
 int main() {
+    for (int n = 1; n <= 9; ++n)                          // both approaches agree everywhere
+        assert(norm(Solution().solveNQueens(n)) == norm(SolutionBits().solveNQueens(n)));
     {                                                    // sample: n = 4 has exactly two boards
         auto got = norm(Solution().solveNQueens(4));
         vector<vector<string>> want{{".Q..", "...Q", "Q...", "..Q."},
