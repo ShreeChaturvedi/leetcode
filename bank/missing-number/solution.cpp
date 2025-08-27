@@ -43,3 +43,37 @@ public:
         return n;
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(vector<int> nums, int want) {
+    vector<int> a = nums, b = nums, c = nums;              // SolutionCyclic mutates its input
+    assert(Solution().missingNumber(a) == want);
+    assert(SolutionSum().missingNumber(b) == want);
+    assert(SolutionCyclic().missingNumber(c) == want);
+}
+int main() {
+    check({3,0,1}, 2);                                     // sample 1
+    check({0,1}, 2);                                       // sample 2: missing value is n itself
+    check({9,6,4,2,3,5,7,0,1}, 8);                         // sample 3
+    check({0}, 1);                                         // n = 1, 0 present
+    check({1}, 0);                                         // n = 1, 0 missing
+    check({1,2,3,4}, 0);                                   // missing 0, the low boundary
+    {                                                      // exhaustive: every n up to 60, every hole
+        for (int n = 1; n <= 60; ++n) {
+            for (int miss = 0; miss <= n; ++miss) {
+                vector<int> v;
+                for (int x = 0; x <= n; ++x) if (x != miss) v.push_back(x);
+                check(v, miss);
+            }
+        }
+    }
+    {                                                      // n at the stated limit, 10^4
+        int n = 10000;
+        vector<int> v(n);
+        iota(v.begin(), v.end(), 0);
+        v[4321] = n;                                       // 4321 is now the hole
+        check(v, 4321);
+    }
+    puts("missing-number: ok");
+}
+#endif
