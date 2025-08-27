@@ -67,3 +67,29 @@ private:
         return found;
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(vector<vector<char>> board, string word, bool want) {
+    auto a = board, b = board;
+    assert(Solution().exist(a, word) == want);
+    assert(SolutionPruned().exist(b, word) == want);
+    assert(a == board && b == board);            // the board must come back unmodified
+}
+int main() {
+    vector<vector<char>> g{{'A','B','C','E'}, {'S','F','C','S'}, {'A','D','E','E'}};
+    check(g, "ABCCED", true);                    // sample 1
+    check(g, "SEE", true);                       // sample 2
+    check(g, "ABCB", false);                     // sample 3: reusing a cell is not allowed
+    check({{'a'}}, "a", true);                   // 1x1 hit
+    check({{'a'}}, "b", false);                  // 1x1 miss
+    check({{'a','b'}}, "ba", true);              // path runs right to left
+    check(g, "ABCESEEEFS", false);               // longer than any simple path from that start
+    check({{'a','a'}}, "aaa", false);            // word longer than the board
+    {                                            // the classic backtracking killer: all-'A' board, the
+        vector<vector<char>> big(6, vector<char>(6, 'A'));   // word ends in a letter that is absent
+        check(big, "AAAAAAAAAAAAAAB", false);
+        check(big, "AAAAAAAAAAAAAAA", true);     // 15 cells, a snake path exists on 6x6
+    }
+    puts("word-search: ok");
+}
+#endif
