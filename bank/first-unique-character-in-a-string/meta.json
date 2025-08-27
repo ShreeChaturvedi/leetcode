@@ -22,8 +22,13 @@
   "Google": 25.2,
   "Meta": 45
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "frequency array + rescan",
+  "single pass with first-index table"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
