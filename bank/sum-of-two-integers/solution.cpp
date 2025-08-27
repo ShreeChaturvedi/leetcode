@@ -33,3 +33,26 @@ public:
         return getSum((int)sum, (int)carry);
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(int a, int b) {
+    long long want = (long long)a + b;
+    assert((long long)Solution().getSum(a, b) == want);
+    assert((long long)SolutionRecursive().getSum(a, b) == want);
+}
+int main() {
+    check(1, 2);                                     // sample 1
+    check(2, 3);                                     // sample 2
+    check(0, 0);
+    check(-1, 1);                                    // cancels to zero, carry ripples all 32 bits
+    check(-1000, -1000);                             // both at the stated lower bound
+    check(1000, 1000);                               // both at the stated upper bound
+    check(-2, 3);                                    // mixed signs, positive result
+    check(3, -7);                                    // mixed signs, negative result
+    for (int a = -60; a <= 60; ++a)                  // exhaustive small grid, all four sign quadrants
+        for (int b = -60; b <= 60; ++b) check(a, b);
+    for (int a = -1000; a <= 1000; a += 7)           // full stated range
+        for (int b = -1000; b <= 1000; b += 13) check(a, b);
+    puts("sum-of-two-integers: ok");
+}
+#endif
