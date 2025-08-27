@@ -22,8 +22,13 @@
   "Meta": 45,
   "Microsoft": 50.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "half-open [lo, hi) binary search",
+  "closed [lo, hi] binary search"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
