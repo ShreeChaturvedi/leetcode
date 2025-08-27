@@ -37,3 +37,27 @@ public:
         return out;
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(int n, vector<int> want) {
+    assert(Solution().countBits(n) == want);
+    assert(SolutionLowBit().countBits(n) == want);
+    assert(SolutionPopcount().countBits(n) == want);
+}
+int main() {
+    check(2, {0, 1, 1});                             // sample 1
+    check(5, {0, 1, 1, 2, 1, 2});                    // sample 2
+    check(0, {0});                                   // n = 0, output is just [0]
+    check(1, {0, 1});
+    check(16, {0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4,1});  // crosses a power of two
+    {                                                // n at the stated limit, 10^5: all three agree and
+        int n = 100000;                              // the DP result matches the hardware popcount
+        auto a = Solution().countBits(n);
+        auto b = SolutionLowBit().countBits(n);
+        auto c = SolutionPopcount().countBits(n);
+        assert((int)a.size() == n + 1 && a == b && b == c);
+        for (int i = 0; i <= n; ++i) assert(a[i] == popcount((unsigned)i));
+    }
+    puts("counting-bits: ok");
+}
+#endif
