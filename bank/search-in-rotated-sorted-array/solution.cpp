@@ -53,3 +53,45 @@ public:
         return hit != -1 ? hit : bsearch(pivot, n - 1);
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(vector<int> nums, int target, int want) {
+    assert(Solution().search(nums, target) == want);
+    assert(SolutionPivot().search(nums, target) == want);
+}
+int main() {
+    check({4,5,6,7,0,1,2}, 0, 4);                 // sample 1
+    check({4,5,6,7,0,1,2}, 3, -1);                // sample 2: absent
+    check({1}, 0, -1);                            // sample 3
+    check({1}, 1, 0);                             // single element, present
+    check({1,3}, 3, 1);                           // two elements, not rotated
+    check({3,1}, 1, 1);                           // two elements, rotated
+    check({1,2,3,4,5}, 5, 4);                     // not rotated at all
+    check({5,1,2,3,4}, 5, 0);                     // pivot at index 0, target is the max
+    check({4,5,6,7,0,1,2}, 2, 6);                 // last element
+    check({4,5,6,7,0,1,2}, 4, 0);                 // first element
+    {                                             // every rotation of every array up to n = 12,
+        for (int n = 1; n <= 12; ++n) {           // every target including two misses
+            vector<int> base(n);
+            for (int i = 0; i < n; ++i) base[i] = 2 * i;         // even values, so odds are absent
+            for (int k = 0; k < n; ++k) {
+                vector<int> r(base.begin() + k, base.end());
+                r.insert(r.end(), base.begin(), base.begin() + k);
+                for (int t = -1; t <= 2 * n; ++t) {
+                    auto it = find(r.begin(), r.end(), t);
+                    int want = it == r.end() ? -1 : (int)(it - r.begin());
+                    check(r, t, want);
+                }
+            }
+        }
+    }
+    {                                             // large: O(n) would still pass here, but this pins
+        vector<int> a(200000);                    // the pivot arithmetic at scale
+        for (int i = 0; i < 200000; ++i) a[i] = i;
+        rotate(a.begin(), a.begin() + 123457, a.end());
+        check(a, 199999, (200000 - 123457) - 1);
+        check(a, 0, 200000 - 123457);
+    }
+    puts("search-in-rotated-sorted-array: ok");
+}
+#endif
