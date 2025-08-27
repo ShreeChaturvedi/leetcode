@@ -53,3 +53,38 @@ private:
         dfs(c, i + 1, rem, path, out);                  // skip forever
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static vector<vector<int>> norm(vector<vector<int>> v) {
+    for (auto& r : v) sort(r.begin(), r.end());
+    sort(v.begin(), v.end());
+    return v;
+}
+static void check(vector<int> cand, int target, vector<vector<int>> want) {
+    vector<int> a = cand, b = cand;                       // both solutions sort in place
+    assert(norm(Solution().combinationSum(a, target)) == norm(want));
+    assert(norm(SolutionPickSkip().combinationSum(b, target)) == norm(want));
+}
+int main() {
+    check({2, 3, 6, 7}, 7, {{2, 2, 3}, {7}});             // sample 1
+    check({2, 3, 5}, 8, {{2, 2, 2, 2}, {2, 3, 3}, {3, 5}});  // sample 2
+    check({2}, 1, {});                                    // sample 3: no combination
+    check({1}, 1, {{1}});                                 // single candidate, exact
+    check({8, 7, 4, 3}, 11, {{3, 4, 4}, {3, 8}, {4, 7}}); // unsorted input, must still work
+    check({40}, 40, {{40}});                              // candidate == target at the stated max
+    {                                                     // deepest legal recursion: 2 repeated 20 times
+        vector<int> a{2};
+        auto got = Solution().combinationSum(a, 40);
+        assert(got.size() == 1 && got[0].size() == 20);
+    }
+    {                                                     // stress: worst shape at the stated limits,
+        vector<int> a(30);                                // 30 candidates 2..31, target 40
+        iota(a.begin(), a.end(), 2);
+        auto x = Solution().combinationSum(a, 40);
+        vector<int> b = a;
+        auto y = SolutionPickSkip().combinationSum(b, 40);
+        assert(!x.empty() && norm(x) == norm(y));
+    }
+    puts("combination-sum: ok");
+}
+#endif
