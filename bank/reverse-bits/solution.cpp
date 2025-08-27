@@ -56,3 +56,35 @@ private:
         return t;
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(uint32_t n, uint32_t want) {
+    assert(Solution().reverseBits(n) == want);
+    assert(SolutionSwap().reverseBits(n) == want);
+    assert(SolutionTable().reverseBits(n) == want);
+}
+int main() {
+    check(0b00000010100101000001111010011100u, 0b00111001011110000010100101000000u);  // sample 1
+    check(0b11111111111111111111111111111101u, 0b10111111111111111111111111111111u);  // sample 2
+    check(0u, 0u);
+    check(0xffffffffu, 0xffffffffu);                 // all ones is its own reverse
+    check(1u, 0x80000000u);                          // low bit to high bit
+    check(0x80000000u, 1u);                          // high bit to low bit
+    check(2u, 0x40000000u);                          // trailing zeros must become leading zeros:
+    check(0x00000004u, 0x20000000u);                 // the case an early-exit loop gets wrong
+    check(0x0000ffffu, 0xffff0000u);                 // half and half
+    for (int i = 0; i < 32; ++i)                     // every single-bit input
+        check(1u << i, 1u << (31 - i));
+    {                                                // reversing twice is the identity, checked on a
+        mt19937 rng(12345);                          // spread of random values
+        for (int t = 0; t < 20000; ++t) {
+            uint32_t n = rng();
+            uint32_t r = Solution().reverseBits(n);
+            assert(SolutionSwap().reverseBits(n) == r);
+            assert(SolutionTable().reverseBits(n) == r);
+            assert(Solution().reverseBits(r) == n);
+        }
+    }
+    puts("reverse-bits: ok");
+}
+#endif
