@@ -21,8 +21,14 @@
   "Google": 40.3,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "hash map of last index",
+  "sliding window hash set",
+  "brute force pairs within k"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
