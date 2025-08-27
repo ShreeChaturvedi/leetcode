@@ -39,3 +39,24 @@ class SolutionBuiltin {
 public:
     int hammingWeight(int n) { return popcount((unsigned)n); }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(int n, int want) {
+    assert(Solution().hammingWeight(n) == want);
+    assert(SolutionShift().hammingWeight(n) == want);
+    assert(SolutionBuiltin().hammingWeight(n) == want);
+}
+int main() {
+    check(11, 3);                                    // sample 1: 1011
+    check(128, 1);                                   // sample 2: 10000000
+    check(2147483645, 30);                           // sample 3: 0b0111...1101, n at the stated max
+    check(1, 1);                                     // n = 1, the stated minimum
+    check(INT_MAX, 31);                              // all 31 value bits set
+    check(-1, 32);                                   // outside the stated range, but the uint32_t form
+    check(INT_MIN, 1);                               // of this problem allows it: sign bit handling
+    for (int i = 0; i < 31; ++i) check(1 << i, 1);   // every single-bit positive input
+    for (int n = 1; n <= 100000; ++n)                // cross-check against the builtin over a range
+        assert(Solution().hammingWeight(n) == popcount((unsigned)n));
+    puts("number-of-1-bits: ok");
+}
+#endif
