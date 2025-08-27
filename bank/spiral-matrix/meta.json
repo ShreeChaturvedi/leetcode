@@ -22,8 +22,13 @@
   "Google": 55.4,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "shrinking boundaries",
+  "turn-on-visited walker"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
