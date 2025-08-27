@@ -91,3 +91,69 @@ public:
 
     bool startsWith(string prefix) { return walk(prefix) != nullptr; }
 };
+
+#ifndef LEETCODE_SUBMIT
+template <class T>
+static void runAll() {
+    {   // the exact sequence from the problem statement
+        T t;                                  // ["Trie","insert","search","search","startsWith","insert","search"]
+        t.insert("apple");                    // [[],["apple"],["apple"],["app"],["app"],["app"],["app"]]
+        assert(t.search("apple") == true);    // -> [null,null,true,false,true,null,true]
+        assert(t.search("app") == false);     // "app" is only a prefix so far
+        assert(t.startsWith("app") == true);
+        t.insert("app");
+        assert(t.search("app") == true);      // now it is a word
+    }
+    {   // one word is a strict prefix of another, both directions
+        T t;
+        t.insert("app");
+        t.insert("apple");
+        assert(t.search("app") && t.search("apple"));
+        assert(!t.search("appl"));            // interior node, no terminal flag
+        assert(t.startsWith("appl"));
+        assert(!t.startsWith("apq"));
+    }
+    {   // single character, absent queries, re-insert
+        T t;
+        t.insert("a");
+        assert(t.search("a") && t.startsWith("a"));
+        assert(!t.search("b") && !t.startsWith("b"));
+        assert(!t.search("ab"));               // longer than any stored word
+        assert(!t.startsWith("ab"));
+        t.insert("a");                         // duplicate insert must not break anything
+        assert(t.search("a"));
+    }
+    {   // shared stems: every prefix of "abcde" is a prefix, only the inserted ones are words
+        T t;
+        t.insert("abcde");
+        t.insert("abx");
+        for (int len = 1; len <= 5; ++len) assert(t.startsWith(string("abcde").substr(0, len)));
+        assert(t.search("abcde") && t.search("abx"));
+        assert(!t.search("abc") && !t.search("ab") && !t.search("abcd"));
+        assert(!t.startsWith("abz"));
+    }
+    {   // stress: 20000 distinct 5-letter words, plus a 2000-char word at the stated length limit
+        T t;
+        vector<string> words;
+        for (int i = 0; i < 20000; ++i) {
+            string w = "aaaaa";
+            for (int k = 0, v = i; k < 5; ++k, v /= 26) w[4 - k] = char('a' + v % 26);
+            words.push_back(w);
+            t.insert(w);
+        }
+        for (const string& w : words) { assert(t.search(w)); assert(t.startsWith(w.substr(0, 3))); }
+        assert(!t.search("zzzzzz"));
+        string longWord(2000, 'q');
+        t.insert(longWord);
+        assert(t.search(longWord));
+        assert(t.startsWith(longWord.substr(0, 1999)));
+        assert(!t.search(longWord.substr(0, 1999)));
+    }
+}
+
+int main() {
+    runAll<Trie>();
+    runAll<TrieMap>();
+    puts("implement-trie-prefix-tree: ok");
+}
+#endif
