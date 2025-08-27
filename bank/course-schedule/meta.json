@@ -25,8 +25,13 @@
   "Google": 34.2,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "kahn bfs toposort",
+  "dfs three-colour cycle detection"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
