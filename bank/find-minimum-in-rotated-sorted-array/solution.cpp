@@ -38,3 +38,39 @@ public:
         return nums[lo];
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(vector<int> nums, int want) {
+    assert(Solution().findMin(nums) == want);
+    assert(SolutionLeftAnchor().findMin(nums) == want);
+}
+int main() {
+    check({3,4,5,1,2}, 1);                        // sample 1
+    check({4,5,6,7,0,1,2}, 0);                    // sample 2
+    check({11,13,15,17}, 11);                     // sample 3: not rotated
+    check({1}, 1);                                // single element
+    check({2,1}, 1);                              // two elements, rotated
+    check({1,2}, 1);                              // two elements, sorted
+    check({2,3,4,5,1}, 1);                        // minimum is last
+    check({5,1,2,3,4}, 1);                        // minimum is second
+    check({-5000,-1,0,4999}, -5000);              // negatives, stated value range
+    {                                             // every rotation of every array up to n = 20
+        for (int n = 1; n <= 20; ++n) {
+            vector<int> base(n);
+            iota(base.begin(), base.end(), -n / 2);
+            for (int k = 0; k < n; ++k) {
+                vector<int> r(base.begin() + k, base.end());
+                r.insert(r.end(), base.begin(), base.begin() + k);
+                check(r, base[0]);
+            }
+        }
+    }
+    {                                             // large, pivot near the end
+        vector<int> a(5000);
+        iota(a.begin(), a.end(), 0);
+        rotate(a.begin(), a.begin() + 4999, a.end());
+        check(a, 0);
+    }
+    puts("find-minimum-in-rotated-sorted-array: ok");
+}
+#endif
