@@ -20,8 +20,13 @@
   "Amazon": 35.1,
   "Google": 42.7
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "BFS by level",
+  "depth-indexed DFS"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
