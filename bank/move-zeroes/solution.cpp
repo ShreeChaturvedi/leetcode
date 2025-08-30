@@ -1,5 +1,5 @@
 // move-zeroes | LC 283 | Easy | https://leetcode.com/problems/move-zeroes/
-// Approaches: 1) write pointer, compact then pad O(n)  <- primary
+// Approaches: 1) write pointer, compact then pad O(n)  <- primary  2) swap in one pass O(n)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -16,10 +16,25 @@ public:
     }
 };
 
+// ===== Approach 2: swap in one pass. Time O(n), Space O(1). Same complexity, one loop instead of two.
+// Every swap trades a non-zero at r with the zero at l, so the zeros drift right in order. It writes
+// more than approach 1 on zero-heavy input (two stores per non-zero) but never touches the tail twice.
+class SolutionSwap {
+public:
+    void moveZeroes(vector<int>& nums) {
+        int l = 0;
+        for (int r = 0; r < (int)nums.size(); ++r)
+            if (nums[r] != 0) swap(nums[l++], nums[r]);
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 static void check(vector<int> nums, vector<int> want) {
+    vector<int> copy = nums;
     Solution().moveZeroes(nums);
     assert(nums == want);
+    SolutionSwap().moveZeroes(copy);
+    assert(copy == want);
 }
 int main() {
     check({0, 1, 0, 3, 12}, {1, 3, 12, 0, 0});            // sample
@@ -36,8 +51,11 @@ int main() {
         vector<int> want;
         for (int i = 0; i < 10000; i += 3) want.push_back(i + 1);
         want.resize(10000, 0);
+        vector<int> b = a;
         Solution().moveZeroes(a);
         assert(a == want);
+        SolutionSwap().moveZeroes(b);
+        assert(b == want);
     }
     puts("move-zeroes: ok");
 }
