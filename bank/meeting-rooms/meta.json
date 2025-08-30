@@ -11,8 +11,13 @@
   "blind75"
  ],
  "companies": {},
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sort by start + adjacent check",
+  "pairwise brute force"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
