@@ -25,8 +25,13 @@
   "Meta": 56.7,
   "Microsoft": 35.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two pointers",
+  "filtered copy"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
