@@ -19,8 +19,12 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "cpp"
+ ],
+ "langs": [
+  "dfs + hash map"
+ ],
  "notes_status": "todo"
 }
