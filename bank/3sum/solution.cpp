@@ -78,3 +78,49 @@ public:
         return {uniq.begin(), uniq.end()};
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static vector<vector<int>> norm(vector<vector<int>> v) {   // triplet order and output order are unspecified
+    for (auto& t : v) sort(t.begin(), t.end());
+    sort(v.begin(), v.end());
+    return v;
+}
+static void check(vector<int> nums, vector<vector<int>> want) {
+    want = norm(want);
+    for (auto run : {+[](vector<int> a) { return Solution().threeSum(a); },
+                     +[](vector<int> a) { return SolutionHash().threeSum(a); },
+                     +[](vector<int> a) { return SolutionBrute().threeSum(a); }})
+        assert(norm(run(nums)) == want);
+}
+int main() {
+    check({-1, 0, 1, 2, -1, -4}, {{-1, -1, 2}, {-1, 0, 1}});   // sample 1
+    check({0, 1, 1}, {});                                      // sample 2
+    check({0, 0, 0}, {{0, 0, 0}});                             // sample 3
+    check({0, 0, 0, 0}, {{0, 0, 0}});                          // four zeros still yield ONE triplet
+    check({1, 2, 3}, {});                                      // all positive, the early break path
+    check({-1, -2, -3}, {});                                   // all negative
+    check({-2, 0, 1, 1, 2}, {{-2, 0, 2}, {-2, 1, 1}});         // duplicate pair values inside a hit
+    check({-4, -2, -2, -2, 0, 1, 2, 2, 2, 3, 3, 4, 4, 6, 6},
+          {{-4, -2, 6}, {-4, 0, 4}, {-4, 1, 3}, {-4, 2, 2}, {-2, -2, 4}, {-2, 0, 2}});
+    check({100000, -100000, 0}, {{-100000, 0, 100000}});       // value bounds
+    {   // no zero-sum triplet at all despite many candidates
+        vector<int> a(50);
+        iota(a.begin(), a.end(), 1);
+        assert(Solution().threeSum(a).empty());
+    }
+    {   // stress: n = 3000 (the stated limit) of all zeros -> exactly one triplet, and O(n^2) must
+        // not degrade to O(n^3) here, which is what the "skip equal neighbours" dedup guarantees.
+        vector<int> a(3000, 0);
+        auto got = Solution().threeSum(a);
+        assert((got == vector<vector<int>>{{0, 0, 0}}));
+        assert(SolutionHash().threeSum(a) == got);
+    }
+    {   // stress: n = 3000 distinct values, cross-check the two fast approaches against each other
+        vector<int> a;
+        mt19937 rng(7);
+        for (int i = 0; i < 3000; ++i) a.push_back((int)(rng() % 2001) - 1000);
+        assert(norm(Solution().threeSum(a)) == norm(SolutionHash().threeSum(a)));
+    }
+    puts("3sum: ok");
+}
+#endif
