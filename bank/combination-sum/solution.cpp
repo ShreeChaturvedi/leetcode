@@ -69,7 +69,7 @@ int main() {
     check({2, 3, 6, 7}, 7, {{2, 2, 3}, {7}});             // sample 1
     check({2, 3, 5}, 8, {{2, 2, 2, 2}, {2, 3, 3}, {3, 5}});  // sample 2
     check({2}, 1, {});                                    // sample 3: no combination
-    check({1}, 1, {{1}});                                 // single candidate, exact
+    check({3}, 3, {{3}});                                 // single candidate, exact hit
     check({8, 7, 4, 3}, 11, {{3, 4, 4}, {3, 8}, {4, 7}}); // unsorted input, must still work
     check({40}, 40, {{40}});                              // candidate == target at the stated max
     {                                                     // deepest legal recursion: 2 repeated 20 times
