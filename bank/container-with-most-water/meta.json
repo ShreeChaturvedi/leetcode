@@ -24,8 +24,13 @@
   "Meta": 51.6,
   "Microsoft": 66.1
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two-pointer greedy",
+  "brute force"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
