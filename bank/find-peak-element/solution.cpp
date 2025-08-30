@@ -1,5 +1,5 @@
 // find-peak-element | LC 162 | Medium | https://leetcode.com/problems/find-peak-element/
-// Approaches: 1) binary search on the slope O(log n)  <- primary
+// Approaches: 1) binary search on the slope O(log n)  <- primary  2) linear scan O(n)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -21,6 +21,18 @@ public:
     }
 };
 
+// ===== Approach 2: linear scan. Time O(n), Space O(1). The baseline the O(log n) version beats.
+// The first index that starts a descent is a peak, and if none exists the array only climbs, so the
+// last index is the peak. Same one-comparison test as approach 1, applied left to right.
+class SolutionScan {
+public:
+    int findPeakElement(vector<int>& nums) {
+        for (int i = 0; i + 1 < (int)nums.size(); ++i)
+            if (nums[i] > nums[i + 1]) return i;
+        return (int)nums.size() - 1;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 // Several answers are valid, so assert the property, not a specific index.
 static bool isPeak(const vector<int>& a, int i) {
@@ -29,7 +41,10 @@ static bool isPeak(const vector<int>& a, int i) {
     bool rightOk = (i + 1 == (int)a.size()) || a[i + 1] < a[i];
     return leftOk && rightOk;
 }
-static void check(vector<int> a) { assert(isPeak(a, Solution().findPeakElement(a))); }
+static void check(vector<int> a) {
+    assert(isPeak(a, Solution().findPeakElement(a)));
+    assert(isPeak(a, SolutionScan().findPeakElement(a)));
+}
 int main() {
     check({1, 2, 3, 1});                                  // sample 1, answer 2
     check({1, 2, 1, 3, 5, 6, 4});                         // sample 2, two valid answers
