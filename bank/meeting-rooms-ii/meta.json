@@ -23,8 +23,14 @@
   "Amazon": 49,
   "Google": 48.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "min-heap of end times",
+  "two sorted endpoint arrays",
+  "sweep line"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
