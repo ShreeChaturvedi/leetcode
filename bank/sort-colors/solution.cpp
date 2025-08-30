@@ -1,5 +1,5 @@
 // sort-colors | LC 75 | Medium | https://leetcode.com/problems/sort-colors/
-// Approaches: 1) Dutch national flag, one pass O(n)  <- primary
+// Approaches: 1) Dutch national flag, one pass O(n)  <- primary  2) counting sort, two passes O(n)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -19,12 +19,27 @@ public:
     }
 };
 
+// ===== Approach 2: counting sort. Time O(n), Space O(1). Two passes, which the follow-up rules out.
+// Simpler to get right, and the obvious first answer: count 0s, 1s, 2s, then overwrite.
+class SolutionCount {
+public:
+    void sortColors(vector<int>& nums) {
+        array<int, 3> cnt{};
+        for (int x : nums) ++cnt[x];
+        int w = 0;
+        for (int c = 0; c < 3; ++c)
+            for (int i = 0; i < cnt[c]; ++i) nums[w++] = c;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 static void check(vector<int> nums) {
-    vector<int> want = nums;
+    vector<int> want = nums, copy = nums;
     sort(want.begin(), want.end());
     Solution().sortColors(nums);
     assert(nums == want);
+    SolutionCount().sortColors(copy);
+    assert(copy == want);
 }
 int main() {
     check({2, 0, 2, 1, 1, 0});                            // sample 1
