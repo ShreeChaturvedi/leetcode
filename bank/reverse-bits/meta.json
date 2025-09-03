@@ -19,8 +19,15 @@
   "Amazon": 21.8,
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "shift bits out and in",
+  "mask-swap divide and conquer",
+  "byte lookup table"
+ ],
+ "langs": [
+  "cpp",
+  "java"
+ ],
  "notes_status": "todo"
 }
