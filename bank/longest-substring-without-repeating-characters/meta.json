@@ -26,8 +26,13 @@
   "Meta": 74.7,
   "Microsoft": 66.1
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "window with last-index jump",
+  "window with shrink loop"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
