@@ -11,8 +11,14 @@
   "blind75"
  ],
  "companies": {},
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "dp on i >> 1",
+  "dp on i & (i-1)",
+  "popcount per value"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
