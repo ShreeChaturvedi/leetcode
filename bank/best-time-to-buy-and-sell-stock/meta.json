@@ -25,8 +25,14 @@
   "Meta": 67.4,
   "Microsoft": 63.1
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "running minimum, one pass",
+  "Kadane on daily deltas",
+  "brute force pairs"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
