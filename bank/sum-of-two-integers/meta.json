@@ -21,8 +21,14 @@
   "Google": 18.5,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "iterative carry propagation",
+  "recursive carry propagation"
+ ],
+ "langs": [
+  "cpp",
+  "py"
+ ],
  "notes_status": "todo"
 }
