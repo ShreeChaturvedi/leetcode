@@ -23,8 +23,14 @@
   "Amazon": 29.4,
   "Google": 48.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "xor of indices and values",
+  "gauss sum",
+  "cyclic placement"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
