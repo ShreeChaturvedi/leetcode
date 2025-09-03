@@ -36,7 +36,7 @@ private:
 int main() {
     { vector<int> w{1,2,3,4,5,6,7,8,9,10}; assert(Solution().shipWithinDays(w, 5) == 15); }  // sample
     { vector<int> w{3,2,2,4,1,4};          assert(Solution().shipWithinDays(w, 3) == 6); }   // sample
-    { vector<int> w{1,2,3,1,1};            assert(Solution().shipWithinDays(w, 4) == 5); }   // sample
+    { vector<int> w{1,2,3,1,1};            assert(Solution().shipWithinDays(w, 4) == 3); }   // sample: 1+2 | 3 | 1+1
     { vector<int> w{500};                  assert(Solution().shipWithinDays(w, 1) == 500); } // single package
     { vector<int> w{1,2,3,4,5};            assert(Solution().shipWithinDays(w, 5) == 5); }   // days == n: answer is max
     { vector<int> w{1,2,3,4,5};            assert(Solution().shipWithinDays(w, 1) == 15); }  // one day: answer is sum
