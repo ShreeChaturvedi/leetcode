@@ -25,8 +25,13 @@
   "Microsoft": 55.6,
   "OpenAI": 100
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "multi-source bfs",
+  "repeated sweep"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
