@@ -22,8 +22,12 @@
   "Meta": 60.8,
   "Microsoft": 59.7
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "pivot swap, suffix reverse"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
