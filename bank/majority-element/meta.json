@@ -25,8 +25,14 @@
   "Meta": 60.8,
   "Microsoft": 55.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "boyer-moore vote",
+  "sort",
+  "hash count"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
