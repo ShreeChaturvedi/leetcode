@@ -21,8 +21,13 @@
   "Meta": 72.5,
   "Microsoft": 55.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "half reverse",
+  "full reverse"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
