@@ -47,3 +47,41 @@ public:
         }
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(vector<int> arr, int k, int want) {
+    assert(Solution().findKthPositive(arr, k) == want);
+    assert(SolutionLinear().findKthPositive(arr, k) == want);
+    assert(SolutionBrute().findKthPositive(arr, k) == want);
+}
+int main() {
+    check({2, 3, 4, 7, 11}, 5, 9);        // sample 1: missing 1,5,6,8,9,...
+    check({1, 2, 3, 4}, 2, 6);            // sample 2: nothing missing inside, answer is past the end
+    check({2}, 1, 1);                     // the answer is before the first element
+    check({1}, 1, 2);                     // the answer is one past the only element
+    check({2, 3, 4, 7, 11}, 1, 1);
+    check({2, 3, 4, 7, 11}, 4, 8);        // last missing value that still lies inside the array's span
+    check({2, 3, 4, 7, 11}, 6, 10);
+    check({2, 3, 4, 7, 11}, 7, 12);       // first answer past arr.back()
+    check({1000}, 1000, 1001);            // arr[i] and k both at their stated maxima
+    {   // exhaustive cross-check against the set-based oracle over every subset-shaped array up to 12
+        for (int mask = 1; mask < (1 << 12); ++mask) {
+            vector<int> arr;
+            for (int b = 0; b < 12; ++b)
+                if (mask >> b & 1) arr.push_back(b + 1);
+            for (int k = 1; k <= 15; ++k) {
+                int want = SolutionBrute().findKthPositive(arr, k);
+                assert(Solution().findKthPositive(arr, k) == want);
+                assert(SolutionLinear().findKthPositive(arr, k) == want);
+            }
+        }
+    }
+    {   // n and k at the stated limits, dense array: arr = 1..1000, so the answer is 1000 + k
+        vector<int> arr(1000);
+        iota(arr.begin(), arr.end(), 1);
+        assert(Solution().findKthPositive(arr, 1000) == 2000);
+        assert(SolutionLinear().findKthPositive(arr, 1000) == 2000);
+    }
+    puts("kth-missing-positive-number: ok");
+}
+#endif
