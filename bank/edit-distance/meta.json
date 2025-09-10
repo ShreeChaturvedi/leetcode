@@ -24,8 +24,14 @@
   "Meta": 36,
   "Microsoft": 35.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "dp table",
+  "rolling row",
+  "top-down memo"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
