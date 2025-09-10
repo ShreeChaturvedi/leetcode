@@ -22,8 +22,13 @@
   "Microsoft": 35.4,
   "Nvidia": 87.9
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "array plus count",
+  "k+1 sentinel slot"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
