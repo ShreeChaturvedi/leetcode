@@ -1,5 +1,8 @@
 // reverse-integer | LC 7 | Medium | https://leetcode.com/problems/reverse-integer/
 // Approaches: 1) digit loop with a pre-multiply overflow guard O(log x)  <- primary
+//             2) accumulate in int64 then range-check (only legal where 64-bit ints exist)
+// Also in Python: there are no fixed-width ints there, so the guard disappears and floor division
+// breaks the negative case. Different code, not just different syntax. See solution.py.
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -23,8 +26,27 @@ public:
     }
 };
 
+// ===== Approach 2: accumulate in int64, range-check once. Time O(log x), Space O(1).
+// Shorter and harder to get wrong, but it leans on a wider integer type than the answer, which the
+// problem statement explicitly disallows ("assume the environment does not allow 64-bit integers").
+// Kept because it is what you write in Java or C# when the constraint is not there.
+class SolutionWide {
+public:
+    int reverse(int x) {
+        long long r = 0;
+        while (x != 0) {
+            r = r * 10 + x % 10;
+            x /= 10;
+        }
+        return (r < INT_MIN || r > INT_MAX) ? 0 : (int)r;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 int main() {
+    for (int x : {123, -123, 120, 0, 7, -7, 100, 1534236469, -1534236469, INT_MAX, INT_MIN,
+                  1463847412, -1463847412, 2147447412})   // the two approaches must agree everywhere
+        assert(Solution().reverse(x) == SolutionWide().reverse(x));
     assert(Solution().reverse(123) == 321);               // sample 1
     assert(Solution().reverse(-123) == -321);             // sample 2
     assert(Solution().reverse(120) == 21);                // sample 3, trailing zero disappears
