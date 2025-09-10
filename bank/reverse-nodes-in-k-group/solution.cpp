@@ -66,3 +66,60 @@ public:
         return prev;
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static ListNode* build(const vector<int>& v) {
+    ListNode dummy;
+    ListNode* tail = &dummy;
+    for (int x : v) { tail->next = new ListNode(x); tail = tail->next; }
+    return dummy.next;
+}
+static vector<int> dump(ListNode* head) {                 // also a cycle guard: a botched splice loops
+    vector<int> out;
+    for (int guard = 0; head; head = head->next) {
+        out.push_back(head->val);
+        assert(++guard <= 200000 && "cycle in the result list");
+    }
+    return out;
+}
+static void freeList(ListNode* head) {
+    while (head) { ListNode* nxt = head->next; delete head; head = nxt; }
+}
+static void check(vector<int> in, int k, vector<int> want) {
+    ListNode* a = build(in);
+    ListNode* ra = Solution().reverseKGroup(a, k);
+    assert(dump(ra) == want);
+    freeList(ra);
+    ListNode* b = build(in);
+    ListNode* rb = SolutionRecursive().reverseKGroup(b, k);
+    assert(dump(rb) == want);
+    freeList(rb);
+}
+int main() {
+    check({1, 2, 3, 4, 5}, 2, {2, 1, 4, 3, 5});           // sample 1: odd tail of 1 stays put
+    check({1, 2, 3, 4, 5}, 3, {3, 2, 1, 4, 5});           // sample 2: tail of 2 < k stays put
+    check({1, 2, 3, 4, 5}, 1, {1, 2, 3, 4, 5});           // k = 1 is the identity
+    check({1, 2, 3, 4, 5}, 5, {5, 4, 3, 2, 1});           // k = n, one full reversal
+    check({1}, 1, {1});                                    // single node
+    check({1, 2, 3, 4}, 2, {2, 1, 4, 3});                  // n divisible by k, no leftover
+    check({1, 2, 3, 4, 5, 6, 7}, 3, {3, 2, 1, 6, 5, 4, 7});// two groups plus a leftover
+    {   // n at the stated limit, k = 3. Catches an O(n^2) group walk and, for the recursive version,
+        // confirms 5000/3 frames of depth are fine.
+        int n = 5000, k = 3;
+        vector<int> in(n), want(n);
+        iota(in.begin(), in.end(), 1);
+        for (int g = 0; g + k <= n; g += k)
+            for (int i = 0; i < k; ++i) want[g + i] = in[g + k - 1 - i];
+        for (int i = n - n % k; i < n; ++i) want[i] = in[i];
+        check(in, k, want);
+    }
+    {   // k = n at the limit: one giant reversal
+        int n = 5000;
+        vector<int> in(n);
+        iota(in.begin(), in.end(), 1);
+        vector<int> want(in.rbegin(), in.rend());
+        check(in, n, want);
+    }
+    puts("reverse-nodes-in-k-group: ok");
+}
+#endif
