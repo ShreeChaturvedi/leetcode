@@ -25,8 +25,13 @@
   "Meta": 51.6,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "border flood fill",
+  "union-find"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
