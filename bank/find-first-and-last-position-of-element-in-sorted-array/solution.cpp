@@ -1,5 +1,5 @@
 // find-first-and-last-position-of-element-in-sorted-array | LC 34 | Medium | https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/
-// Approaches: 1) two lower-bound searches, hand rolled O(log n)  <- primary
+// Approaches: 1) two lower-bound searches, hand rolled O(log n)  <- primary  2) std::equal_range O(log n)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -28,9 +28,21 @@ private:
     }
 };
 
+// ===== Approach 2: std::equal_range. Time O(log n), Space O(1). What to write when the library is allowed.
+// equal_range returns [lower_bound, upper_bound); empty means absent, and the last index is second - 1.
+class SolutionSTL {
+public:
+    vector<int> searchRange(vector<int>& nums, int target) {
+        auto [lo, hi] = equal_range(nums.begin(), nums.end(), target);
+        if (lo == hi) return {-1, -1};
+        return {(int)(lo - nums.begin()), (int)(hi - nums.begin()) - 1};
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 static void check(vector<int> nums, int target, vector<int> want) {
     assert(Solution().searchRange(nums, target) == want);
+    assert(SolutionSTL().searchRange(nums, target) == want);
 }
 int main() {
     check({5, 7, 7, 8, 8, 10}, 8, {3, 4});                // sample 1
@@ -45,12 +57,15 @@ int main() {
     {                                                     // target == INT_MAX, the target + 1 overflow trap
         vector<int> a{INT_MAX - 1, INT_MAX, INT_MAX};
         assert((Solution().searchRange(a, INT_MAX) == vector<int>{1, 2}));
+        assert((SolutionSTL().searchRange(a, INT_MAX) == vector<int>{1, 2}));
     }
     {                                                     // large: n at the 10^5 limit, one long run
         vector<int> a(100000);
         for (int i = 0; i < 100000; ++i) a[i] = i / 1000;  // 100 values, 1000 copies each
-        for (int v = 0; v < 100; ++v)
+        for (int v = 0; v < 100; ++v) {
             assert((Solution().searchRange(a, v) == vector<int>{v * 1000, v * 1000 + 999}));
+            assert((SolutionSTL().searchRange(a, v) == vector<int>{v * 1000, v * 1000 + 999}));
+        }
         assert((Solution().searchRange(a, 100) == vector<int>{-1, -1}));
     }
     puts("find-first-and-last-position-of-element-in-sorted-array: ok");
