@@ -65,3 +65,37 @@ public:
         return out;
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static vector<vector<int>> norm(vector<vector<int>> v) {   // output order is unspecified
+    sort(v.begin(), v.end());
+    return v;
+}
+static void check(vector<int> nums, vector<vector<int>> want) {
+    vector<int> a = nums, b = nums, c = nums;
+    want = norm(want);
+    assert(norm(Solution().permute(a)) == want);
+    assert(norm(SolutionUsed().permute(b)) == want);
+    assert(norm(SolutionNext().permute(c)) == want);
+    assert(a == nums);                                     // the swap version must restore the input
+}
+int main() {
+    check({1, 2, 3}, {{1,2,3},{1,3,2},{2,1,3},{2,3,1},{3,1,2},{3,2,1}});   // sample 1
+    check({0, 1}, {{0,1},{1,0}});                                          // sample 2
+    check({1}, {{1}});                                                     // sample 3, n = 1
+    check({-1, 0, 10}, {{-1,0,10},{-1,10,0},{0,-1,10},{0,10,-1},{10,-1,0},{10,0,-1}});  // negatives
+    {   // n = 6, the stated limit: 720 permutations, all distinct, every one a rearrangement of nums
+        vector<int> nums{5, -3, 0, 9, 1, -7};
+        vector<int> a = nums, b = nums, c = nums;
+        auto p1 = norm(Solution().permute(a));
+        auto p2 = norm(SolutionUsed().permute(b));
+        auto p3 = norm(SolutionNext().permute(c));
+        assert(p1.size() == 720 && p1 == p2 && p2 == p3);
+        assert(unique(p1.begin(), p1.end()) == p1.end());  // sorted, so unique() proves no duplicates
+        vector<int> sorted = nums;
+        sort(sorted.begin(), sorted.end());
+        for (auto p : p1) { sort(p.begin(), p.end()); assert(p == sorted); }
+    }
+    puts("permutations: ok");
+}
+#endif
