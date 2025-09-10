@@ -21,8 +21,13 @@
   "Google": 48.6,
   "Meta": 51.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sort + two pointers",
+  "brute force with set dedupe"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
