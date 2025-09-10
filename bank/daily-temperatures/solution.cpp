@@ -56,3 +56,41 @@ public:
         return ans;
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(vector<int> t, vector<int> want) {
+    vector<int> a = t, b = t, c = t;
+    assert(Solution().dailyTemperatures(a) == want);
+    assert(SolutionJump().dailyTemperatures(b) == want);
+    assert(SolutionBrute().dailyTemperatures(c) == want);
+}
+int main() {
+    check({73, 74, 75, 71, 69, 72, 76, 73}, {1, 1, 4, 2, 1, 1, 0, 0});   // sample 1
+    check({30, 40, 50, 60}, {1, 1, 1, 0});                               // sample 2, strictly increasing
+    check({30, 60, 90}, {1, 1, 0});                                      // sample 3
+    check({50}, {0});                                                    // single day
+    check({70, 70, 70, 70}, {0, 0, 0, 0});                               // all equal: > is strict, so never warmer
+    check({100, 90, 80, 70}, {0, 0, 0, 0});                              // strictly decreasing, stack never pops
+    check({70, 70, 71}, {2, 1, 0});                                      // ties then a break: equal must not resolve
+    check({30, 100, 30, 30, 30, 31}, {1, 0, 3, 2, 1, 0});                 // the jump approach hops over the flat run
+    {   // deep stack + late resolution: 30..99 descending, then one 100 that pops all of them
+        int n = 100000;
+        vector<int> t(n);
+        for (int i = 0; i < n - 1; ++i) t[i] = 100 - (i % 70) - 1;       // 30..99, sawtooth
+        t[n - 1] = 100;
+        vector<int> a = t, b = t;
+        auto s = Solution().dailyTemperatures(a);
+        assert(s == SolutionJump().dailyTemperatures(b));
+        assert(s.back() == 0);
+        assert(s[n - 2] == 1);
+    }
+    {   // pure descending at the stated limit: worst case, the whole array sits on the stack
+        int n = 100000;
+        vector<int> t(n);
+        for (int i = 0; i < n; ++i) t[i] = 100 - (i % 71);
+        vector<int> a = t, b = t;
+        assert(Solution().dailyTemperatures(a) == SolutionJump().dailyTemperatures(b));
+    }
+    puts("daily-temperatures: ok");
+}
+#endif
