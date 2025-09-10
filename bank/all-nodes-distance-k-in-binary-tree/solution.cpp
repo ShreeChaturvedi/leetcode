@@ -125,7 +125,7 @@ int main() {
     check({1}, 1, 3, {});                                            // sample 2: single node, k too big
     check({3, 5, 1, 6, 2, 0, 8, -1, -1, 7, 4}, 5, 0, {5});           // k = 0 is the target itself
     check({3, 5, 1, 6, 2, 0, 8, -1, -1, 7, 4}, 3, 2, {6, 2, 0, 8});  // target is the root, pure downward
-    check({3, 5, 1, 6, 2, 0, 8, -1, -1, 7, 4}, 7, 3, {5, 3});        // target is a leaf, answer is upward
+    check({3, 5, 1, 6, 2, 0, 8, -1, -1, 7, 4}, 7, 3, {6, 3});        // target is a leaf, answer is upward
     check({3, 5, 1, 6, 2, 0, 8, -1, -1, 7, 4}, 7, 1, {2});           // one hop from a leaf: only the parent
     check({3, 5, 1, 6, 2, 0, 8, -1, -1, 7, 4}, 6, 4, {0, 8});        // across the root into the far subtree
     check({0, 1, -1, 2, -1, 3}, 3, 3, {0});                          // left-skewed chain
