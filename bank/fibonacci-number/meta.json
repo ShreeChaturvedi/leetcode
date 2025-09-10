@@ -24,8 +24,14 @@
   "Meta": 36,
   "Microsoft": 55.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "iterative rolling pair",
+  "top-down memo",
+  "naive recursion"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
