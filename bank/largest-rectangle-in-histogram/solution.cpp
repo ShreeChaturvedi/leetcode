@@ -1,5 +1,6 @@
 // largest-rectangle-in-histogram | LC 84 | Hard | https://leetcode.com/problems/largest-rectangle-in-histogram/
 // Approaches: 1) monotonic increasing stack, one pass O(n)  <- primary
+//             2) brute force: extend every left edge, tracking the running minimum O(n^2)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -29,18 +30,27 @@ public:
     }
 };
 
-#ifndef LEETCODE_SUBMIT
-static int brute(const vector<int>& h) {
-    int best = 0;
-    for (int i = 0; i < (int)h.size(); ++i) {
-        int lo = h[i];
-        for (int j = i; j < (int)h.size(); ++j) {
-            lo = min(lo, h[j]);
-            best = max(best, lo * (j - i + 1));
+// ===== Approach 2: brute force over every span. Time O(n^2), Space O(1). TLEs at n = 10^5.
+// The height of a span is its running minimum. This is the version worth stating out loud first:
+// the stack in approach 1 is exactly this, with the observation that once a bar's span is closed
+// it never needs revisiting.
+class SolutionBrute {
+public:
+    int largestRectangleArea(vector<int>& heights) {
+        int best = 0;
+        for (int i = 0; i < (int)heights.size(); ++i) {
+            int lo = heights[i];
+            for (int j = i; j < (int)heights.size(); ++j) {
+                lo = min(lo, heights[j]);
+                best = max(best, lo * (j - i + 1));
+            }
         }
+        return best;
     }
-    return best;
-}
+};
+
+#ifndef LEETCODE_SUBMIT
+static int brute(vector<int> h) { return SolutionBrute().largestRectangleArea(h); }
 int main() {
     {                                                     // sample 1: bars 2 and 3 give 5 * 2
         vector<int> h{2, 1, 5, 6, 2, 3};
