@@ -53,9 +53,9 @@ int main() {
     check(5, 25);                                      // single digit: 5 * 5
     check(1000000000, 1);                              // upper bound 10^9: x = 1, sum = 1
     check(999999999, 80999999919LL);                   // largest product, overflows 32-bit int
-    check(120, 3 * 3);                                 // trailing zero dropped: x = 12, sum = 3
+    check(120, 12 * 3);                                // trailing zero dropped: x = 12, sum = 3
     check(1234, 1234LL * 10);                          // no zeros to drop
-    check(101010101, 5 * 5);                           // interleaved zeros: x = 11111, sum = 5
+    check(101010101, 11111 * 5);                       // interleaved zeros: x = 11111, sum = 5
     check(900000009, 99LL * 18);                       // zeros only in the middle
     {                                                  // every n with <= 4 digits, brute-forced
         for (int n = 0; n <= 9999; ++n) {
