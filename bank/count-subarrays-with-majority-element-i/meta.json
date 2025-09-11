@@ -27,8 +27,13 @@
   "Meta": 36,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "+1/-1 balance O(n^2)",
+  "prefix balance + fenwick"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
