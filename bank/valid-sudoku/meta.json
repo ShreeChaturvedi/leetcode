@@ -23,8 +23,13 @@
   "Google": 18.5,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "row/col/box bitmasks",
+  "hash set of keys"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
