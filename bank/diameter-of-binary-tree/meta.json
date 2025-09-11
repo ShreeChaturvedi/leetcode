@@ -23,8 +23,13 @@
   "Meta": 36,
   "Microsoft": 50.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "single-pass DFS returning depth",
+  "recompute height per node (O(n^2))"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
