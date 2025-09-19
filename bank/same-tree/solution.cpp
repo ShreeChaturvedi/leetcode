@@ -50,8 +50,7 @@ public:
 // Build a tree from LeetCode's level-order array, where nullopt is `null`. Children slots are
 // only emitted for non-null nodes, which is exactly what the queue below reproduces, so the
 // literals in the tests read the same as the ones on the problem page.
-static TreeNode* build(initializer_list<optional<int>> level) {
-    vector<optional<int>> a(level);
+static TreeNode* build(vector<optional<int>> a) {
     if (a.empty() || !a[0]) return nullptr;
     TreeNode* root = new TreeNode(*a[0]);
     queue<TreeNode*> q;
@@ -83,28 +82,20 @@ int main() {
     check(build({1}), build({2}), false);                      // single node, different value
     check(build({-10000, 10000}), build({-10000, 10000}), true);   // stated value bounds
     check(build({1, 2, 3, 4}), build({1, 2, 3, nullopt, 4}), false);  // deep shape difference
-    {                                                          // 100 nodes, the stated maximum,
-        vector<optional<int>> a;                               // built as a full-ish tree
+    {                                                          // 100 nodes, the stated maximum:
+        vector<optional<int>> a;                               // a complete tree, no nulls
         for (int i = 0; i < 100; ++i) a.push_back(i);
-        TreeNode *x = nullptr, *y = nullptr;                   // reuse `build` via a small shim
-        auto make = [&](int flip) {
-            TreeNode* root = new TreeNode(0);
-            queue<TreeNode*> q;
-            q.push(root);
-            for (int i = 1; i < 100;) {
-                TreeNode* cur = q.front();
-                q.pop();
-                cur->left = new TreeNode(i == 99 && flip ? -1 : i);
-                q.push(cur->left);
-                ++i;
-                if (i < 100) { cur->right = new TreeNode(i); q.push(cur->right); ++i; }
-            }
-            return root;
-        };
-        x = make(0);
-        y = make(0);
-        check(x, y, true);
-        check(x, make(1), false);                              // differs only at the last node
+        check(build(a), build(a), true);
+        auto b = a;
+        b.back() = -1;                                         // differs only at the last node
+        check(build(a), build(b), false);
+        b.pop_back();                                          // 99 nodes vs 100: shape differs
+        check(build(a), build(b), false);
+    }
+    {                                                          // 100-node left-skewed chain
+        vector<optional<int>> a{1};
+        for (int i = 2; i <= 100; ++i) { a.push_back(i); a.push_back(nullopt); }
+        check(build(a), build(a), true);
     }
     puts("same-tree: ok");
 }
