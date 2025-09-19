@@ -22,8 +22,13 @@
   "Amazon": 35.1,
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "inorder index map with preorder cursor",
+  "naive slicing recursion"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
