@@ -22,8 +22,13 @@
   "Meta": 56.7,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "write pointer",
+  "swap one pass"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
