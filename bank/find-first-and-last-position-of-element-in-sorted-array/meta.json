@@ -22,8 +22,13 @@
   "Google": 37.5,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two lower-bound searches",
+  "std::equal_range"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
