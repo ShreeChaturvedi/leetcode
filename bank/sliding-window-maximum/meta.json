@@ -25,8 +25,14 @@
   "Meta": 36,
   "Microsoft": 59.7
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "monotonic deque",
+  "max-heap lazy deletion",
+  "brute force per window"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
