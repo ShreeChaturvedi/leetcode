@@ -131,6 +131,16 @@ def verify_sql(path, tmp):
     return True, f"{len(rows)} rows, {'ordered' if ordered else 'unordered'}"
 
 
+def verify_js(path, tmp):
+    """LeetCode's JS-only problems (LC 2619-2726). Runs under node; asserts go at the bottom."""
+    if not shutil.which("node"):
+        return None, "node not installed, skipped"
+    rc, out = _run(["node", path])
+    if rc != 0:
+        return False, f"FAILED (exit {rc})\n" + out[-3000:]
+    return True, out.strip()[-400:]
+
+
 def verify_sh(path, tmp):
     """Shell problems: test.sh sets up its fixture, runs solution.sh, and exits non-zero on mismatch."""
     d = os.path.dirname(path)
@@ -151,6 +161,7 @@ def verify_problem(slug, use_pch):
                           ("solution.py", verify_py),
                           ("Solution.java", verify_java),
                           ("solution.sql", verify_sql),
+                          ("solution.js", verify_js),
                           ("solution.sh", verify_sh)):
             p = os.path.join(d, fname)
             if not os.path.exists(p):
