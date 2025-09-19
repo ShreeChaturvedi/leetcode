@@ -26,8 +26,13 @@
   "Google": 30.3,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "greedy counting formula",
+  "max-heap round simulation"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
