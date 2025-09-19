@@ -58,8 +58,7 @@ public:
 // Build a tree from LeetCode's level-order array, where nullopt is `null`. Children slots are
 // only emitted for non-null nodes, which is exactly what the queue below reproduces, so the
 // literals in the tests read the same as the ones on the problem page.
-static TreeNode* build(initializer_list<optional<int>> level) {
-    vector<optional<int>> a(level);
+static TreeNode* build(vector<optional<int>> a) {
     if (a.empty() || !a[0]) return nullptr;
     TreeNode* root = new TreeNode(*a[0]);
     queue<TreeNode*> q;
