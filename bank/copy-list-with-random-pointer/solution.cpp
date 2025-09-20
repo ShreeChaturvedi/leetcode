@@ -1,5 +1,6 @@
 // copy-list-with-random-pointer | LC 138 | Medium | https://leetcode.com/problems/copy-list-with-random-pointer/
 // Approaches: 1) interleave the copy into the original, O(1) extra space  <- primary
+//             2) hash map old -> new, O(n) space
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -38,6 +39,23 @@ public:
             p = p->next;
         }
         return copyHead;
+    }
+};
+
+// ===== Approach 2: map every old node to its copy. Time O(n), Space O(n). The one to reach for first.
+// The whole difficulty is that random can point forward to a node you have not copied yet. A map from
+// old node to new node removes the ordering problem entirely; the weave is that map made implicit.
+// Written with operator[] so a missing key default-constructs to nullptr, which handles null randoms.
+class SolutionMap {
+public:
+    Node* copyRandomList(Node* head) {
+        unordered_map<Node*, Node*> clone;
+        for (Node* p = head; p; p = p->next) clone[p] = new Node(p->val);
+        for (Node* p = head; p; p = p->next) {
+            clone[p]->next = clone[p->next];       // clone[nullptr] is nullptr, inserted on demand
+            clone[p]->random = clone[p->random];
+        }
+        return clone[head];
     }
 };
 
@@ -93,6 +111,8 @@ static void checkCopy(Node* orig, Node* copy, const vector<int>& vals, const vec
 static void run(const vector<int>& vals, const vector<int>& rnd) {
     Node* h = build(vals, rnd);
     checkCopy(h, Solution().copyRandomList(h), vals, rnd);
+    checkCopy(h, SolutionMap().copyRandomList(h), vals, rnd);   // same list again: the weave must have
+                                                               // left the original exactly as it was
 }
 
 int main() {
