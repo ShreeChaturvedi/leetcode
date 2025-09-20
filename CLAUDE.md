@@ -86,6 +86,11 @@ false-fail. Prefer syntax that runs in both. `bank/combine-two-tables/` is the w
 Shell problems get `solution.sh` plus `test.sh`, where `test.sh` builds its fixture, runs the
 solution, and exits non-zero on a mismatch.
 
+Five problems (LC 2619, 2620, 2622, 2633, 2667) exist only in JavaScript on LeetCode. They get
+`solution.js`, exporting exactly what LeetCode expects, with `assert` calls at the bottom of the
+file. verify.py runs them under node. `cache-with-time-limit` and `counter` are about closures and
+timers, so test the timing behaviour with fake or short timeouts, not a real wall-clock sleep.
+
 ## When to add a language beyond C++
 
 Default is C++ only. Add Python or Java ONLY when one of these is true, and say which in the file header:
