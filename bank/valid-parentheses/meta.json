@@ -23,8 +23,13 @@
   "Meta": 74.7,
   "Microsoft": 50.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "stack of expected closers",
+  "stack of openers with a pair map"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
