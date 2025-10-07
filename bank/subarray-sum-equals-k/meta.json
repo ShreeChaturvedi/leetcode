@@ -25,8 +25,13 @@
   "Meta": 70.1,
   "Microsoft": 59.7
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "prefix sum + hash map",
+  "brute force"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
