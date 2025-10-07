@@ -1,5 +1,6 @@
 // merge-k-sorted-lists | LC 23 | Hard | https://leetcode.com/problems/merge-k-sorted-lists/
-// Approaches: 1) min-heap over the k list heads, O(N log k)  <- primary
+// Approaches: 1) min-heap over the k list heads, O(N log k)  <- primary  2) divide and conquer,
+// pairwise merge, also O(N log k) but O(1) extra space  3) fold left one list at a time, O(N k)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -36,6 +37,49 @@ public:
     }
 };
 
+// ===== Shared by approaches 2 and 3: LC 21, merge two sorted lists, splicing in place.
+static ListNode* merge2(ListNode* a, ListNode* b) {
+    ListNode dummy;
+    ListNode* tail = &dummy;
+    while (a && b) {
+        if (a->val <= b->val) { tail->next = a; a = a->next; }
+        else                  { tail->next = b; b = b->next; }
+        tail = tail->next;
+    }
+    tail->next = a ? a : b;
+    return dummy.next;
+}
+
+// ===== Approach 2: divide and conquer, halve the list count each round. Time O(N log k), Space O(1).
+// Merge sort's merge step, run over lists instead of elements: log k rounds, every node touched once
+// per round. Same bound as the heap with no heap, and it is usually the faster of the two in practice.
+class SolutionDivide {
+public:
+    ListNode* mergeKLists(vector<ListNode*>& lists) {
+        if (lists.empty()) return nullptr;
+        vector<ListNode*> cur = lists;
+        while (cur.size() > 1) {
+            vector<ListNode*> nxt;
+            for (size_t i = 0; i < cur.size(); i += 2)
+                nxt.push_back(i + 1 < cur.size() ? merge2(cur[i], cur[i + 1]) : cur[i]);
+            cur.swap(nxt);
+        }
+        return cur[0];
+    }
+};
+
+// ===== Approach 3: fold the lists in one at a time. Time O(N k), Space O(1). TLEs at k = 10^4.
+// The rejected approach, kept because the cost is the lesson: the accumulated list is re-walked on
+// every merge, so the early nodes get visited k times. Pairing the merges is what kills the factor k.
+class SolutionSequential {
+public:
+    ListNode* mergeKLists(vector<ListNode*>& lists) {
+        ListNode* acc = nullptr;
+        for (ListNode* l : lists) acc = merge2(acc, l);
+        return acc;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 // The tests own their nodes in a deque, so nothing is new'd and nothing leaks; a deque never moves
 // the elements already in it, so pointers taken from it stay valid as the list grows.
@@ -65,6 +109,8 @@ static vector<int> flatSorted(const vector<vector<int>>& vs) {
 static void check(vector<vector<int>> vs) {
     vector<int> want = flatSorted(vs);
     { auto ls = buildAll(vs); assert(dump(Solution().mergeKLists(ls)) == want); }
+    { auto ls = buildAll(vs); assert(dump(SolutionDivide().mergeKLists(ls)) == want); }
+    { auto ls = buildAll(vs); assert(dump(SolutionSequential().mergeKLists(ls)) == want); }
 }
 int main() {
     check({{1, 4, 5}, {1, 3, 4}, {2, 6}});                   // sample 1
