@@ -1,5 +1,6 @@
 // remove-nth-node-from-end-of-list | LC 19 | Medium | https://leetcode.com/problems/remove-nth-node-from-end-of-list/
-// Approaches: 1) one pass, two pointers n apart, dummy head O(n)  <- primary
+// Approaches: 1) one pass, two pointers n apart, dummy head O(n)  <- primary  2) two passes, count
+// the length first. Same O(n) but two traversals; the follow-up explicitly asks for one pass.
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -28,6 +29,22 @@ public:
     }
 };
 
+// ===== Approach 2: measure, then walk to length - n. Time O(n) in two passes, Space O(1).
+// The straightforward version, and the one to reach for when the list length is already known.
+// The same dummy trick keeps "remove the head" from being a special case.
+class SolutionTwoPass {
+public:
+    ListNode* removeNthFromEnd(ListNode* head, int n) {
+        int len = 0;
+        for (ListNode* p = head; p; p = p->next) ++len;
+        ListNode dummy(0, head);
+        ListNode* before = &dummy;
+        for (int i = 0; i < len - n; ++i) before = before->next;
+        before->next = before->next->next;
+        return dummy.next;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 // The tests own their nodes in a deque, so nothing is new'd and nothing leaks; a deque never moves
 // the elements already in it, so pointers taken from it stay valid as the list grows.
@@ -47,6 +64,7 @@ static void check(vector<int> in, int n) {
     vector<int> want = in;
     want.erase(want.end() - n);
     assert(dump(Solution().removeNthFromEnd(build(in), n)) == want);
+    assert(dump(SolutionTwoPass().removeNthFromEnd(build(in), n)) == want);
 }
 int main() {
     check({1, 2, 3, 4, 5}, 2);                               // sample 1, middle node
