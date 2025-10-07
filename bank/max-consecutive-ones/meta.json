@@ -19,8 +19,12 @@
   "Google": 50.2,
   "Meta": 51.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "one pass run-length"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
