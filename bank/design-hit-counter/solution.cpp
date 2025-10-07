@@ -52,3 +52,64 @@ public:
 private:
     queue<int> q;
 };
+
+#ifndef LEETCODE_SUBMIT
+int main() {
+    {   // the example sequence from the statement, both implementations, step for step
+        HitCounter c;
+        HitCounterQueue q;
+        c.hit(1);   q.hit(1);
+        c.hit(2);   q.hit(2);
+        c.hit(3);   q.hit(3);
+        assert(c.getHits(4) == 3 && q.getHits(4) == 3);
+        c.hit(300); q.hit(300);
+        assert(c.getHits(300) == 4 && q.getHits(300) == 4);   // 1,2,3 are all still within 300 seconds
+        assert(c.getHits(301) == 3 && q.getHits(301) == 3);   // the hit at 1 falls out: 301 - 1 == 300
+    }
+    {   // window edges: a hit at t counts through t+299 and drops at t+300
+        HitCounter c;
+        c.hit(1);
+        assert(c.getHits(300) == 1);
+        assert(c.getHits(301) == 0);
+    }
+    {   // several hits in the same second collapse into one slot
+        HitCounter c;
+        for (int i = 0; i < 50; ++i) c.hit(7);
+        assert(c.getHits(7) == 50);
+        assert(c.getHits(306) == 50);
+        assert(c.getHits(307) == 0);
+    }
+    {   // slot recycling: 5 and 305 map to the same index mod 300, so the stale one must be overwritten
+        HitCounter c;
+        c.hit(5);
+        c.hit(305);
+        assert(c.getHits(305) == 2);
+        assert(c.getHits(306) == 1);   // 306 - 5 == 301, gone; only 305 remains
+    }
+    {   // no hits at all, and a query far in the future
+        HitCounter c;
+        assert(c.getHits(1) == 0);
+        assert(c.getHits(2000000000) == 0);
+    }
+    {   // timestamps at the stated maximum, where t % 300 wraps and int arithmetic could overflow
+        HitCounter c;
+        HitCounterQueue q;
+        c.hit(2000000000); q.hit(2000000000);
+        assert(c.getHits(2000000000) == 1 && q.getHits(2000000000) == 1);
+        assert(c.getHits(2000000299) == 1 && q.getHits(2000000299) == 1);
+        assert(c.getHits(2000000300) == 0 && q.getHits(2000000300) == 0);
+    }
+    {   // randomized stream, chronological, cross-checked against the queue version
+        mt19937 rng(362362);
+        HitCounter c;
+        HitCounterQueue q;
+        int t = 1;
+        for (int op = 0; op < 5000; ++op) {
+            t += rng() % 7;
+            if (rng() % 2) { c.hit(t); q.hit(t); }
+            else assert(c.getHits(t) == q.getHits(t));
+        }
+    }
+    puts("design-hit-counter: ok");
+}
+#endif
