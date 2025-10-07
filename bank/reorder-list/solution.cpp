@@ -1,5 +1,7 @@
 // reorder-list | LC 143 | Medium | https://leetcode.com/problems/reorder-list/
 // Approaches: 1) find middle + reverse second half + weave, O(n) time O(1) space  <- primary
+// 2) index every node into a vector, then two pointers, O(n) space. Easier to get right, and the
+// step that shows why reversing the back half is the trick that removes the extra memory.
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -39,6 +41,27 @@ public:
     }
 };
 
+// ===== Approach 2: collect the nodes, relink from both ends. Time O(n), Space O(n).
+// Random access is all the problem really wants, so buy it with a vector. Terminating the final
+// node is the part everyone forgets; without it the list keeps its old forward links and cycles.
+class SolutionVector {
+public:
+    void reorderList(ListNode* head) {
+        vector<ListNode*> nodes;
+        for (ListNode* p = head; p; p = p->next) nodes.push_back(p);
+        if (nodes.empty()) return;
+        int i = 0, j = (int)nodes.size() - 1;
+        while (i < j) {
+            nodes[i]->next = nodes[j];
+            ++i;
+            if (i == j) break;
+            nodes[j]->next = nodes[i];
+            --j;
+        }
+        nodes[i]->next = nullptr;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 // The tests own their nodes in a deque, so nothing is new'd and nothing leaks; a deque never moves
 // the elements already in it, so pointers taken from it stay valid as the list grows.
@@ -64,9 +87,8 @@ static vector<int> woven(const vector<int>& v) {
     return w;
 }
 static void check(vector<int> in) {
-    ListNode* h = build(in);
-    Solution().reorderList(h);
-    assert(dump(h) == woven(in));
+    { ListNode* h = build(in); Solution().reorderList(h); assert(dump(h) == woven(in)); }
+    { ListNode* h = build(in); SolutionVector().reorderList(h); assert(dump(h) == woven(in)); }
 }
 int main() {
     check({1, 2, 3, 4});                                     // sample 1, even length
