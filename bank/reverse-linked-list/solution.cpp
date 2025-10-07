@@ -1,5 +1,6 @@
 // reverse-linked-list | LC 206 | Easy | https://leetcode.com/problems/reverse-linked-list/
-// Approaches: 1) iterative three-pointer O(n) time O(1) space  <- primary
+// Approaches: 1) iterative three-pointer O(n) time O(1) space  <- primary  2) recursive, O(n) stack
+// No brute force here: there is nothing to optimize away from, the iterative version IS the answer.
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -29,6 +30,21 @@ public:
     }
 };
 
+// ===== Approach 2: recursion. Time O(n), Space O(n) for the call stack.
+// Reverse the tail, then flip the one link this frame owns: head->next->next = head. The returned
+// head comes from the base case and is passed up untouched. n <= 5000 keeps the stack safe here;
+// on a list with no length bound this is the version that blows up.
+class SolutionRecursive {
+public:
+    ListNode* reverseList(ListNode* head) {
+        if (!head || !head->next) return head;
+        ListNode* newHead = reverseList(head->next);
+        head->next->next = head;
+        head->next = nullptr;                 // the old head becomes the new tail
+        return newHead;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 // The tests own their nodes in a deque, so nothing is new'd and nothing leaks; a deque never moves
 // the elements already in it, so pointers taken from it stay valid as the list grows.
@@ -47,6 +63,7 @@ static vector<int> dump(const ListNode* h) {
 static void check(vector<int> in) {
     vector<int> want(in.rbegin(), in.rend());
     assert(dump(Solution().reverseList(build(in))) == want);
+    assert(dump(SolutionRecursive().reverseList(build(in))) == want);
 }
 int main() {
     check({1, 2, 3, 4, 5});                                  // sample 1
