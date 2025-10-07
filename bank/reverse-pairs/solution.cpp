@@ -97,7 +97,8 @@ int main() {
     check({INT_MAX, INT_MIN}, 1);                            // 2 * INT_MIN overflows int, must be 2LL
     check({INT_MIN, INT_MAX}, 0);
     check({INT_MAX, INT_MAX}, 0);                            // 2 * INT_MAX overflows the other way
-    check({INT_MIN, INT_MIN}, 0);
+    check({INT_MIN, INT_MIN}, 1);                            // INT_MIN > 2 * INT_MIN: a pair of equal
+                                                             // negatives DOES count
     {                                                        // random cross-check against the brute
         mt19937 rng(7);
         uniform_int_distribution<int> small(-30, 30);
