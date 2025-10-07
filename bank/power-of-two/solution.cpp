@@ -41,8 +41,8 @@ int main() {
     check(INT_MAX, false);                            // all bits set
     for (int e = 0, p = 1; e <= 30; ++e, p <<= 1) {   // every power of two, and its neighbours
         check(p, true);
-        if (p > 2) check(p - 1, false);
-        if (p < (1 << 30)) check(p + 1, false);
+        if (p > 2) check(p - 1, false);               // p - 1 is itself a power of two at p == 2
+        if (p > 1 && p < (1 << 30)) check(p + 1, false);  // p + 1 is a power of two at p == 1
     }
     puts("power-of-two: ok");
 }
