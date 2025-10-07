@@ -39,3 +39,41 @@ public:
         return dp[n - 1];
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(vector<int> nums, int want) {
+    assert(Solution().jump(nums) == want);
+    assert(SolutionDP().jump(nums) == want);
+}
+int main() {
+    check({2, 3, 1, 1, 4}, 2);            // sample 1
+    check({2, 3, 0, 1, 4}, 2);            // sample 2: the greedy must look past index 2, which is a dead end
+    check({0}, 0);                        // n = 1, already at the end, and nums[0] == 0 must not matter
+    check({1}, 0);
+    check({1, 1, 1, 1}, 3);               // forced single steps
+    check({5, 1, 1, 1, 1}, 1);            // one jump clears everything
+    check({2, 1}, 1);                     // overshooting the end is fine
+    check({1, 2, 1, 1, 1}, 3);            // taking the big jump early is not optimal from index 0
+    check({3, 2, 1, 1, 4, 4}, 3);         // the furthest first jump lands on a 1; the level view still works
+    {   // 10^4 all ones, the stated limit: worst case, n-1 jumps
+        int n = 10000;
+        vector<int> a(n, 1);
+        assert(Solution().jump(a) == n - 1);
+    }
+    {   // 10^4 with the max step 1000: ceil((n-1)/1000) jumps. Greedy only; the O(n^2) dp would be 10^8.
+        int n = 10000;
+        vector<int> a(n, 1000);
+        assert(Solution().jump(a) == (n - 1 + 999) / 1000);
+    }
+    {   // dp and greedy must agree on random inputs, at a size the dp can still handle
+        mt19937 rng(12345);
+        for (int trial = 0; trial < 200; ++trial) {
+            int n = 1 + (int)(rng() % 60);
+            vector<int> a(n);
+            for (int i = 0; i < n; ++i) a[i] = 1 + (int)(rng() % 4);   // >= 1 keeps the end reachable
+            check(a, Solution().jump(a));
+        }
+    }
+    puts("jump-game-ii: ok");
+}
+#endif
