@@ -22,8 +22,13 @@
   "Meta": 36,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "interval DP on last burst",
+  "top-down memo"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
