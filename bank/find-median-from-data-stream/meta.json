@@ -22,8 +22,12 @@
   "Amazon": 49,
   "Google": 44.9
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "cpp"
+ ],
+ "langs": [
+  "two heaps"
+ ],
  "notes_status": "todo"
 }
