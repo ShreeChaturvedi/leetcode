@@ -25,8 +25,13 @@
   "Meta": 36,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "parent map + BFS",
+  "single-pass DFS"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
