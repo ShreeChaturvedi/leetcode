@@ -26,8 +26,13 @@
   "Meta": 36,
   "Microsoft": 55.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "hash map + doubly linked list",
+  "std::list + iterator map"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
