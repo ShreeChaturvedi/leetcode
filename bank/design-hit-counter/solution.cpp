@@ -79,12 +79,23 @@ int main() {
         assert(c.getHits(306) == 50);
         assert(c.getHits(307) == 0);
     }
-    {   // slot recycling: 5 and 305 map to the same index mod 300, so the stale one must be overwritten
+    {   // slot recycling: 5 and 305 land on the same index mod 300. By the time 305 arrives the hit at 5
+        // is exactly out of the window (305 - 5 == 300), so overwriting the slot loses nothing.
         HitCounter c;
-        c.hit(5);
-        c.hit(305);
-        assert(c.getHits(305) == 2);
-        assert(c.getHits(306) == 1);   // 306 - 5 == 301, gone; only 305 remains
+        HitCounterQueue q;
+        c.hit(5);   q.hit(5);
+        c.hit(305); q.hit(305);
+        assert(c.getHits(305) == 1 && q.getHits(305) == 1);
+        assert(c.getHits(604) == 1 && q.getHits(604) == 1);
+        assert(c.getHits(605) == 0 && q.getHits(605) == 0);
+    }
+    {   // the near miss: 5 and 304 are different slots and both sit inside the window at 304
+        HitCounter c;
+        HitCounterQueue q;
+        c.hit(5);   q.hit(5);
+        c.hit(304); q.hit(304);
+        assert(c.getHits(304) == 2 && q.getHits(304) == 2);
+        assert(c.getHits(305) == 1 && q.getHits(305) == 1);   // 305 - 5 == 300, the older hit drops
     }
     {   // no hits at all, and a query far in the future
         HitCounter c;
