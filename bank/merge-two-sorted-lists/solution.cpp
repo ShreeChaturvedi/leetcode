@@ -1,5 +1,5 @@
 // merge-two-sorted-lists | LC 21 | Easy | https://leetcode.com/problems/merge-two-sorted-lists/
-// Approaches: 1) iterative splice with a dummy head O(n+m)  <- primary
+// Approaches: 1) iterative splice with a dummy head O(n+m)  <- primary  2) recursive, O(n+m) stack
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -30,6 +30,20 @@ public:
     }
 };
 
+// ===== Approach 2: recursion. Time O(n+m), Space O(n+m) for the call stack.
+// The smaller head, followed by the merge of what is left. Four lines, and it is the shape you reuse
+// inside merge-k's divide and conquer. Only safe because LC 21 caps each list at 50 nodes.
+class SolutionRecursive {
+public:
+    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
+        if (!list1) return list2;
+        if (!list2) return list1;
+        if (list1->val <= list2->val) { list1->next = mergeTwoLists(list1->next, list2); return list1; }
+        list2->next = mergeTwoLists(list1, list2->next);
+        return list2;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 // The tests own their nodes in a deque, so nothing is new'd and nothing leaks; a deque never moves
 // the elements already in it, so pointers taken from it stay valid as the list grows.
@@ -49,6 +63,7 @@ static void check(vector<int> a, vector<int> b) {
     vector<int> want;
     merge(a.begin(), a.end(), b.begin(), b.end(), back_inserter(want));
     assert(dump(Solution().mergeTwoLists(build(a), build(b))) == want);
+    assert(dump(SolutionRecursive().mergeTwoLists(build(a), build(b))) == want);
 }
 int main() {
     check({1, 2, 4}, {1, 3, 4});                             // sample 1
