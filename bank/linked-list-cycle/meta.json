@@ -24,8 +24,13 @@
   "Meta": 45,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "floyd tortoise and hare",
+  "hash set of visited nodes"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
