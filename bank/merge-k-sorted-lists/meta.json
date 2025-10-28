@@ -25,8 +25,14 @@
   "Meta": 36,
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "min-heap of k heads",
+  "divide and conquer pairwise merge",
+  "sequential fold"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
