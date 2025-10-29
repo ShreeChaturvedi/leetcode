@@ -21,8 +21,13 @@
   "Apple": 100,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "circular buffer of 300 slots",
+  "timestamp queue"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
