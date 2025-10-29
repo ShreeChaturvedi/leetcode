@@ -20,8 +20,13 @@
   "Google": 44.9,
   "Microsoft": 50.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "binary search on pair parity",
+  "xor fold"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
