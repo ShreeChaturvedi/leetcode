@@ -21,8 +21,13 @@
   "Google": 42.7,
   "Meta": 45
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two stacks",
+  "recursive descent"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
