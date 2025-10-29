@@ -21,8 +21,14 @@
   "Google": 37.5,
   "Meta": 45
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "monotonic stack",
+  "right-to-left jump",
+  "brute force"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
