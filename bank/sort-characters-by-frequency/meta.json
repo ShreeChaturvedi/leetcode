@@ -24,8 +24,14 @@
   "Meta": 51.6,
   "Microsoft": 50.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "bucket sort by count",
+  "sort distinct chars",
+  "max-heap"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
