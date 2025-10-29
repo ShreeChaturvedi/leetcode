@@ -21,8 +21,13 @@
   "Google": 37.5,
   "Meta": 51.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two pointers from the ends",
+  "square then sort"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
