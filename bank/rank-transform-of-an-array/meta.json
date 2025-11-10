@@ -21,8 +21,13 @@
   "Google": 30.3,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sorted-unique + binary search",
+  "sorted-unique + hash map"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
