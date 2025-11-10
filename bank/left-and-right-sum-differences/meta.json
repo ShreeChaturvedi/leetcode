@@ -20,8 +20,13 @@
   "Google": 30.3,
   "Meta": 45
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "running left sum vs total",
+  "two prefix arrays"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
