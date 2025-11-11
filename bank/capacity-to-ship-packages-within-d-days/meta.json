@@ -20,8 +20,13 @@
   "Google": 34.2,
   "Microsoft": 50.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "binary-search-on-answer",
+  "linear-scan"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
