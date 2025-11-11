@@ -79,6 +79,29 @@ int main() {
         auto got2 = SolutionDiff().merge(in);
         assert(got2 == got);
     }
+    {                                                      // 300 random small cases, both approaches
+        mt19937 rng(5);                                    // against a set-of-covered-halves oracle
+        for (int t = 0; t < 300; ++t) {
+            int n = 1 + rng() % 8;
+            vector<vector<int>> in;
+            for (int i = 0; i < n; ++i) {
+                int s = rng() % 15, e = s + rng() % 5;
+                in.push_back({s, e});
+            }
+            set<int> covered;                              // doubled grid again, as the oracle
+            for (auto& iv : in)
+                for (int x = 2 * iv[0]; x <= 2 * iv[1]; ++x) covered.insert(x);
+            vector<vector<int>> want;
+            for (auto it = covered.begin(); it != covered.end(); ) {
+                int s = *it, last = *it;
+                while (it != covered.end() && *it == last) { ++it; ++last; }
+                want.push_back({s / 2, (last - 1) / 2});
+            }
+            auto a = in, b = in;
+            assert(Solution().merge(a) == want);
+            assert(SolutionDiff().merge(b) == want);
+        }
+    }
     {                                                      // stress: 1e4 nested intervals, all
         vector<vector<int>> in;                            // collapsing into one
         for (int i = 0; i < 5000; ++i) in.push_back({i, 10000 - i});
