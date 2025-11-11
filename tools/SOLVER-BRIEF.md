@@ -14,10 +14,23 @@ commit. A ten-problem batch should leave 30 to 50 commits behind.
 
 ## Per problem
 
-1. **Get the real problem.** `bank/<slug>/meta.json` has the id, title, difficulty, and URL. If you do
-   not know the problem cold, fetch it: `WebFetch` on the `url` field, or search. Get the actual
-   constraints (n bounds, value ranges, whether the input is sorted, whether duplicates exist). Do not
-   solve a problem from a half-remembered title. `two-sum-ii-input-array-is-sorted` is not `two-sum`.
+1. **Get the real problem. Always, even for one you know cold.**
+
+   ```bash
+   python3 tools/lcget.py <slug>            # constraints + the exact C++ signature
+   python3 tools/lcget.py <slug> --full     # whole statement, examples, hints, other languages
+   ```
+
+   Do not `WebFetch` a leetcode.com problem page. It is a JavaScript shell and returns nothing
+   useful, which is how agents end up writing constraints from memory. `lcget.py` hits the same
+   GraphQL endpoint the page does and reads Premium problems too, using the session cookie in
+   `scratch/`. Refresh that cookie with `node tools/grab_cookies.js` if a Premium problem comes back
+   with no content.
+
+   What you are after: the n bounds, the value ranges, whether the input is sorted, whether
+   duplicates or negatives or empty input are possible, and the exact method signature. Those bounds
+   decide the approach and they belong in your tests. `two-sum-ii-input-array-is-sorted` is not
+   `two-sum`.
 2. **Check prior art.** If `legacy/blind75/solutions/` or `legacy/blind75/notes/` covers it, read it.
 3. **Write `solution.cpp`** in the exact format from `CLAUDE.md`: primary approach as `class Solution`
    with the real LeetCode signature, alternates as `SolutionX`, tests in a `main()` under
