@@ -88,8 +88,10 @@ def main():
     for c in comps:
         rows = sorted([m for m in probs if f"company:{c}" in m["lists"]],
                       key=lambda m: (-(m["companies"].get(c) or 0), ORDER[m["difficulty"]]))
-        summary.append((c, *write_view(f"companies/{c}", f"{c} (LeetCode, three months)", rows,
-                                       "Sorted by reported interview frequency, high to low.")))
+        note = os.path.join(ROOT, "lists", "company", f"{c}.note.md")
+        blurb = (open(note).read().strip() if os.path.exists(note)
+                 else "Sorted by reported interview frequency, high to low.")
+        summary.append((c, *write_view(f"companies/{c}", f"{c} (LeetCode, three months)", rows, blurb)))
 
     allrows = sorted(probs, key=lambda m: (ORDER[m["difficulty"]], m["id"] or 0))
     summary.append(("all", *write_view("all", "Every problem in the bank", allrows,
