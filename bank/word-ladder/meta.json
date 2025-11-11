@@ -21,8 +21,13 @@
   "Apple": 76.6,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "bfs-mutations",
+  "bidirectional-bfs"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
