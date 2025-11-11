@@ -1,4 +1,4 @@
-// concatenate-non-zero-digits-and-multiply-by-sum-i | LC 4135 | Easy
+// concatenate-non-zero-digits-and-multiply-by-sum-i | LC 3754 | Easy
 // https://leetcode.com/problems/concatenate-non-zero-digits-and-multiply-by-sum-i/
 // Approaches: 1) string scan  <- primary  2) pure arithmetic, no allocation
 // Drop every zero digit of n, keeping order, to get x. Return x * (sum of x's digits).
