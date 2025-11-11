@@ -1,5 +1,5 @@
 // 3sum-closest | LC 16 | Medium | https://leetcode.com/problems/3sum-closest/
-// Approaches: 1) sort + two pointers O(n^2)  <- primary
+// Approaches: 1) sort + two pointers O(n^2)  <- primary  2) brute force over every triple O(n^3)
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -27,6 +27,23 @@ public:
     }
 };
 
+// ===== Approach 2: every triple. Time O(n^3), Space O(1). n <= 500 makes this 2*10^7 and it passes,
+// but it is the baseline the two-pointer scan replaces: sorting turns the inner O(n^2) pair search
+// into one O(n) squeeze.
+class SolutionBrute {
+public:
+    int threeSumClosest(vector<int>& nums, int target) {
+        int n = nums.size(), best = nums[0] + nums[1] + nums[2];
+        for (int i = 0; i < n; ++i)
+            for (int j = i + 1; j < n; ++j)
+                for (int k = j + 1; k < n; ++k) {
+                    int s = nums[i] + nums[j] + nums[k];
+                    if (abs(s - target) < abs(best - target)) best = s;
+                }
+        return best;
+    }
+};
+
 #ifndef LEETCODE_SUBMIT
 int main() {
     { vector<int> a{-1,2,1,-4};  assert(Solution().threeSumClosest(a, 1) == 2); }      // sample
@@ -41,16 +58,10 @@ int main() {
             int n = 3 + rng() % 12, target = (int)(rng() % 41) - 20;
             vector<int> a(n);
             for (int& x : a) x = (int)(rng() % 41) - 20;
-            int want = INT_MAX, bestSum = 0;
-            for (int i = 0; i < n; ++i)
-                for (int j = i + 1; j < n; ++j)
-                    for (int k = j + 1; k < n; ++k) {
-                        int s = a[i] + a[j] + a[k];
-                        if (abs(s - target) < want) { want = abs(s - target); bestSum = s; }
-                    }
             vector<int> copy = a;
             int got = Solution().threeSumClosest(copy, target);
-            assert(abs(got - target) == abs(bestSum - target));   // ties are both acceptable
+            int want = SolutionBrute().threeSumClosest(a, target);
+            assert(abs(got - target) == abs(want - target));      // a tie can pick either sum
         }
         vector<int> big(500);                                 // values -1000, -996, ..., 996
         for (int i = 0; i < 500; ++i) big[i] = i * 4 - 1000;
