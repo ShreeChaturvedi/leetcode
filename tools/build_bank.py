@@ -74,6 +74,13 @@ def load_sources():
             if not slug:
                 continue
             e = touch(slug, q.get("title"), q.get("topics"))
+            # The scraped id comes from the live GraphQL API. scratch/lc_all.json is a snapshot and
+            # goes stale on recent problems, so the live value wins when the two disagree.
+            if q.get("id"):
+                try:
+                    e["live_id"] = int(q["id"])
+                except (TypeError, ValueError):
+                    pass
             e["companies"][comp] = q.get("frequency")
             e["lists"].add(f"company:{comp}")
     return acc
@@ -95,7 +102,7 @@ def main():
         prev = json.load(open(mp)) if os.path.exists(mp) else {}
         meta = {
             "slug": slug,
-            "id": (c or {}).get("id"),
+            "id": e.get("live_id") or (c or {}).get("id"),
             "title": (c or {}).get("title") or e["title"] or slug,
             "difficulty": (c or {}).get("difficulty", "Unknown"),
             "paid_only": (c or {}).get("paid_only", False),
