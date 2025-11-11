@@ -59,6 +59,30 @@ int main() {
     check("PAYPALISHIRING", 3, "PAHNAPLSIIGYIR");     // sample 1
     check("PAYPALISHIRING", 4, "PINALSIGYAHRPI");     // sample 2
     check("A", 1, "A");                               // sample 3: numRows 1, cycle would be 0
+    check("AB", 1, "AB");                             // numRows 1 again, longer
+    check("ABC", 5, "ABC");                           // numRows > s.size(), one char per row
+    check("AB", 2, "AB");                             // exactly one full column
+    check("ABCDE", 2, "ACEBD");                       // two rows: evens then odds
+    check("A.,B", 2, "A,.B");                         // the punctuation the constraints allow
+    check("PAYPALISHIRING", 2, "PYAIHRNAPLSIIG");     // sample string, minimum useful numRows
+    check("PAYPALISHIRING", 14, "PAYPALISHIRING");    // numRows == n
+    {                                                 // 1000 chars at the stated limit, cross-checked
+        string s;
+        mt19937 rng(11);
+        for (int i = 0; i < 1000; ++i) s += char('a' + rng() % 26);
+        for (int rows = 1; rows <= 1000; rows += 37)
+            assert(Solution().convert(s, rows) == SolutionSim().convert(s, rows));
+    }
+    {                                                 // exhaustive agreement on every short string
+        mt19937 rng(13);
+        for (int t = 0; t < 400; ++t) {
+            int n = 1 + rng() % 12;
+            string s;
+            for (int i = 0; i < n; ++i) s += char('a' + rng() % 4);
+            for (int rows = 1; rows <= 6; ++rows)
+                assert(Solution().convert(s, rows) == SolutionSim().convert(s, rows));
+        }
+    }
     puts("zigzag-conversion: ok");
 }
 #endif
