@@ -52,6 +52,35 @@ int main() {
     check("11", "1", "100");                          // sample 1
     check("1010", "1011", "10101");                   // sample 2
     check("0", "0", "0");                             // both zero, output is not empty
+    check("0", "1101", "1101");                       // one side is the identity
+    check("1", "111", "1000");                        // carry ripples the whole way and grows
+    check("1111", "1111", "11110");                   // every position carries
+    check("1", "1", "10");                            // shortest case that grows
+    check("110010", "10111", "1001001");              // ragged lengths, mixed carries
+    {                                                 // 10^4 ones plus 1, where the 64-bit parse dies
+        string a(10000, '1');
+        string want = "1" + string(10000, '0');
+        assert(Solution().addBinary(a, "1") == want);
+    }
+    {                                                 // both at the length limit
+        string a(10000, '1'), b(10000, '1');
+        string want = "1" + string(9999, '1') + "0";
+        assert(Solution().addBinary(a, b) == want);
+    }
+    {                                                 // matches std::bitset addition on random pairs
+        mt19937 rng(7);
+        for (int t = 0; t < 300; ++t) {
+            unsigned long long x = rng() % (1ULL << 20), y = rng() % (1ULL << 20);
+            auto bin = [](unsigned long long v) {
+                if (!v) return string("0");
+                string r;
+                for (; v; v >>= 1) r += char('0' + (v & 1ULL));
+                reverse(r.begin(), r.end());
+                return r;
+            };
+            assert(Solution().addBinary(bin(x), bin(y)) == bin(x + y));
+        }
+    }
     puts("add-binary: ok");
 }
 #endif
