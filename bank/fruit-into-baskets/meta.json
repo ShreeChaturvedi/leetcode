@@ -19,8 +19,13 @@
   "Amazon": 69.7,
   "Google": 42.7
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sliding window, <=2 distinct",
+  "brute force"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
