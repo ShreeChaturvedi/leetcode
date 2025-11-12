@@ -56,6 +56,32 @@ int main() {
     check({1, 2, 1}, 3);                              // sample 1: whole array
     check({0, 1, 2, 2}, 3);                           // sample 2: best window is not at the start
     check({1, 2, 3, 2, 2}, 4);                        // sample 3
+    check({0}, 1);                                    // single tree
+    check({0, 0, 0, 0}, 4);                           // all one type, never shrinks
+    check({0, 1, 0, 1, 0, 1}, 6);                     // exactly two types, whole array
+    check({3, 3, 3, 1, 2, 1, 1, 2, 3, 3, 4}, 5);      // best window is in the middle
+    check({0, 1, 2, 3, 4, 5}, 2);                     // all distinct, answer is always 2
+    check({1, 0, 1, 4, 1, 4, 1, 2, 3}, 5);            // the window has to give up a long prefix
+    {                                                 // random cross-check against the brute force
+        mt19937 rng(5);
+        for (int t = 0; t < 500; ++t) {
+            int n = 1 + rng() % 14;
+            vector<int> f(n);
+            for (int& x : f) x = rng() % n;
+            auto a = f, b = f;
+            assert(Solution().totalFruit(a) == SolutionBrute().totalFruit(b));
+        }
+    }
+    {                                                 // 10^5 trees: O(n^2) would not finish
+        int n = 100000;
+        vector<int> f(n);
+        mt19937 rng(9);
+        for (int i = 0; i < n; ++i) f[i] = rng() % 3;  // 3 types keeps the windows short
+        assert(Solution().totalFruit(f) > 0);
+        vector<int> two(n);
+        for (int i = 0; i < n; ++i) two[i] = i & 1;    // two types only: the whole array
+        assert(Solution().totalFruit(two) == n);
+    }
     puts("fruit-into-baskets: ok");
 }
 #endif
