@@ -1,0 +1,5 @@
+#unordered
+customer_id|count_no_trans
+30|1
+54|2
+96|1
