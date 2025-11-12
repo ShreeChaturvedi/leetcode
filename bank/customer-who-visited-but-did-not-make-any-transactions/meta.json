@@ -19,8 +19,12 @@
   "Google": 34.2,
   "Meta": 45
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "left join + is null anti-join"
+ ],
+ "langs": [
+  "sql"
+ ],
  "notes_status": "todo"
 }
