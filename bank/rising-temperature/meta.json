@@ -17,8 +17,12 @@
   "Google": 40.3,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "self join on a one-day date difference"
+ ],
+ "langs": [
+  "sql"
+ ],
  "notes_status": "todo"
 }
