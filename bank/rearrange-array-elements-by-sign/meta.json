@@ -21,8 +21,13 @@
   "Google": 30.3,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two write cursors",
+  "split and zip"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
