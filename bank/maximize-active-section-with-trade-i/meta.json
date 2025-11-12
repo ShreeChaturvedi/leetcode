@@ -20,8 +20,13 @@
   "Google": 30.3,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "run-length scan, O(1) space",
+  "explicit runs over t = 1+s+1"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
