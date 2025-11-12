@@ -51,6 +51,33 @@ int main() {
     check({{1, 4}, {3, 6}, {2, 8}}, 2);               // sample 1: [3,6] sits inside [2,8]
     check({{1, 4}, {2, 3}}, 1);                       // sample 2
     check({{1, 2}}, 1);                               // single interval survives itself
+    check({{1, 10}, {1, 4}, {1, 7}}, 1);              // equal starts: only the longest survives
+    check({{1, 4}, {2, 4}, {3, 4}}, 1);               // equal ends: only the earliest start survives
+    check({{1, 2}, {3, 4}, {5, 6}}, 3);               // disjoint, nothing is covered
+    check({{1, 4}, {2, 8}, {3, 6}, {0, 9}}, 1);       // one interval swallows everything
+    check({{0, 100000}, {1, 99999}}, 1);              // the stated value bounds
+    check({{1, 4}, {4, 5}}, 2);                       // touching endpoints, neither covers the other
+    {                                                 // random cross-check against the brute force
+        mt19937 rng(3);
+        for (int t = 0; t < 400; ++t) {
+            set<pair<int, int>> uniq;                 // "all the given intervals are unique"
+            int n = 1 + rng() % 9;
+            while ((int)uniq.size() < n) {
+                int l = rng() % 12, r = l + 1 + rng() % 12;
+                uniq.insert({l, r});
+            }
+            vector<vector<int>> iv;
+            for (auto& p : uniq) iv.push_back({p.first, p.second});
+            shuffle(iv.begin(), iv.end(), rng);       // input order must not matter
+            auto a = iv, b = iv;
+            assert(Solution().removeCoveredIntervals(a) == SolutionBrute().removeCoveredIntervals(b));
+        }
+    }
+    {                                                 // n at the stated limit, a nested chain
+        vector<vector<int>> iv;
+        for (int i = 0; i < 1000; ++i) iv.push_back({i, 100000 - i});
+        assert(Solution().removeCoveredIntervals(iv) == 1);
+    }
     puts("remove-covered-intervals: ok");
 }
 #endif
