@@ -19,8 +19,13 @@
   "Amazon": 39.5,
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "digital root",
+  "digit-sum simulation"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
