@@ -99,7 +99,7 @@ int main() {
     }
     {   // n at the stated limit, citations at the stated limit
         vector<int> a(5000, 1000);
-        assert(Solution().hIndex(a) == 5000);      // h is capped by n
+        assert(Solution().hIndex(a) == 1000);      // capped by the citation count here, not by n
         vector<int> b(5000);
         for (int i = 0; i < 5000; ++i) b[i] = i;   // 0..4999 -> h = 2500
         assert(Solution().hIndex(b) == 2500);
