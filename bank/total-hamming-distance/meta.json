@@ -17,8 +17,13 @@
  "companies": {
   "Apple": 84.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "per-bit column counting",
+  "all pairs popcount"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
