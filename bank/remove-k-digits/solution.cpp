@@ -65,6 +65,35 @@ int main() {
     check("1432219", 3, "1219");                      // sample 1
     check("10200", 1, "200");                         // sample 2: leading zero appears after removal
     check("10", 2, "0");                              // sample 3: nothing left, answer is "0"
+    check("112", 1, "11");                            // already non-decreasing: trim from the back
+    check("112", 2, "1");                             // same, two off the back
+    check("9", 1, "0");                               // k == n on a single digit
+    check("100", 1, "0");                             // "00" strips down to a single zero
+    check("10001", 4, "0");                           // all that survives is a zero
+    check("1234567890", 9, "0");                      // the trailing zero is the smallest digit
+    check("54321", 2, "321");                         // strictly decreasing: drop from the front
+    check("123456", 3, "123");                        // strictly increasing: drop from the back
+    check("222222", 3, "222");                        // all equal, nothing ever pops
+    {                                                 // random cross-check against the window greedy
+        mt19937 rng(17);
+        for (int t = 0; t < 800; ++t) {
+            int n = 1 + rng() % 8;
+            string num;
+            num += char('1' + rng() % 3);             // no leading zero, per the constraints
+            for (int i = 1; i < n; ++i) num += char('0' + rng() % 4);
+            int k = 1 + rng() % n;
+            assert(Solution().removeKdigits(num, k) == SolutionGreedy().removeKdigits(num, k));
+        }
+    }
+    {                                                 // 10^5 digits: the O(n*k) greedy would not finish
+        string num(100000, '9');
+        num[99999] = '1';
+        assert(Solution().removeKdigits(num, 99999) == "1");
+        string desc;
+        mt19937 rng(19);
+        for (int i = 0; i < 100000; ++i) desc += char('0' + rng() % 10);
+        assert((int)Solution().removeKdigits(desc, 50000).size() <= 50000);
+    }
     puts("remove-k-digits: ok");
 }
 #endif
