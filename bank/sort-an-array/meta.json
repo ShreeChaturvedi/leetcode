@@ -24,8 +24,14 @@
   "Google": 44.9,
   "Meta": 45
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "merge sort",
+  "randomized 3-way quicksort",
+  "counting sort"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
