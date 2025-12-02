@@ -51,6 +51,31 @@ int main() {
     check({1, 2, 1}, {2, -1, 2});                     // sample 1: the last 1 wraps around
     check({1, 2, 3, 4, 3}, {2, 3, 4, -1, 4});         // sample 2
     check({5}, {-1});                                 // single element, nothing to wrap to
+    check({2, 2, 2}, {-1, -1, -1});                   // "greater" is strict, equals do not count
+    check({5, 4, 3, 2, 1}, {-1, 5, 5, 5, 5});         // decreasing: everyone wraps to the head
+    check({1, 2, 3, 4, 5}, {2, 3, 4, 5, -1});         // increasing: only the max has no answer
+    check({100, 1, 11, 1, 120, 111, 123, 1, -1, -100},
+          {120, 11, 120, 120, 123, 123, -1, 100, 100, 100});  // wrap-around for the tail
+    check({-1000000000, 1000000000}, {1000000000, -1});       // the stated value bounds
+    check({3, 8, 4, 1, 2}, {8, -1, 8, 2, 3});         // wrap for the last two
+    {                                                 // random cross-check against the brute force
+        mt19937 rng(23);
+        for (int t = 0; t < 500; ++t) {
+            int n = 1 + rng() % 10;
+            vector<int> v(n);
+            for (int& x : v) x = (int)(rng() % 7) - 3;   // small range forces plenty of ties
+            auto a = v, b = v;
+            assert(Solution().nextGreaterElements(a) == SolutionBrute().nextGreaterElements(b));
+        }
+    }
+    {                                                 // n at the stated limit, strictly decreasing:
+        int n = 10000;                                // worst case for the stack, O(n^2) for the brute
+        vector<int> v(n);
+        for (int i = 0; i < n; ++i) v[i] = n - i;
+        auto res = Solution().nextGreaterElements(v);
+        assert(res[0] == -1);
+        for (int i = 1; i < n; ++i) assert(res[i] == n);
+    }
     puts("next-greater-element-ii: ok");
 }
 #endif
