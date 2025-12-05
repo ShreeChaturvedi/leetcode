@@ -14,14 +14,21 @@
  "pattern": null,
  "lists": [
   "company:Amazon",
-  "company:Apple"
+  "company:Apple",
+  "company:SpaceX"
  ],
  "companies": {
   "Amazon": 21.8,
-  "Apple": 76.6
+  "Apple": 76.6,
+  "SpaceX": 0
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "per-key sorted vector + binary search",
+  "per-key ordered map"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
