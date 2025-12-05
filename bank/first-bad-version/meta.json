@@ -18,8 +18,12 @@
   "Amazon": 29.4,
   "Google": 34.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "binary search on the bad/good boundary"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
