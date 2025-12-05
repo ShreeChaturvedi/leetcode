@@ -23,8 +23,13 @@
   "Google": 25.2,
   "Meta": 45
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "recursive midpoint split",
+  "explicit stack"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
