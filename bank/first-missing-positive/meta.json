@@ -18,8 +18,14 @@
   "Amazon": 49,
   "Google": 44.9
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "cyclic swap index-as-hash",
+  "sign marking",
+  "hash set oracle"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
