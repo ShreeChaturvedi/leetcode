@@ -19,8 +19,13 @@
   "Google": 18.5,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "self-join on consecutive ids",
+  "LAG/LEAD window functions"
+ ],
+ "langs": [
+  "sql"
+ ],
  "notes_status": "todo"
 }
