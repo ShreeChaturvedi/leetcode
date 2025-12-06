@@ -19,8 +19,14 @@
   "Amazon": 51.4,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "post-order dfs",
+  "parent map + ancestor set",
+  "root-to-node paths"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
