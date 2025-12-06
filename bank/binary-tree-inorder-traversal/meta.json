@@ -20,8 +20,14 @@
   "Amazon": 43.2,
   "Google": 40.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "explicit stack",
+  "recursion",
+  "Morris threading"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
