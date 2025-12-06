@@ -21,8 +21,14 @@
   "Google": 37.5,
   "Microsoft": 35.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "bottom-up suffix DP",
+  "top-down memo",
+  "plain recursion"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
