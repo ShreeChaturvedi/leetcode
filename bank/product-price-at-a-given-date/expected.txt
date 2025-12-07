@@ -1,0 +1,8 @@
+#unordered
+product_id|price
+1|35
+2|50
+3|10
+4|40
+5|10
+6|7
