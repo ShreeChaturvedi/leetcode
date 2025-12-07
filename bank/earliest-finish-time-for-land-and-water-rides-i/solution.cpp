@@ -60,7 +60,7 @@ int main() {
     check({1}, {1000}, {1}, {1000}, 2001);     // max durations, back to back
     check({1000}, {1}, {1000}, {1}, 1002);     // both open late, the second waits on nothing
     check({1, 1, 1}, {5, 5, 5}, {100}, {1}, 101);   // duplicate land rides, water gate dominates
-    check({10}, {1}, {1, 2, 3}, {1, 1, 1}, 12);     // pick the cheapest water ride after land
+    check({10}, {1}, {1, 2, 3}, {1, 1, 1}, 11);     // water first fills the wait for the late land ride
 
     mt19937 rng(5);                            // greedy must match brute across random inputs
     for (int t = 0; t < 5000; ++t) {
