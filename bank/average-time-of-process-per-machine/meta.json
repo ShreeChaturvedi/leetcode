@@ -17,8 +17,13 @@
   "Amazon": 29.4,
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "self-join",
+  "signed-sum-no-join"
+ ],
+ "langs": [
+  "sql"
+ ],
  "notes_status": "todo"
 }
