@@ -18,8 +18,13 @@
   "Amazon": 39.5,
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "write cursor, look back two",
+  "explicit run counter"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
