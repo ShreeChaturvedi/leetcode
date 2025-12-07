@@ -20,8 +20,14 @@
   "Amazon": 29.4,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "dfs backtracking",
+  "dfs copying the path",
+  "iterative dfs"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
