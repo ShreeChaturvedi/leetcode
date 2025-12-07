@@ -119,7 +119,9 @@ def main():
         for k in OWNED:
             if k in prev:
                 meta[k] = prev[k]
-        json.dump(meta, open(mp, "w"), indent=1)
+        with open(mp, "w") as f:
+            json.dump(meta, f, indent=1)
+            f.write("\n")   # agents edit these by hand; a trailing newline keeps diffs clean
         roster.append({k: meta[k] for k in
                        ("slug", "id", "title", "difficulty", "lists", "status", "notes_status")})
 
