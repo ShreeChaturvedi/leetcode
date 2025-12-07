@@ -16,8 +16,13 @@
  "companies": {
   "Apple": 76.6
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "greedy last-occurrence table",
+  "brute force all swaps"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
