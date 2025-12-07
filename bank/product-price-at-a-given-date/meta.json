@@ -17,8 +17,12 @@
   "Amazon": 29.4,
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "row_number + left join for the default price"
+ ],
+ "langs": [
+  "sql"
+ ],
  "notes_status": "todo"
 }
