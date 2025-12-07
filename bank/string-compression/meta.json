@@ -18,8 +18,13 @@
   "Amazon": 46.3,
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "in-place two pointers",
+  "two pointers with to_string"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
