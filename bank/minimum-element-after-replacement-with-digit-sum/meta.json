@@ -18,8 +18,13 @@
   "Google": 25.2,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
- "notes_status": "todo"
+ "status": "done",
+ "approaches": [
+  "one pass, arithmetic digit sum"
+ ],
+ "langs": [
+  "cpp"
+ ],
+ "notes_status": "todo",
+ "review": "recovered after the solving agent was killed by a session limit; verified passing, approaches read from the file"
 }
