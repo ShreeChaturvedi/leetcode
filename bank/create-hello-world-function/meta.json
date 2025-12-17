@@ -15,8 +15,13 @@
   "Google": 46.8,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
- "notes_status": "todo"
+ "status": "done",
+ "approaches": [
+  "capture the value in the closure instead of inlining the literal"
+ ],
+ "langs": [
+  "js"
+ ],
+ "notes_status": "todo",
+ "review": "recovered after the solving agent was killed by a session limit; verified passing, approaches read from the file"
 }
