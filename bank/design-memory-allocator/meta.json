@@ -18,8 +18,13 @@
  "companies": {
   "Apple": 65.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "flat owner array scan",
+  "sorted interval map"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
