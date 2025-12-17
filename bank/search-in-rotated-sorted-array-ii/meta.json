@@ -18,8 +18,12 @@
   "Amazon": 29.4,
   "Google": 40.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "cpp"
+ ],
+ "langs": [
+  "binary search + ambiguity shrink|LC 33 binary search (broken by duplicates)"
+ ],
  "notes_status": "todo"
 }
