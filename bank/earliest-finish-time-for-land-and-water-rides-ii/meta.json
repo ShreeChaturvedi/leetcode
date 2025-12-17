@@ -21,8 +21,14 @@
   "Amazon": 39.5,
   "Google": 34.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "earliest first finish, O(n+m)",
+  "prefix/suffix minima + binary search",
+  "all pairs"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
