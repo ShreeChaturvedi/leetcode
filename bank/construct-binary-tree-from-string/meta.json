@@ -1,0 +1,31 @@
+{
+ "slug": "construct-binary-tree-from-string",
+ "id": 536,
+ "title": "Construct Binary Tree from String",
+ "difficulty": "Medium",
+ "paid_only": true,
+ "url": "https://leetcode.com/problems/construct-binary-tree-from-string/",
+ "topics": [
+  "String",
+  "Stack",
+  "Tree",
+  "Depth-First Search",
+  "Binary Tree"
+ ],
+ "pattern": null,
+ "lists": [
+  "company:SpaceX"
+ ],
+ "companies": {
+  "SpaceX": 0
+ },
+ "status": "done",
+ "approaches": [
+  "explicit stack one pass",
+  "recursive descent"
+ ],
+ "langs": [
+  "cpp"
+ ],
+ "notes_status": "todo"
+}
