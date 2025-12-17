@@ -20,8 +20,13 @@
   "Amazon": 43.2,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "hash map + child set",
+  "index arrays"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
