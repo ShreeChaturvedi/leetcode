@@ -13,8 +13,14 @@
  "companies": {
   "Netflix": 100
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
- "notes_status": "todo"
+ "status": "done",
+ "approaches": [
+  "map + settimeout",
+  "store deadlines, expire lazily"
+ ],
+ "langs": [
+  "js"
+ ],
+ "notes_status": "todo",
+ "review": "recovered after the solving agent was killed by a session limit; verified passing, approaches read from the file"
 }
