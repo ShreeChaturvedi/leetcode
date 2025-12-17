@@ -11,13 +11,20 @@
  ],
  "pattern": null,
  "lists": [
-  "company:Google"
+  "company:Google",
+  "company:SpaceX"
  ],
  "companies": {
-  "Google": 30.3
+  "Google": 30.3,
+  "SpaceX": 0
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "in-place reverse-all then reverse-each-word",
+  "stringstream tokenize and join"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
