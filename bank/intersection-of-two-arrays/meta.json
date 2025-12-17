@@ -17,13 +17,15 @@
   "company:Amazon",
   "company:Google",
   "company:Meta",
-  "company:Microsoft"
+  "company:Microsoft",
+  "company:SpaceX"
  ],
  "companies": {
   "Amazon": 39.5,
   "Google": 37.5,
   "Meta": 36,
-  "Microsoft": 35.4
+  "Microsoft": 35.4,
+  "SpaceX": 0
  },
  "status": "done",
  "approaches": [
