@@ -124,13 +124,25 @@ int main() {
                 assert(Solution().pathSum(nodes[0], t) == SolutionBrute().pathSum(nodes[0], t));
         }
     }
-    {   // the overflow case: a 1000-node chain of 1e9 values. Prefix sums reach 1e12, which is why
-        // the running sum is long long. Target 1e9 is out of the stated range, so use the real
-        // in-range target 0 and add one node that makes a genuine match.
+    {   // the overflow case that actually discriminates. A chain whose running sum lands on exactly
+        // 2^32: 4 * 1e9 + 294967296 = 4294967296. In long long that prefix is 4294967296 and matches
+        // nothing, so the answer is 0. In a 32-bit int it wraps to exactly 0, collides with the
+        // seeded empty prefix, and the buggy version reports 1. Every value is inside the stated
+        // [-1e9, 1e9] and the target is inside [-1000, 1000], so this is a real judge input.
+        const int chain[] = {1000000000, 1000000000, 1000000000, 1000000000, 294967296};
+        TreeNode* wrap = new TreeNode(chain[0]);
+        TreeNode* w = wrap;
+        for (int i = 1; i < 5; ++i) { w->left = new TreeNode(chain[i]); w = w->left; }
+        assert(Solution().pathSum(wrap, 0) == 0);
+        assert(SolutionBrute().pathSum(wrap, 0) == 0);
+    }
+    {   // depth: a 1000-node chain of 1e9 values, prefix sums up to 1e12. Note that this one alone
+        // does NOT catch a 32-bit prefix sum (1e9 has order 2^23 mod 2^32, so no two of the first
+        // 1000 prefixes collide) which is why the wrapping case above exists.
         TreeNode* root = new TreeNode(1000000000);
         TreeNode* cur = root;
         for (int i = 1; i < 1000; ++i) { cur->left = new TreeNode(1000000000); cur = cur->left; }
-        assert(Solution().pathSum(root, 0) == 0);          // nothing sums to 0; an int prefix would wrap and lie
+        assert(Solution().pathSum(root, 0) == 0);
         TreeNode* alt = new TreeNode(1000000000);
         alt->left = new TreeNode(-1000000000);
         alt->left->left = new TreeNode(1000);
