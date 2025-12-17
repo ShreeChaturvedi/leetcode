@@ -19,8 +19,14 @@
   "Google": 25.2,
   "Microsoft": 35.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "counting sort",
+  "sort descending",
+  "binary search the answer"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
