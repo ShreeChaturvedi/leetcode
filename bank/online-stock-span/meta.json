@@ -20,8 +20,13 @@
   "Google": 18.5,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "monotonic stack of (price, span)",
+  "monotonic stack of indices"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
