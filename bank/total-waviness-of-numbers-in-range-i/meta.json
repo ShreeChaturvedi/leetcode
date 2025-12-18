@@ -19,8 +19,13 @@
   "Amazon": 39.5,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "digit count of peaks and valleys",
+  "digit dp"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
