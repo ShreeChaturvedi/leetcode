@@ -21,8 +21,13 @@
   "Amazon": 29.4,
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "prefix sums + binary search",
+  "prefix sums + linear scan"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
