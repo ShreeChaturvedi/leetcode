@@ -21,8 +21,14 @@
   "Amazon": 29.4,
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "dfs flood fill",
+  "bfs",
+  "union-find"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
