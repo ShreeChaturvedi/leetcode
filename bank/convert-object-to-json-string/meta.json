@@ -13,8 +13,13 @@
  "companies": {
   "Apple": 65.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "recursive type dispatch",
+  "explicit stack, no recursion"
+ ],
+ "langs": [
+  "js"
+ ],
  "notes_status": "todo"
 }
