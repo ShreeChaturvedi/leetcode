@@ -19,8 +19,13 @@
   "Amazon": 29.4,
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "prefix sum hash map",
+  "start from every node"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
