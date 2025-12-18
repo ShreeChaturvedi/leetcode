@@ -24,8 +24,13 @@
   "Amazon": 35.1,
   "Google": 34.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "divisor-count sieve + inclusion-exclusion + prefix binary search",
+  "brute force all pairs"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
