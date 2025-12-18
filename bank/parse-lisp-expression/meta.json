@@ -18,8 +18,13 @@
  "companies": {
   "Apple": 65.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "recursive descent over a cursor with scope frames",
+  "token split by paren balance with copied env"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
