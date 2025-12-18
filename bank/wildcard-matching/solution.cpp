@@ -123,6 +123,24 @@ int main() {
             assert(SolutionGreedy().isMatch(s, p) == want);
         }
     }
+    {   // the alphabet the problem is actually about: s over {a,b}, p over {a,b,?,*} drawn uniformly,
+        // so roughly a quarter of the pattern is stars. Two letters means collisions are constant
+        // and the greedy version really has to backtrack; a 3-letter alphabet mostly fails early and
+        // never exercises the rewind. Every case is checked against the exponential reference.
+        mt19937 rng(4444);
+        int matched = 0;
+        for (int trial = 0; trial < 6000; ++trial) {
+            int n = rng() % 11, m = rng() % 11;
+            string s, p;
+            for (int i = 0; i < n; ++i) s += "ab"[rng() % 2];
+            for (int j = 0; j < m; ++j) p += "ab?*"[rng() % 4];
+            bool want = SolutionBrute().isMatch(s, p);
+            assert(Solution().isMatch(s, p) == want);
+            assert(SolutionGreedy().isMatch(s, p) == want);
+            matched += want;
+        }
+        assert(matched > 500);      // the generator must produce real matches, not just rejections
+    }
     {   // both strings at the stated limit of 2000
         string s(2000, 'a'), p;
         for (int i = 0; i < 1000; ++i) p += "*a";              // 1000 stars, 1000 literals
