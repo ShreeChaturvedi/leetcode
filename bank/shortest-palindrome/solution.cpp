@@ -127,8 +127,17 @@ int main() {
     }
     {
         string s;
-        for (int i = 0; i < 25000; ++i) s += "ab";            // palindromic prefix is just "a"
-        string want = string(s.rbegin(), s.rend() - 1) + s;
+        for (int i = 0; i < 25000; ++i) s += "ab";            // (ab)^25000
+        // The longest palindromic prefix here is the odd-length one, s[0..49998] = "abab...aba",
+        // not "a": dropping the final 'b' leaves a palindrome. Only one character is added.
+        string want = "b" + s;
+        assert(Solution().shortestPalindrome(s) == want);
+        assert(SolutionHash().shortestPalindrome(s) == want);
+        assert(isPal(want));
+    }
+    {
+        string s = "a" + string(49999, 'b');                  // every prefix of length >= 2 is 'a'..'b'
+        string want = string(49999, 'b') + s;                 // so k = 1 and the whole tail mirrors
         assert(Solution().shortestPalindrome(s) == want);
         assert(SolutionHash().shortestPalindrome(s) == want);
         assert(isPal(want));
