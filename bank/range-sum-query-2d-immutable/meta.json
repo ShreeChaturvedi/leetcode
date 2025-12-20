@@ -20,8 +20,13 @@
   "Amazon": 21.8,
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "2d prefix sums",
+  "row prefix sums"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
