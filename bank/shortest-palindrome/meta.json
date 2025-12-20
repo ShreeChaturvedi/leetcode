@@ -20,8 +20,14 @@
   "Google": 18.5,
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "KMP border of s+sep+rev(s)",
+  "double rolling hash",
+  "brute longest palindromic prefix"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
