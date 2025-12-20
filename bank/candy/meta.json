@@ -18,8 +18,14 @@
   "Amazon": 21.8,
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two sweeps, pointwise max",
+  "one pass over slopes, O(1) space",
+  "relax until stable"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
