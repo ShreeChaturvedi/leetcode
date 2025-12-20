@@ -19,8 +19,13 @@
   "Amazon": 21.8,
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sort + clamp to prev+1",
+  "counting sort clamped at n"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
