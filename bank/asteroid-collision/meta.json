@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 51.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "stack",
+  "repeated-pass simulation"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
