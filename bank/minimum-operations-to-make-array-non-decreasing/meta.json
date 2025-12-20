@@ -16,8 +16,13 @@
  "companies": {
   "Amazon": 51.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sum of drops",
+  "constructive suffix add"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
