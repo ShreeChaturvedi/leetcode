@@ -19,8 +19,13 @@
   "Amazon": 29.4,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two stacks lazy transfer",
+  "costly push"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
