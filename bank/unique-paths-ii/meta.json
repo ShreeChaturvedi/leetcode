@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 39.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "rolling 1d dp",
+  "2d dp"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
