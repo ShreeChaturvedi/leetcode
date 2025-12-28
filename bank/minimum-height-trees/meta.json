@@ -20,8 +20,14 @@
   "Amazon": 21.8,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "leaf peeling (topological)",
+  "diameter midpoint",
+  "bfs from every root"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
