@@ -17,8 +17,12 @@
   "Amazon": 21.8,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "cte + union all top-1 per half"
+ ],
+ "langs": [
+  "sql"
+ ],
  "notes_status": "todo"
 }
