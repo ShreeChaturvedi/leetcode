@@ -18,8 +18,13 @@
  "companies": {
   "Amazon": 46.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "counting sort greedy",
+  "sort greedy"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

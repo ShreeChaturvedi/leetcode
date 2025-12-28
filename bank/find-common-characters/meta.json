@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 43.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "elementwise min of letter counts",
+  "multiset intersection"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

@@ -18,8 +18,14 @@
  "companies": {
   "Microsoft": 44.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "day sweep + min-heap on end day",
+  "sort by end + DSU next free day",
+  "bipartite matching (reference)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

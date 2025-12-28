@@ -17,8 +17,13 @@
  "companies": {
   "Meta": 45
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "dfs carrying the prefix",
+  "iterative stack"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
