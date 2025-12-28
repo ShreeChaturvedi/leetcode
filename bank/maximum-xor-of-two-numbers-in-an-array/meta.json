@@ -18,8 +18,14 @@
  "companies": {
   "Google": 42.7
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "binary trie",
+  "greedy prefix set",
+  "pairwise brute force"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
