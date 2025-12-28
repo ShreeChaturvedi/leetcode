@@ -18,8 +18,13 @@
  "companies": {
   "Amazon": 43.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "post-order {rob,skip} pair DFS",
+  "memoized grandchildren recurrence"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
