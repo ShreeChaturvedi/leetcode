@@ -18,8 +18,14 @@
   "Amazon": 21.8,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "digit scan per number",
+  "table dp over [0,n]",
+  "digit dp"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
