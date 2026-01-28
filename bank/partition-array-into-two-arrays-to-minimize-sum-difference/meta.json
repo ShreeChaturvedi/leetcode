@@ -22,8 +22,13 @@
  "companies": {
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "meet in the middle",
+  "full enumeration"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
