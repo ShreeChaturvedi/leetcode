@@ -16,8 +16,13 @@
  "companies": {
   "Meta": 36
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two running maxima",
+  "seen table"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
