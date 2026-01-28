@@ -1,0 +1,17 @@
+#unordered
+Department|Employee|Salary
+IT|Max|90000
+IT|Joe|85000
+IT|Randy|85000
+IT|Will|70000
+Sales|Henry|80000
+Sales|Sam|60000
+Eng|Ann|100000
+Eng|Bob|100000
+Eng|Cid|100000
+Eng|Dee|90000
+Eng|Eve|80000
+Ops|Gus|50000
+Ops|Hal|40000
+Ops|Ivy|30000
+Ops|Jan|30000
