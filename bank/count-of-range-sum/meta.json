@@ -23,8 +23,14 @@
   "Amazon": 21.8,
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "merge sort on prefix sums",
+  "bit over compressed prefix sums",
+  "o(n^2) brute"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
