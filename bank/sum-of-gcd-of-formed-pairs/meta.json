@@ -20,8 +20,13 @@
  "companies": {
   "Amazon": 39.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "prefix max + sort + two pointers",
+  "counting sort variant"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
