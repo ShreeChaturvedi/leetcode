@@ -16,8 +16,13 @@
  "companies": {
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "closed form n",
+  "direct sums with gcd"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
