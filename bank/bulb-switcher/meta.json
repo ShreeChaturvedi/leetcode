@@ -16,8 +16,14 @@
  "companies": {
   "Amazon": 35.1
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "integer sqrt (divisor parity)",
+  "divisor count by trial division",
+  "simulate n rounds"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
