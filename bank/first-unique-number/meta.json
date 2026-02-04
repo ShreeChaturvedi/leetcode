@@ -19,8 +19,14 @@
  "companies": {
   "Amazon": 35.1
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "linked list of uniques + iterator map",
+  "counts + lazy queue",
+  "rescan on every query"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
