@@ -17,8 +17,13 @@
  "companies": {
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "one queue rotate on push",
+  "two queues pop-heavy"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
