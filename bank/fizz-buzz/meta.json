@@ -17,8 +17,13 @@
  "companies": {
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "modulo per index",
+  "running counters no division"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
