@@ -19,8 +19,14 @@
  "companies": {
   "Microsoft": 35.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "monotonic deque sliding-window max DP",
+  "lazy-deletion max-heap DP",
+  "O(n*k) recurrence"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
