@@ -64,10 +64,11 @@ int main() {
         vector<int> d{7};
         assert(Solution().distanceBetweenBusStops(d, 0, 0) == 0);
     }
-    {  // zero-length edges are allowed (0 <= distance[i]); the two arcs can tie
+    {  // zero-length edges are allowed (0 <= distance[i]), so the answer can be 0 for start != dest
         vector<int> d{0, 0, 5, 5};
-        assert(Solution().distanceBetweenBusStops(d, 0, 2) == 5);
-        vector<int> e{3, 3};
+        assert(Solution().distanceBetweenBusStops(d, 0, 2) == 0);
+        assert(SolutionWalk().distanceBetweenBusStops(d, 0, 2) == 0);
+        vector<int> e{3, 3};  // the two arcs tie
         assert(Solution().distanceBetweenBusStops(e, 0, 1) == 3);
     }
     {  // n at the stated limit with the max edge weight: total 1e8 overflows nothing in int
