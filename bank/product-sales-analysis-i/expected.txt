@@ -1,0 +1,8 @@
+#unordered
+product_name|year|price
+Nokia|2008|5000
+Nokia|2009|5000
+Nokia|2010|5000
+Nokia|2010|5000
+Apple|2011|9000
+Apple|2012|9500
