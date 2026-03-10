@@ -16,8 +16,13 @@
  "companies": {
   "Amazon": 35.1
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "in-place base-n encoding",
+  "direct nums[nums[i]]"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
