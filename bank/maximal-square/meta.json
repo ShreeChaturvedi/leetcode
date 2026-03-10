@@ -17,8 +17,14 @@
  "companies": {
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "rolling-row DP",
+  "2D table DP",
+  "prefix-sum brute"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
