@@ -16,8 +16,13 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "running balance counter",
+  "explicit stack"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
