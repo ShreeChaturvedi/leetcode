@@ -20,8 +20,14 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "upper-bound one pass",
+  "monotonic stack",
+  "split at first larger"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
