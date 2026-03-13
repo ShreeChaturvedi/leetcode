@@ -20,8 +20,14 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "binary search on window start",
+  "two pointers",
+  "wrong tie-break counterexample"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
