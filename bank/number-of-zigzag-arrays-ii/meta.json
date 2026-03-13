@@ -16,8 +16,14 @@
  "companies": {
   "Google": 30.3
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "symmetry-folded matrix power",
+  "full 2m x 2m matrix power",
+  "O(n*m) prefix-sum DP"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
