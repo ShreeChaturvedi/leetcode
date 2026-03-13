@@ -15,8 +15,12 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "inner join driven by Sales"
+ ],
+ "langs": [
+  "sql"
+ ],
  "notes_status": "todo"
 }
