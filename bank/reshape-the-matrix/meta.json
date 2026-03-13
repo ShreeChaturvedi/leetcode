@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "flat index divmod",
+  "rolling row/col cursor"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
