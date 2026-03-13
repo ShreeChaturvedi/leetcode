@@ -16,8 +16,14 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "L/R run tables + replaced index",
+  "O(n^3) brute",
+  "no-parity counterexample"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
