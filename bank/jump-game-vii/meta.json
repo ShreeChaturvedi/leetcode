@@ -18,8 +18,15 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sliding window over sources",
+  "BFS with monotone frontier",
+  "O(n^2) DP",
+  "furthest-greedy counterexample"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
