@@ -16,8 +16,12 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "AND of misplaced values"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
