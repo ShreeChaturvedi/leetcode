@@ -18,8 +18,13 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "union-find component count",
+  "iterative DFS"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
