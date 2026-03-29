@@ -22,8 +22,15 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "size-k heap",
+  "count + full sort",
+  "heapq nsmallest (py)"
+ ],
+ "langs": [
+  "cpp",
+  "py"
+ ],
  "notes_status": "todo"
 }

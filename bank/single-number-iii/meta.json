@@ -16,8 +16,13 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "xor + lowest set bit partition",
+  "hash map counts"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

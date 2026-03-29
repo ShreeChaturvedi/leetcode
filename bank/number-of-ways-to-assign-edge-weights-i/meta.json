@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "bfs depth + fast power 2^(d-1)",
+  "binomial sum"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

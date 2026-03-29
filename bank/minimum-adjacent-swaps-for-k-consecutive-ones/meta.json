@@ -18,8 +18,14 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "median window on p-i with prefix sums",
+  "median window O(n*k)",
+  "BFS over arrangements"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

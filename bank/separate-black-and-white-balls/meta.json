@@ -17,8 +17,14 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "one-pass inversion count",
+  "displacement sum",
+  "brute pair count"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "per-cuboid dimension sort + 3-key LIS",
+  "exhaustive orientation search"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
