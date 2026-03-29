@@ -13,8 +13,13 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "Array.prototype assignment",
+  "Object.defineProperty non-enumerable"
+ ],
+ "langs": [
+  "js"
+ ],
  "notes_status": "todo"
 }
