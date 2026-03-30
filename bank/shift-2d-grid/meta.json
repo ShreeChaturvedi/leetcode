@@ -17,8 +17,14 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "flat index mod m*n",
+  "simulate k shifts",
+  "triple reverse in place"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
