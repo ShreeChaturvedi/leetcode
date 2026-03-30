@@ -16,8 +16,13 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "slow/fast with prev",
+  "count then walk"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
