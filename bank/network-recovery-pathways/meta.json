@@ -21,8 +21,14 @@
  "companies": {
   "Amazon": 29.4
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "binary search on answer + DAG topo shortest path",
+  "binary search + dijkstra",
+  "brute-force path enumeration"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
