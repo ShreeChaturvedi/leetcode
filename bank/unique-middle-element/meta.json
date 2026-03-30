@@ -13,8 +13,13 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "count occurrences",
+  "frequency table"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
