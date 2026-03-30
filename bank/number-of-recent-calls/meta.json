@@ -17,8 +17,14 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "queue",
+  "vector + left pointer",
+  "binary search"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
