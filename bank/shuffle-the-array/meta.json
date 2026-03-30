@@ -15,8 +15,13 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two cursors into output",
+  "in-place bit packing"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
