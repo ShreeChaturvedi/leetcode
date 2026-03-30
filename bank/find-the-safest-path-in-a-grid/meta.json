@@ -20,8 +20,13 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "multi-source BFS + max-heap bottleneck search",
+  "multi-source BFS + binary search"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
