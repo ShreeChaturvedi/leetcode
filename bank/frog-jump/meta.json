@@ -16,8 +16,14 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "forward DP on (stone, last jump) with a bitset per stone",
+  "top-down memo on the same state",
+  "WRONG: keep only the largest arriving jump"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
