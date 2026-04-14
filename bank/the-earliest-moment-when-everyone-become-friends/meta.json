@@ -17,8 +17,14 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sort by timestamp + union-find",
+  "binary search the cutoff time",
+  "WRONG: union-find without sorting"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
