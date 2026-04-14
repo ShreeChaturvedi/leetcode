@@ -17,8 +17,13 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two-label BFS",
+  "parity BFS"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

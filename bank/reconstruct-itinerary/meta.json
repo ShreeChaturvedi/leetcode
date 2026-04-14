@@ -21,8 +21,13 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "Hierholzer Eulerian path",
+  "lexicographic DFS with backtracking"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

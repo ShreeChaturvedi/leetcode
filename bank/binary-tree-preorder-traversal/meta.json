@@ -18,8 +18,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "explicit stack",
+  "recursion",
+  "Morris threading"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

@@ -18,8 +18,13 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "layered BFS parent DAG",
+  "reverse BFS + gradient DFS"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
