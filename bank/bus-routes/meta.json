@@ -17,8 +17,14 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "BFS over routes via stop->routes index",
+  "BFS over the bipartite stop/route graph",
+  "WRONG: no source == target guard"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
