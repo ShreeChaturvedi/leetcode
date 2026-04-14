@@ -16,8 +16,14 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "prefix/suffix run lengths + fix the replaced index",
+  "O(n^2) window brute force",
+  "WRONG: interior indices only"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
