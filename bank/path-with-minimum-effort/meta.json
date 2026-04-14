@@ -21,8 +21,14 @@
  "companies": {
   "Google": 25.2
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "Dijkstra on the minimax metric",
+  "binary search the effort + BFS",
+  "Kruskal / union-find on sorted edges"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
