@@ -19,8 +19,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "count map",
+  "sort + two pointers",
+  "streaming"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
