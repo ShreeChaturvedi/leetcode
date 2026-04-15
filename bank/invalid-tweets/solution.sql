@@ -1,0 +1,31 @@
+-- invalid-tweets | LC 1683 | Easy | https://leetcode.com/problems/invalid-tweets/
+-- Dialect: MySQL on LeetCode. Written to run unchanged under SQLite too (see the note on
+-- CHAR_LENGTH below, which is the only interesting decision in the problem).
+--
+-- STRICTLY greater than 15. The statement says "strictly greater than 15", so a 15-character
+-- tweet is valid and only 16 and up are invalid. `>= 15` is the standard wrong answer and the
+-- statement's own sample does not catch it: the two sample tweets are 11 and 33 characters long,
+-- so both `> 15` and `>= 15` return exactly {2}. The fixture adds 15- and 16-character rows.
+--
+-- CHARACTERS, NOT BYTES. The statement counts "the number of characters", and MySQL has two
+-- different functions here:
+--     CHAR_LENGTH(s)  number of characters
+--     LENGTH(s)       number of BYTES, so a multi-byte character counts 2, 3 or 4
+-- They agree only while the text is single-byte. Here the schema note guarantees content is
+-- alphanumeric, '!', or ' ' and nothing else, so every character is one ASCII byte and the two
+-- functions are provably equal on every input the judge can produce. That is why this file uses
+-- LENGTH: SQLite has no CHAR_LENGTH at all (and its LENGTH already counts characters, not bytes),
+-- so LENGTH is the one spelling that runs in both engines and lets verify.py execute the query
+-- against the fixture.
+--
+-- Drop that charset guarantee and the two diverge immediately: 'café' is 4 characters and 5 bytes
+-- in utf8mb4, and an emoji is 4 bytes each, so a 12-character tweet of emoji would be reported
+-- invalid at 48 bytes. Any real system should write CHAR_LENGTH(content) > 15, which is also
+-- accepted by the judge and is the more faithful reading of the statement.
+--
+-- Do not trim. Spaces are legal content characters and they count: the fixture has a 16-character
+-- tweet whose last character is a space and a tweet of 16 spaces, both invalid, and TRIM() in the
+-- WHERE clause drops both.
+SELECT tweet_id
+FROM Tweets
+WHERE LENGTH(content) > 15;
