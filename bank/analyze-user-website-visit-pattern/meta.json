@@ -18,8 +18,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "per-user deduped triples + ordered map",
+  "enumerate patterns, subsequence-match per user"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
