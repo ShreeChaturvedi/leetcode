@@ -20,8 +20,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "array + cursor + logical end",
+  "two stacks (back/forward)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
