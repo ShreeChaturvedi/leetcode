@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "prefix concat mod p + prefix digit sum",
+  "per-query rebuild O(len)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
