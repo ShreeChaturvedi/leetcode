@@ -18,8 +18,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "one-pass hash map",
+  "sort + two pointers",
+  "count table"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
