@@ -18,8 +18,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "spine-height comparison O(log^2 n)",
+  "binary search the last level O(log^2 n)",
+  "plain DFS O(n)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
