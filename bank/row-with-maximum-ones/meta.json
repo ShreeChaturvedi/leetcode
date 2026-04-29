@@ -16,8 +16,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "one pass, strict > tie-break",
+  "accumulate/count row sum"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
