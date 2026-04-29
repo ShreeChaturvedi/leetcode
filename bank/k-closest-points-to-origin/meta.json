@@ -21,8 +21,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "nth_element quickselect",
+  "hand-rolled three-way quickselect",
+  "max-heap capped at k"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
