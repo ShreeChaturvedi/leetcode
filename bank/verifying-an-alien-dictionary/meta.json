@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "rank table + adjacent pair compare",
+  "remap letters + is_sorted"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
