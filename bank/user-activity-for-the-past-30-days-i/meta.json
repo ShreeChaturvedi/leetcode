@@ -15,8 +15,12 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "group by activity_date + count distinct user_id"
+ ],
+ "langs": [
+  "sql"
+ ],
  "notes_status": "todo"
 }
