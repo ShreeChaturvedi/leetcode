@@ -16,8 +16,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "one-pass running max of values[i]+i",
+  "brute force O(n^2)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
