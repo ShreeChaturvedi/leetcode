@@ -16,8 +16,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
- "notes_status": "todo"
+ "status": "done",
+ "approaches": [
+  "slide a window of width `ones`, minimise the zeros inside it",
+  "prefix sums, then read each window off in o(1)"
+ ],
+ "langs": [
+  "cpp"
+ ],
+ "notes_status": "todo",
+ "review": "recovered after the solving agent was killed by a session limit; verified passing, approaches read from the file"
 }
