@@ -18,8 +18,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
- "notes_status": "todo"
+ "status": "done",
+ "approaches": [
+  "flip-based selection sort",
+  "the same algorithm with no skipping"
+ ],
+ "langs": [
+  "cpp"
+ ],
+ "notes_status": "todo",
+ "review": "recovered after the solving agent was killed by a session limit; verified passing, approaches read from the file"
 }
