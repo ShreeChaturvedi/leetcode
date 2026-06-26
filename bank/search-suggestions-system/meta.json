@@ -20,8 +20,15 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
- "notes_status": "todo"
+ "status": "done",
+ "approaches": [
+  "sorted array + shrinking window",
+  "sorted array + lower_bound per prefix",
+  "trie with the three smallest completions cached per node"
+ ],
+ "langs": [
+  "cpp"
+ ],
+ "notes_status": "todo",
+ "review": "recovered after the solving agent was killed by a session limit; verified passing, approaches read from the file"
 }
