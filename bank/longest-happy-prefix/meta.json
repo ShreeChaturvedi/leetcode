@@ -18,8 +18,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "kmp-failure-function",
+  "rolling-hash-2^61-1",
+  "brute-force-oracle"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
