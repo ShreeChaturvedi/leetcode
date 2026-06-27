@@ -18,8 +18,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sort-by-end-binary-search-dp",
+  "start-order-sweep-with-min-heap",
+  "o(n^2)-dp-oracle"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
