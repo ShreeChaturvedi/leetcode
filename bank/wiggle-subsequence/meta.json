@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "O(n) up/down greedy",
+  "O(n^2) DP"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
