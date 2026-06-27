@@ -20,8 +20,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sorted tier sweep with arithmetic series",
+  "binary search the cutoff value"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
