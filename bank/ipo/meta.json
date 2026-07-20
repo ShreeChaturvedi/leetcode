@@ -18,8 +18,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sort by capital + max-heap of profits",
+  "min-heap by capital + max-heap by profit"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

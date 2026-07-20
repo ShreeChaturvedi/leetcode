@@ -18,8 +18,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "memoised DFS on (cell, direction, turn left)",
+  "bottom-up directed sweeps",
+  "any-turn DFS (wrong, kept as the lesson)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }

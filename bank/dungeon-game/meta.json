@@ -17,8 +17,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "backward DP from the destination",
+  "binary search the starting health",
+  "forward DP (wrong, kept as the lesson)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
