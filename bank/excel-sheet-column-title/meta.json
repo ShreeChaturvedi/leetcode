@@ -16,8 +16,12 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "base-26 with 1-based digits"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
