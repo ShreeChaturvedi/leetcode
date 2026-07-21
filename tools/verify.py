@@ -116,11 +116,18 @@ def verify_sql(path, tmp):
         exp_lines = exp_lines[1:]                       # drop the column-name header
     want = [l.strip().strip("|") for l in exp_lines if l.strip()]
 
+    # DELETE/UPDATE problems produce no rows, so an empty expected.txt would pass no matter what the
+    # statement did. Those ship a post.sql that reads the table back, and we diff that instead.
+    post = os.path.join(d, "post.sql")
     try:
         con = sqlite3.connect(":memory:")
         con.executescript(open(fixture).read())
         query = strip_sql_comments(src)
-        rows = con.execute(query).fetchall()
+        if os.path.exists(post):
+            con.executescript(query)                    # may be several statements
+            rows = con.execute(strip_sql_comments(open(post).read())).fetchall()
+        else:
+            rows = con.execute(query).fetchall()
     except Exception as e:
         return False, f"SQL FAILED: {type(e).__name__}: {e}"
     got = ["|".join("NULL" if v is None else str(v) for v in r) for r in rows]
