@@ -18,8 +18,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "bitmask DP over subsets O(3^n)",
+  "top-down memo on the mask"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
