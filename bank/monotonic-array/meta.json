@@ -15,8 +15,13 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "two flags one pass",
+  "direction from first unequal pair"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
