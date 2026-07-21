@@ -15,8 +15,13 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "sqrt divisor pairing",
+  "trial division"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
