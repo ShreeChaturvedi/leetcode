@@ -19,8 +19,13 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "26-bit subset mask",
+  "bool lookup table"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
