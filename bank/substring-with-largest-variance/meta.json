@@ -18,8 +18,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "Kadane per ordered letter pair O(26*26*n)",
+  "brute force over substrings O(26*n^2)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
