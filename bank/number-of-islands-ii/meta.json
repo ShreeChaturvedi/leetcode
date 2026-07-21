@@ -17,8 +17,13 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "incremental union-find O(k a(mn))",
+  "flood fill per operation O(k*mn)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
