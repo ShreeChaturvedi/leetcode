@@ -16,8 +16,12 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "linear scan with string::find"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
