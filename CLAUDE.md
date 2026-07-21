@@ -76,6 +76,11 @@ A problem tagged `Database` has no C++ answer. It gets three files instead:
   statement does not have when they expose a bug: a NULL, a tie, an employee with no manager.
 - `expected.txt`: first line `#unordered` or `#ordered`, then a `col|col|col` header line, then one
   row per line, pipe separated, `NULL` for null.
+- `post.sql`: only for a problem whose answer is a `DELETE` or `UPDATE`. Those return no rows, so an
+  empty `expected.txt` would pass whatever the statement did. `post.sql` reads the table back after
+  the solution runs, and that is what gets diffed, so `expected.txt` holds the surviving table.
+  `bank/delete-duplicate-emails/` is the worked example. Prove it fails too: break the solution
+  (`MIN` to `MAX`) and check verify.py goes red before you commit.
 
 `verify.py` runs the query against SQLite 3.46 over your fixture and diffs the rows. SQLite handles
 CTEs, window functions, and `IFNULL`, so most LeetCode answers run unchanged. If the query genuinely
