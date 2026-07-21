@@ -21,8 +21,14 @@
  "companies": {
   "Amazon": 21.8
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "reachability prefilter + backtracking",
+  "memoised suffix sentences",
+  "plain backtracking O(2^n)"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
