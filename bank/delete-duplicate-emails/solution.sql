@@ -1,20 +1,9 @@
 -- delete-duplicate-emails | LC 196 | Easy | https://leetcode.com/problems/delete-duplicate-emails/
--- verify: manual
---
 -- Dialect: MySQL on LeetCode. This form also runs unchanged in SQLite, which is how it was checked.
 --
--- Why "verify: manual" and not a normal diff: tools/verify.py runs solution.sql as a single
--- statement and compares the rows it returns. This problem demands a DELETE, and a DELETE returns
--- no rows, so an expected.txt of zero rows would pass no matter what the statement did. Nothing in
--- the harness runs after the query, so the surviving table cannot be selected. Checked instead by
--- running the fixture, this file, and a SELECT in one SQLite session (run from the repo root):
---
---   sqlite3 :memory: \
---     '.read bank/delete-duplicate-emails/test.sql' \
---     '.read bank/delete-duplicate-emails/solution.sql' \
---     'SELECT id, email FROM Person ORDER BY id;'
---
--- Its output matches the rows in expected.txt (which lists the SURVIVORS, not a query result).
+-- A DELETE returns no rows, so expected.txt here lists the SURVIVING TABLE, not a query result.
+-- verify.py runs test.sql, then this file, then post.sql, and diffs post.sql's rows. Without that
+-- read-back an empty expected.txt would pass no matter what the statement did.
 --
 -- The insight: the keepers are exactly MIN(id) per email, so delete everything not in that set.
 -- The derived table `AS keepers` is not decoration. MySQL raises error 1093 ("You can't specify
