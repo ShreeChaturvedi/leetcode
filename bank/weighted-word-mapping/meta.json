@@ -17,8 +17,12 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "direct simulation"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
