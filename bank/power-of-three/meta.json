@@ -16,8 +16,13 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "divides 3^19 (no loop)",
+  "divide by 3 loop"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
