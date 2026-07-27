@@ -19,8 +19,13 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "backwards postorder cursor + inorder index map",
+  "explicit range split with linear root scan"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
