@@ -18,8 +18,14 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "children-first recursion, merge four equal leaves",
+  "top-down with 2D prefix sum",
+  "top-down with a rescan"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
