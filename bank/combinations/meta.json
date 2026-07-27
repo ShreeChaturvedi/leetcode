@@ -15,8 +15,14 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "backtracking with start index + prune",
+  "combination odometer",
+  "2^n bitmask filter"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
