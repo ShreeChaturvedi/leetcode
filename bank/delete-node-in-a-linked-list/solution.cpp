@@ -95,6 +95,39 @@ int main() {
         Solution().deleteNode(findVal(head, 1));
         assert((dump(head) == vector<int>{4, 5, 9}));
     }
+    {   // the shortest list the constraints allow, deleting its head: the pointer handed in IS the head
+        ListNode* head = build({1, 2});
+        Solution().deleteNode(head);                     // head keeps its address and becomes the 2
+        assert((dump(head) == vector<int>{2}));
+    }
+    {   // the last position the guarantee permits, one before the tail: the tail's value survives, the
+        // tail OBJECT is what leaves the list
+        ListNode* head = build({1, 2, 3, 4});
+        Solution().deleteNode(findVal(head, 3));
+        assert((dump(head) == vector<int>{1, 2, 4}));
+    }
+    {   // negatives and the ends of the stated value range
+        ListNode* head = build({-1000, 0, 1000, -7});
+        Solution().deleteNode(findVal(head, 0));
+        assert((dump(head) == vector<int>{-1000, 1000, -7}));
+    }
+    {   // approach 2 produces the same list from the same call, at every position
+        for (int target = 1; target <= 3; ++target) {
+            ListNode* a = build({1, 2, 3, 4});
+            ListNode* b = build({1, 2, 3, 4});
+            Solution().deleteNode(findVal(a, target));
+            SolutionShift().deleteNode(findVal(b, target));
+            assert(dump(a) == dump(b));
+        }
+    }
+    {   // the upper size bound, deleting the first node of a 1000-node list
+        vector<int> vals(1000);
+        iota(vals.begin(), vals.end(), -500);            // unique values, as the constraints promise
+        ListNode* head = build(vals);
+        Solution().deleteNode(head);
+        vector<int> want(vals.begin() + 1, vals.end());
+        assert(dump(head) == want);
+    }
     for (ListNode* p : g_alloc) delete p;
     puts("delete-node-in-a-linked-list: ok");
 }
