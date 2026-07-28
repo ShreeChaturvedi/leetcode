@@ -152,6 +152,87 @@ int main() {
         t.unfollow(1, 2);
         assert((t.getNewsFeed(1) == vector<int>{5}));
     }
+    {   // the self-follow model passes that entire sequence too
+        TwitterSelfFollowWRONG t;
+        t.postTweet(1, 5);
+        assert((t.getNewsFeed(1) == vector<int>{5}));
+        t.follow(1, 2);
+        t.postTweet(2, 6);
+        assert((t.getNewsFeed(1) == vector<int>{6, 5}));
+        t.unfollow(1, 2);
+        assert((t.getNewsFeed(1) == vector<int>{5}));
+    }
+    {   // the separating case: unfollowing yourself must not remove you from your own feed
+        Twitter t;
+        t.postTweet(1, 5);
+        t.unfollow(1, 1);
+        assert((t.getNewsFeed(1) == vector<int>{5}));
+        TwitterSelfFollowWRONG w;
+        w.postTweet(1, 5);
+        w.unfollow(1, 1);
+        assert(w.getNewsFeed(1).empty());                // lost its own tweet
+    }
+    {   // following yourself must not double the feed, and following someone twice must not either
+        Twitter t;
+        t.postTweet(1, 5);
+        t.follow(1, 1);
+        assert((t.getNewsFeed(1) == vector<int>{5}));
+        t.postTweet(2, 6);
+        t.follow(1, 2);
+        t.follow(1, 2);
+        assert((t.getNewsFeed(1) == vector<int>{6, 5}));
+        t.unfollow(1, 3);                                // never followed: no-op, no crash
+        assert((t.getNewsFeed(1) == vector<int>{6, 5}));
+    }
+    {   // a user with no tweets and no follows, and a follower whose followee has never posted
+        Twitter t;
+        assert(t.getNewsFeed(9).empty());
+        t.follow(9, 8);
+        assert(t.getNewsFeed(9).empty());
+        t.postTweet(8, 1);
+        assert((t.getNewsFeed(9) == vector<int>{1}));
+    }
+    {   // the cap: 15 tweets, newest 10 only, most recent first
+        Twitter t;
+        for (int i = 0; i < 15; ++i) t.postTweet(1, 100 + i);
+        vector<int> want;
+        for (int i = 14; i >= 5; --i) want.push_back(100 + i);
+        assert(t.getNewsFeed(1) == want);
+    }
+    {   // following is not time-scoped: a new follow exposes tweets posted before it
+        Twitter t;
+        t.postTweet(2, 20);
+        t.postTweet(3, 30);
+        t.postTweet(1, 10);
+        t.follow(1, 2);
+        t.follow(1, 3);
+        assert((t.getNewsFeed(1) == vector<int>{10, 30, 20}));   // global clock order, not per user
+    }
+    {   // the merge against the sorting baseline, on a random op stream over a small user set
+        mt19937 rng(355);
+        Twitter fast;
+        TwitterSorting slow;
+        int nextTweet = 0;
+        for (int op = 0; op < 4000; ++op) {
+            int u = 1 + (int)(rng() % 6), v = 1 + (int)(rng() % 6);
+            switch (rng() % 4) {
+                case 0: fast.postTweet(u, nextTweet); slow.postTweet(u, nextTweet); ++nextTweet; break;
+                case 1: fast.follow(u, v); slow.follow(u, v); break;
+                case 2: fast.unfollow(u, v); slow.unfollow(u, v); break;
+                default: assert(fast.getNewsFeed(u) == slow.getNewsFeed(u)); break;
+            }
+        }
+    }
+    {   // the call bound with everything on one heavy poster: 3e4 tweets, then feeds that must not walk
+        // the whole log
+        Twitter t;
+        for (int i = 0; i < 30000; ++i) t.postTweet(1, i);
+        t.follow(2, 1);
+        for (int i = 0; i < 1000; ++i) {
+            vector<int> feed = t.getNewsFeed(2);
+            assert(feed.size() == 10 && feed[0] == 29999 && feed[9] == 29990);
+        }
+    }
     puts("design-twitter: ok");
 }
 #endif
