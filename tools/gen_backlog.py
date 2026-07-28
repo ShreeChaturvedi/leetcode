@@ -17,8 +17,9 @@ for s in sorted(os.listdir(os.path.join(ROOT, "bank"))):
     if os.path.exists(p):
         rows.append(json.load(open(p)))
 
-todo = [m for m in rows if m["status"] != "done"]
-done = len(rows) - len(todo)
+todo = [m for m in rows if m["status"] not in ("done", "broken")]
+broken = [m for m in rows if m["status"] == "broken"]
+done = sum(1 for m in rows if m["status"] == "done")   # broken counts as neither
 todo.sort(key=lambda m: (-sum(v or 0 for v in m["companies"].values()), m["difficulty"], m["slug"]))
 bydiff = collections.Counter(m["difficulty"] for m in todo)
 
@@ -61,6 +62,15 @@ body = [
     "| Slug | Diff | Companies | Topics |",
     "|------|------|-----------|--------|",
 ]
+if broken:
+    body[body.index("## Remaining"):body.index("## Remaining")] = [
+        "## Broken: committed as verified, but verify.py fails them",
+        "",
+        "These have solution files and were marked done in error during recovery from a session-limit",
+        "kill. Each needs its assert diagnosed and either the solution or the expectation fixed. Do not",
+        "weaken an assert without showing the expectation was wrong.",
+        "",
+    ] + [f"- `{m['slug']}` ({m['difficulty']}): {m.get('review','')}" for m in broken] + [""]
 for m in todo:
     comp = ", ".join(sorted(m["companies"])) or "-"
     top = ", ".join((m.get("topics") or [])[:3]) or "-"

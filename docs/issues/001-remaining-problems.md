@@ -3,7 +3,7 @@ title: "Solve the remaining 51 problems"
 labels: pass-1, solving
 ---
 
-Pass 1 stands at **615 of 666 solved and verified**. The 51 below are untouched: no solution file, `status: todo` in `meta.json`.
+Pass 1 stands at **612 of 666 solved and verified**. The 51 below are untouched: no solution file, `status: todo` in `meta.json`.
 
 Breakdown: 15 Hard, 36 Medium.
 
@@ -29,6 +29,16 @@ Two conventions worth carrying forward, both of which found real bugs:
 - When a plausible wrong solution passes every official sample, keep it as a `SolutionXxxWRONG`
   class with a constructed separating input. When the samples already separate it, say so
   instead of inventing a redundant case.
+
+## Broken: committed as verified, but verify.py fails them
+
+These have solution files and were marked done in error during recovery from a session-limit
+kill. Each needs its assert diagnosed and either the solution or the expectation fixed. Do not
+weaken an assert without showing the expectation was wrong.
+
+- `cache-with-time-limit` (Medium): MARKED DONE IN ERROR. Recovered from a session-limit kill and committed as verified, but verify.py fails it: solution.js throws at line 114 in its own assert block. The claim was wrong, not the check.
+- `find-missing-and-repeated-values` (Easy): MARKED DONE IN ERROR. Recovered from a session-limit kill and committed as verified, but verify.py fails it: solution.cpp assert fails. The claim was wrong, not the check.
+- `minimum-initial-energy-to-finish-tasks` (Hard): MARKED DONE IN ERROR. Recovered from a session-limit kill and committed as verified, but verify.py fails it: solution.cpp:83 assert `minimumEffort(a) == want` fails. The claim was wrong, not the check.
 
 ## Remaining
 
