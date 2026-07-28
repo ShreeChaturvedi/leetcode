@@ -19,7 +19,7 @@
   "Amazon": 29.4,
   "Google": 25.2
  },
- "status": "done",
+ "status": "broken",
  "approaches": [
   "greedy by the gap minimum - actual",
   "binary search the answer",
@@ -29,5 +29,5 @@
   "cpp"
  ],
  "notes_status": "todo",
- "review": "recovered after the solving agent was killed by a session limit; verified passing, approaches read from the file"
+ "review": "MARKED DONE IN ERROR. Recovered from a session-limit kill and committed as verified, but verify.py fails it: solution.cpp:83 assert `minimumEffort(a) == want` fails. The claim was wrong, not the check."
 }
