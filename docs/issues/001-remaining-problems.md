@@ -1,11 +1,11 @@
 ---
-title: "Solve the remaining 57 problems"
+title: "Solve the remaining 51 problems"
 labels: pass-1, solving
 ---
 
-Pass 1 stands at **609 of 666 solved and verified**. The 57 below are untouched: no solution file, `status: todo` in `meta.json`.
+Pass 1 stands at **615 of 666 solved and verified**. The 51 below are untouched: no solution file, `status: todo` in `meta.json`.
 
-Breakdown: 15 Hard, 42 Medium.
+Breakdown: 15 Hard, 36 Medium.
 
 ## Process
 
@@ -49,12 +49,6 @@ Two conventions worth carrying forward, both of which found real bugs:
 | `shortest-path-to-get-all-keys` | H | Google | Array, Bit Manipulation, Breadth-First Search |
 | `stone-game-iii` | H | Google | Array, Math, Dynamic Programming |
 | `sum-of-distances-in-tree` | H | Google | Dynamic Programming, Tree, Depth-First Search |
-| `count-square-submatrices-with-all-ones` | M | Google | Array, Dynamic Programming, Matrix |
-| `cyclically-rotating-a-grid` | M | Google | Array, Matrix, Simulation |
-| `delete-node-in-a-linked-list` | M | Google | Linked List |
-| `design-linked-list` | M | Google | Linked List, Design |
-| `design-twitter` | M | Google | Hash Table, Linked List, Design |
-| `destroying-asteroids` | M | Google | Array, Greedy, Sorting |
 | `factorial-trailing-zeroes` | M | Google | Math |
 | `find-all-duplicates-in-an-array` | M | Google | Array, Hash Table, Sorting |
 | `find-leaves-of-binary-tree` | M | Google | Tree, Depth-First Search, Binary Tree |
