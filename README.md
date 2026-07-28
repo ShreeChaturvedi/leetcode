@@ -4,26 +4,27 @@ One canonical solution bank, many generated views. Covers Neetcode Blind 75 plus
 three-month company lists for Meta, Amazon, Apple, Netflix, Google, Microsoft, Nvidia, OpenAI, and
 SpaceX.
 
-**666 unique problems, 615 solved and verified, 51 remaining.** A problem appearing in
+**666 unique problems, 612 solved and verified, 51 unsolved, 3 broken.** A problem appearing in
 Blind 75 and five company lists is solved once in `bank/<slug>/` and linked from six places.
 Duplicates are a bug.
 
-| List | Solved |
-|------|--------|
-| Blind 75 | 75/75 |
-| Amazon | 415/415 |
-| Meta | 190/190 |
-| Microsoft | 176/176 |
-| Apple | 34/34 |
-| SpaceX | 6/6 |
-| Nvidia | 4/4 |
-| OpenAI | 2/2 |
-| Netflix | 1/1 |
-| Google | 411/462 |
+| List | Solved | Note |
+|------|--------|------|
+| Blind 75 | 75/75 | |
+| Amazon | 413/415 | 2 broken |
+| Meta | 190/190 | |
+| Microsoft | 176/176 | |
+| Apple | 34/34 | |
+| SpaceX | 6/6 | |
+| Nvidia | 4/4 | |
+| OpenAI | 2/2 | |
+| Netflix | 0/1 | its only problem is broken |
+| Google | 409/462 | 51 unsolved, 2 broken |
 
-Every list is complete except Google, so all 51 remaining problems are Google-only. SpaceX has 6
-rather than a scraped list: LeetCode's SpaceX tag holds exactly one problem, and the short list is
-the finding, not a research gap. `views/companies/SpaceX/README.md` explains what they ask instead.
+The 51 unsolved problems are all Google-only. The 3 broken ones sit across Amazon, Google, and
+Netflix, which is why three lists are short of complete. SpaceX has 6 rather than a scraped list:
+LeetCode's SpaceX tag holds exactly one problem, and the short list is the finding, not a research
+gap. `views/companies/SpaceX/README.md` explains what they ask instead.
 
 ## Layout
 
@@ -123,7 +124,7 @@ These emerged from finding real bugs, so they are worth keeping.
 
 ## When a second language earns a slot
 
-Default is C++ only, and skipping a language is the right answer, not a gap. Currently 7 of 615
+Default is C++ only, and skipping a language is the right answer, not a gap. Currently 7 of 612
 problems have a second language. Add one only when the file header can say which of these applies:
 
 - the idea itself differs, not just the syntax
@@ -155,7 +156,9 @@ the history rather than being squashed.
 
 See `docs/issues/` for the filed work. Summary:
 
-- **51 problems unsolved** (36 Medium, 15 Hard).
+- **51 problems unsolved** (36 Medium, 15 Hard), plus **3 marked `broken`**: they have
+  solution files, were committed as verified during recovery from a session-limit kill, and do not
+  pass. Listed at the top of issue 001.
 - **`notes.md` is not written for any problem.** This is pass 2 and the spec is `tools/NOTES-SPEC.md`.
 - **Two `verify.py` gaps** in the SQL path, described under Verification above.
 - **8 Premium problems** were reconstructed from mirrors before `tools/lcget.py` existed and should
