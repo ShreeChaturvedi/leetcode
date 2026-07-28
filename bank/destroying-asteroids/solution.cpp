@@ -92,6 +92,48 @@ int main() {
         vector<int> a{4, 9, 23, 4};
         assert(Solution().asteroidsDestroyed(5, a) == false);
     }
+    {   // one asteroid: equal mass is destroyed, since the rule is "greater than or equal"
+        vector<int> a{7};
+        assert(Solution().asteroidsDestroyed(7, a) == true);
+        vector<int> b{8};
+        assert(Solution().asteroidsDestroyed(7, b) == false);
+        vector<int> c{1};
+        assert(Solution().asteroidsDestroyed(1, c) == true);      // both values at their lower bound
+    }
+    {   // the separating case for the missing sort: same multiset, the printed order loses
+        vector<int> a{9, 4};
+        assert(Solution().asteroidsDestroyed(5, a) == true);      // sorted: 5>=4 -> 9, 9>=9 -> 18
+        vector<int> b{9, 4};
+        assert(SolutionUnsortedWRONG().asteroidsDestroyed(5, b) == false);
+        // and the unsorted version really does pass both official samples, which is why it survives
+        vector<int> s1{3, 9, 19, 5, 21}, s2{4, 9, 23, 4};
+        assert(SolutionUnsortedWRONG().asteroidsDestroyed(10, s1) == true);
+        assert(SolutionUnsortedWRONG().asteroidsDestroyed(5, s2) == false);
+    }
+    {   // every collision exactly at the boundary, then the same chain one short
+        vector<int> a{1, 2, 4, 8};                                // 1 -> 2 -> 4 -> 8 -> 16
+        assert(Solution().asteroidsDestroyed(1, a) == true);
+        vector<int> b{1, 2, 4, 9};                                // stalls at 8 < 9
+        assert(Solution().asteroidsDestroyed(1, b) == false);
+    }
+    {   // the stated limits: 1e5 asteroids of 1e5 each, running mass 1e10, five times past INT_MAX
+        vector<int> big(100000, 100000);
+        vector<int> c1 = big, c2 = big;
+        assert(Solution().asteroidsDestroyed(100000, c1) == true);
+        assert(SolutionIntMassWRONG().asteroidsDestroyed(100000, c2) == false);  // wraps negative
+    }
+    {   // counting sort against the sort, on randoms full of ties and near-misses
+        mt19937 rng(2126);
+        for (int trial = 0; trial < 200; ++trial) {
+            int n = 1 + rng() % 12;
+            vector<int> a(n);
+            for (int& x : a) x = 1 + rng() % 20;
+            int mass = 1 + rng() % 10;
+            vector<int> c1 = a, c2 = a;
+            assert(Solution().asteroidsDestroyed(mass, c1) ==
+                   SolutionCounting().asteroidsDestroyed(mass, c2));
+        }
+    }
     puts("destroying-asteroids: ok");
 }
 #endif
