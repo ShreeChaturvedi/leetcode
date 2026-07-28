@@ -16,8 +16,13 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "doubly linked with sentinels",
+  "singly linked with dummy head"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
