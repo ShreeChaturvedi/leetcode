@@ -15,8 +15,13 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "copy successor value",
+  "shift suffix left"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
