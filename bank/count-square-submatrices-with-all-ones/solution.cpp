@@ -90,9 +90,10 @@ public:
 
 // ===== WRONG: the recurrence without the diagonal term, 1 + min(up, left).
 // A natural thing to write, and it is wrong in a direction that inflates the count: it certifies a
-// square of side s from two arms alone, never checking the interior block they straddle. Both official
-// samples already catch it (it returns 16 on sample 1 instead of 15), so no separating input has to be
-// constructed here; the asserts below pin the sample values for both.
+// square of side s from two arms alone, never checking the interior block they straddle. Sample 1
+// already separates it (16 against the correct 15), so no input has to be constructed. Sample 2 does
+// not: it returns 7 there, the right answer, which is the usual reason this bug survives a spot check.
+// Both facts are asserted below.
 class SolutionNoDiagWRONG {
 public:
     int countSquares(vector<vector<int>>& matrix) {
