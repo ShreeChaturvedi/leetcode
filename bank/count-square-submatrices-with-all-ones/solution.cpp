@@ -120,6 +120,48 @@ int main() {
         vector<vector<int>> a{{1, 0, 1}, {1, 1, 0}, {1, 1, 0}};
         assert(Solution().countSquares(a) == 7);
     }
+    {   // the no-diagonal recurrence: sample 1 separates it, sample 2 does not
+        vector<vector<int>> a{{0, 1, 1, 1}, {1, 1, 1, 1}, {0, 1, 1, 1}};
+        assert(SolutionNoDiagWRONG().countSquares(a) == 16);      // one square too many
+        vector<vector<int>> b{{1, 0, 1}, {1, 1, 0}, {1, 1, 0}};
+        assert(SolutionNoDiagWRONG().countSquares(b) == 7);       // agrees with the right answer here
+    }
+    {   // the smallest grids allowed by 1 <= m, n
+        vector<vector<int>> z{{0}};
+        assert(Solution().countSquares(z) == 0);
+        vector<vector<int>> o{{1}};
+        assert(Solution().countSquares(o) == 1);
+    }
+    {   // a single row and a single column: no square can exceed side 1, so the answer is the ones count
+        vector<vector<int>> r{{1, 1, 0, 1, 1, 1}};
+        assert(Solution().countSquares(r) == 5);
+        vector<vector<int>> c{{1}, {1}, {0}, {1}};
+        assert(Solution().countSquares(c) == 3);
+    }
+    {   // all zeros, and the degenerate hole that only the diagonal term catches
+        vector<vector<int>> z(4, vector<int>(4, 0));
+        assert(Solution().countSquares(z) == 0);
+        vector<vector<int>> hole{{1, 1, 1}, {1, 0, 1}, {1, 1, 1}};   // 8 ones, no square of side 2
+        assert(Solution().countSquares(hole) == 8);
+        assert(SolutionNoDiagWRONG().countSquares(hole) == 9);       // claims a side-2 square over the hole
+    }
+    {   // the stated limit, all ones: sum of t^2 for t in 1..300, which still fits in an int
+        vector<vector<int>> big(300, vector<int>(300, 1));
+        assert(Solution().countSquares(big) == 9045050);
+        assert(SolutionDP2D().countSquares(big) == 9045050);
+    }
+    {   // the three approaches agree on randoms, including sparse and dense matrices
+        mt19937 rng(1277);
+        for (int trial = 0; trial < 150; ++trial) {
+            int m = 1 + rng() % 9, n = 1 + rng() % 9;
+            int density = 1 + rng() % 9;                          // ones with probability density/10
+            vector<vector<int>> g(m, vector<int>(n));
+            for (auto& row : g) for (int& v : row) v = (int)(rng() % 10) < density;
+            int a = Solution().countSquares(g);
+            assert(a == SolutionDP2D().countSquares(g));
+            assert(a == SolutionPrefix().countSquares(g));
+        }
+    }
     puts("count-square-submatrices-with-all-ones: ok");
 }
 #endif
