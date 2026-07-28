@@ -118,6 +118,64 @@ int main() {
         vector<vector<int>> want{{3, 4, 8, 12}, {2, 11, 10, 16}, {1, 7, 6, 15}, {5, 9, 13, 14}};
         assert(Solution().rotateGrid(g, 2) == want);
     }
+    {   // the mutated-k bug agrees with the correct answer on both official samples...
+        vector<vector<int>> a{{40, 10}, {30, 20}}, b = a;
+        assert(Solution().rotateGrid(a, 1) == SolutionMutateKWRONG().rotateGrid(b, 1));
+        vector<vector<int>> c{{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}}, d = c;
+        assert(Solution().rotateGrid(c, 2) == SolutionMutateKWRONG().rotateGrid(d, 2));
+        // ...and disagrees on a 6x6 with k = 32, where rings are 20, 12 and 4: the middle ring wants
+        // 32 % 12 = 8 but sees (32 % 20) % 12 = 0 and never moves
+        vector<vector<int>> e(6, vector<int>(6));
+        for (int i = 0; i < 6; ++i) for (int j = 0; j < 6; ++j) e[i][j] = i * 6 + j + 1;
+        vector<vector<int>> f = e;
+        assert(Solution().rotateGrid(e, 32) != SolutionMutateKWRONG().rotateGrid(f, 32));
+    }
+    {   // k equal to a full turn is the identity. A 4x6 grid has rings of 16 and 8, so 16 returns both
+        // rings to where they started.
+        vector<vector<int>> g(4, vector<int>(6));
+        for (int i = 0; i < 4; ++i) for (int j = 0; j < 6; ++j) g[i][j] = i * 6 + j + 1;
+        vector<vector<int>> orig = g;
+        assert(Solution().rotateGrid(g, 16) == orig);
+    }
+    {   // non-square grids, where the layer count is min(m,n)/2 and not m/2 or n/2
+        vector<vector<int>> wide{{1, 2, 3, 4, 5, 6}, {7, 8, 9, 10, 11, 12}}, wideRef = wide;
+        assert(Solution().rotateGrid(wide, 3) == SolutionStepwise().rotateGrid(wideRef, 3));
+        vector<vector<int>> tall{{1, 2}, {3, 4}, {5, 6}, {7, 8}, {9, 10}, {11, 12}}, tallRef = tall;
+        assert(Solution().rotateGrid(tall, 5) == SolutionStepwise().rotateGrid(tallRef, 5));
+    }
+    {   // the fast version against one-step-at-a-time simulation, every even shape up to 6x6, k past
+        // a full turn in both directions
+        mt19937 rng(1914);
+        for (int trial = 0; trial < 200; ++trial) {
+            int m = 2 * (1 + rng() % 3), n = 2 * (1 + rng() % 3);
+            int k = 1 + rng() % 40;
+            vector<vector<int>> g(m, vector<int>(n));
+            for (int i = 0; i < m; ++i) for (int j = 0; j < n; ++j) g[i][j] = 1 + (int)(rng() % 5000);
+            vector<vector<int>> a = g, b = g;
+            assert(Solution().rotateGrid(a, k) == SolutionStepwise().rotateGrid(b, k));
+        }
+    }
+    {   // k at its upper bound on a single-ring grid: 2x50 has a ring of exactly 100, so 1e9 is a whole
+        // number of turns and the grid must come back unchanged. Without the modulus this is 1e9 passes.
+        vector<vector<int>> g(2, vector<int>(50));
+        for (int i = 0; i < 2; ++i) for (int j = 0; j < 50; ++j) g[i][j] = i * 50 + j + 1;
+        vector<vector<int>> orig = g, ref = g;
+        assert(Solution().rotateGrid(g, 1000000000) == orig);
+        vector<vector<int>> h = orig;
+        assert(Solution().rotateGrid(h, 999999999) == SolutionStepwise().rotateGrid(ref, 99));
+    }
+    {   // the largest grid, largest k: 25 rings, and rotation is a permutation so the values are kept
+        vector<vector<int>> g(50, vector<int>(50));
+        for (int i = 0; i < 50; ++i) for (int j = 0; j < 50; ++j) g[i][j] = 1 + (i * 50 + j) % 5000;
+        vector<int> before;
+        for (auto& row : g) before.insert(before.end(), row.begin(), row.end());
+        auto out = Solution().rotateGrid(g, 1000000000);
+        vector<int> after;
+        for (auto& row : out) after.insert(after.end(), row.begin(), row.end());
+        sort(before.begin(), before.end());
+        sort(after.begin(), after.end());
+        assert(before == after);
+    }
     puts("cyclically-rotating-a-grid: ok");
 }
 #endif
