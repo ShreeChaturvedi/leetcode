@@ -165,6 +165,95 @@ int main() {
         l.deleteAtIndex(1);                             // 1 -> 3
         assert(l.get(1) == 3);
     }
+    {   // the same sequence on the singly linked version, and on the wrong one: it passes too
+        MyLinkedListSingly s;
+        s.addAtHead(1); s.addAtTail(3); s.addAtIndex(1, 2);
+        assert(s.get(1) == 2);
+        s.deleteAtIndex(1);
+        assert(s.get(1) == 3);
+
+        MyLinkedListStrictWRONG w;
+        w.addAtHead(1); w.addAtTail(3); w.addAtIndex(1, 2);
+        assert(w.get(1) == 2);
+        w.deleteAtIndex(1);
+        assert(w.get(1) == 3);
+    }
+    {   // the separating case for >= against >: addAtIndex(0, v) on an empty list, where index equals
+        // the length and the statement says to append
+        MyLinkedList l;
+        l.addAtIndex(0, 5);
+        assert(l.get(0) == 5);
+        MyLinkedListStrictWRONG w;
+        w.addAtIndex(0, 5);
+        assert(w.get(0) == -1);                          // dropped the node
+    }
+    {   // every invalid index the statement names, on a list of length 2
+        MyLinkedList l;
+        l.addAtHead(2); l.addAtHead(1);                  // 1 -> 2
+        assert(l.get(2) == -1);                          // index == size
+        assert(l.get(-1) == -1);
+        l.addAtIndex(3, 9);                              // index > size: not inserted
+        assert(l.get(2) == -1);
+        l.addAtIndex(2, 9);                              // index == size: appended
+        assert(l.get(2) == 9);
+        l.deleteAtIndex(3);                              // out of range: no-op
+        assert(l.get(2) == 9);
+        l.deleteAtIndex(-1);
+        assert(l.get(0) == 1);
+    }
+    {   // emptying the list and refilling it, which is where a cached tail pointer would go stale
+        MyLinkedList l;
+        l.addAtHead(1); l.addAtTail(2);
+        l.deleteAtIndex(1);                              // drop the tail
+        l.addAtTail(3);                                  // 1 -> 3
+        assert(l.get(0) == 1 && l.get(1) == 3);
+        l.deleteAtIndex(0); l.deleteAtIndex(0);          // now empty
+        assert(l.get(0) == -1);
+        l.addAtTail(7);
+        assert(l.get(0) == 7);
+        l.deleteAtIndex(0);
+        l.addAtHead(8);
+        assert(l.get(0) == 8 && l.get(1) == -1);
+    }
+    {   // both implementations against a vector model, 2000 random ops as the constraints allow
+        mt19937 rng(707);
+        MyLinkedList a;
+        MyLinkedListSingly b;
+        vector<int> model;
+        for (int op = 0; op < 2000; ++op) {
+            int n = (int)model.size();
+            int idx = (int)(rng() % (n + 3));            // deliberately reaches past the end
+            int val = (int)(rng() % 1001);
+            switch (rng() % 5) {
+                case 0:
+                    assert(a.get(idx) == b.get(idx));
+                    assert(a.get(idx) == (idx < n ? model[idx] : -1));
+                    break;
+                case 1:
+                    a.addAtHead(val); b.addAtHead(val);
+                    model.insert(model.begin(), val);
+                    break;
+                case 2:
+                    a.addAtTail(val); b.addAtTail(val);
+                    model.push_back(val);
+                    break;
+                case 3:
+                    a.addAtIndex(idx, val); b.addAtIndex(idx, val);
+                    if (idx <= n) model.insert(model.begin() + idx, val);
+                    break;
+                default:
+                    a.deleteAtIndex(idx); b.deleteAtIndex(idx);
+                    if (idx < n) model.erase(model.begin() + idx);
+                    break;
+            }
+        }
+        for (int i = 0; i < (int)model.size(); ++i) {
+            assert(a.get(i) == model[i]);
+            assert(b.get(i) == model[i]);
+        }
+        assert(a.get((int)model.size()) == -1);
+        assert(b.get((int)model.size()) == -1);
+    }
     puts("design-linked-list: ok");
 }
 #endif
