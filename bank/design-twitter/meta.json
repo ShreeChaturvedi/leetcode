@@ -18,8 +18,13 @@
  "companies": {
   "Google": 18.5
  },
- "status": "todo",
- "approaches": [],
- "langs": [],
+ "status": "done",
+ "approaches": [
+  "k-way merge feed",
+  "gather and sort feed"
+ ],
+ "langs": [
+  "cpp"
+ ],
  "notes_status": "todo"
 }
