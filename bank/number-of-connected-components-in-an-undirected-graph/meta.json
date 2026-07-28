@@ -13,10 +13,10 @@
  "companies": {},
  "status": "done",
  "approaches": [
-  "cpp"
+  "union-find"
  ],
  "langs": [
-  "union-find"
+  "cpp"
  ],
  "notes_status": "todo"
 }

@@ -26,10 +26,10 @@
  },
  "status": "done",
  "approaches": [
-  "cpp"
+  "kadane"
  ],
  "langs": [
-  "kadane"
+  "cpp"
  ],
  "notes_status": "todo"
 }

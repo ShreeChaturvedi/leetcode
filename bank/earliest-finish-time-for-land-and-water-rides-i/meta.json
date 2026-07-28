@@ -23,10 +23,11 @@
  },
  "status": "done",
  "approaches": [
-  "cpp"
+  "greedy on the earliest first finish",
+  "all pairs both orders"
  ],
  "langs": [
-  "greedy on the earliest first finish|all pairs both orders"
+  "cpp"
  ],
  "notes_status": "todo"
 }

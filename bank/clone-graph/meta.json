@@ -21,10 +21,10 @@
  },
  "status": "done",
  "approaches": [
-  "cpp"
+  "dfs + hash map"
  ],
  "langs": [
-  "dfs + hash map"
+  "cpp"
  ],
  "notes_status": "todo"
 }

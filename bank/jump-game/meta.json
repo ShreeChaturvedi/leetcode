@@ -26,10 +26,10 @@
  },
  "status": "done",
  "approaches": [
-  "cpp"
+  "greedy furthest reach"
  ],
  "langs": [
-  "greedy furthest reach"
+  "cpp"
  ],
  "notes_status": "todo"
 }

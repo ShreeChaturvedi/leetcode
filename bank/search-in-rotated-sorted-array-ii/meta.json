@@ -20,10 +20,11 @@
  },
  "status": "done",
  "approaches": [
-  "cpp"
+  "binary search + ambiguity shrink",
+  "LC 33 binary search (broken by duplicates)"
  ],
  "langs": [
-  "binary search + ambiguity shrink|LC 33 binary search (broken by duplicates)"
+  "cpp"
  ],
  "notes_status": "todo"
 }

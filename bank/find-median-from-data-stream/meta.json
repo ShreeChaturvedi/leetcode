@@ -24,10 +24,10 @@
  },
  "status": "done",
  "approaches": [
-  "cpp"
+  "two heaps"
  ],
  "langs": [
-  "two heaps"
+  "cpp"
  ],
  "notes_status": "todo"
 }
