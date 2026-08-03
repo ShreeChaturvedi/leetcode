@@ -87,8 +87,8 @@ class TimeLimitedCacheLazy {
 
 // ===== tests. Not part of the LeetCode submission.
 // Timing is driven by awaited setTimeout, never a blocking wall-clock loop, and every test runs
-// both implementations against the same schedule. Waits are absolute (t ms since the run started)
-// so late timers do not compound into drift.
+// both implementations against the same schedule. Each block gets its own clock; waits are absolute
+// (t ms since that clock's t=0) so late timers do not compound into drift.
 if (require.main === module) {
     const assert = require('node:assert');
 
@@ -109,6 +109,7 @@ if (require.main === module) {
             const tag = Cache.name;
 
             {   // Statement example 1: set(1,42,100) at t=0, alive at t=50, gone at t=150.
+                const at = clock();
                 const c = new Cache();
                 assert.strictEqual(c.set(1, 42, 100), false, `${tag} new key returns false`);
                 await at(50);
@@ -121,26 +122,24 @@ if (require.main === module) {
             }
 
             {   // Statement example 2: overwrite at t=40 extends the deadline to t=140 and reports true.
-                const base = Date.now() - start;
-                const rel = (t) => at(base + t);
+                const at = clock();
                 const c = new Cache();
                 assert.strictEqual(c.set(1, 42, 50), false, `${tag} first set`);
-                await rel(40);
+                await at(40);
                 assert.strictEqual(c.set(1, 50, 100), true, `${tag} overwrite of a live key`);
-                await rel(60);
+                await at(60);
                 assert.strictEqual(c.get(1), 50, `${tag} new value before the old deadline`);
-                await rel(120);
+                await at(120);
                 // Past the ORIGINAL 50ms deadline. Fails if the first timer was never cancelled.
                 assert.strictEqual(c.get(1), 50, `${tag} stale timer must not evict`);
-                await rel(200);
+                await at(200);
                 assert.strictEqual(c.get(1), -1, `${tag} expired at +200`);
-                assert.strictEqual(c.count(), 0, `${tag} count 0 at +250`);
+                assert.strictEqual(c.count(), 0, `${tag} count 0 after expiry`);
                 dispose(c);
             }
 
             {   // Missing keys, several keys, and independent expiry.
-                const base = Date.now() - start;
-                const rel = (t) => at(base + t);
+                const at = clock();
                 const c = new Cache();
                 assert.strictEqual(c.get(99), -1, `${tag} get on an empty cache`);
                 assert.strictEqual(c.count(), 0, `${tag} count on an empty cache`);
@@ -148,7 +147,7 @@ if (require.main === module) {
                 c.set(2, 20, 200);
                 c.set(1000000000, 1000000000, 200);          // key and value at the stated bound
                 assert.strictEqual(c.count(), 3, `${tag} three live keys`);
-                await rel(90);
+                await at(90);
                 assert.strictEqual(c.get(1), -1, `${tag} short key expired`);
                 assert.strictEqual(c.get(2), 20, `${tag} long key alive`);
                 assert.strictEqual(c.get(1000000000), 1000000000, `${tag} bound key alive`);
@@ -159,8 +158,7 @@ if (require.main === module) {
                 dispose(c);
             }
 
-            {   // Value 0 must not be confused with a miss, and -1 is a legal stored value only
-                // in the sense that the caller cannot distinguish it; keys 0 and value 0 are real.
+            {   // Value 0 must not be confused with a miss; key 0 and value 0 are real.
                 const c = new Cache();
                 c.set(0, 0, 200);
                 assert.strictEqual(c.get(0), 0, `${tag} key 0 with value 0`);
@@ -195,5 +193,8 @@ if (require.main === module) {
         }
 
         console.log('cache-with-time-limit: ok');
-    })();
+    })().catch((err) => {
+        console.error(err);
+        process.exit(1);
+    });
 }
