@@ -3,7 +3,7 @@ title: "Solve the remaining 51 problems"
 labels: pass-1, solving
 ---
 
-Pass 1 stands at **613 of 666 solved and verified**. The 51 below are untouched: no solution file, `status: todo` in `meta.json`.
+Pass 1 stands at **614 of 666 solved and verified**. The 51 below are untouched: no solution file, `status: todo` in `meta.json`.
 
 Breakdown: 15 Hard, 36 Medium.
 
@@ -36,7 +36,6 @@ These have solution files and were marked done in error during recovery from a s
 kill. Each needs its assert diagnosed and either the solution or the expectation fixed. Do not
 weaken an assert without showing the expectation was wrong.
 
-- `find-missing-and-repeated-values` (Easy): MARKED DONE IN ERROR. Recovered from a session-limit kill and committed as verified, but verify.py fails it: solution.cpp assert fails. The claim was wrong, not the check.
 - `minimum-initial-energy-to-finish-tasks` (Hard): MARKED DONE IN ERROR. Recovered from a session-limit kill and committed as verified, but verify.py fails it: solution.cpp:83 assert `minimumEffort(a) == want` fails. The claim was wrong, not the check.
 
 ## Remaining
