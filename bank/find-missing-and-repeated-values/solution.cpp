@@ -39,3 +39,33 @@ public:
         return {(int)((s1 + sum) / 2), (int)((sum - s1) / 2)};
     }
 };
+
+#ifndef LEETCODE_SUBMIT
+static void check(vector<vector<int>> grid, vector<int> want) {
+    { auto g = grid; assert(Solution().findMissingAndRepeatedValues(g) == want); }
+    { auto g = grid; assert(SolutionMath().findMissingAndRepeatedValues(g) == want); }
+}
+int main() {
+    check({{1, 3}, {2, 2}}, {2, 4});                                   // sample 1
+    check({{9, 1, 7}, {8, 9, 2}, {3, 4, 6}}, {9, 5});                 // sample 2
+    check({{1, 1}, {3, 4}}, {1, 2});                                   // n = 2 min, a = 1 missing 2
+    check({{2, 2}, {3, 4}}, {2, 1});                                   // missing is 1
+    check({{1, 2}, {3, 3}}, {3, 4});                                   // missing is m = n*n
+    check({{4, 3}, {1, 1}}, {1, 2});                                   // unsorted rows
+    {   // n at the stated limit (50). Place a = 42 twice and drop b = 777.
+        int n = 50, m = n * n, a = 42, b = 777;
+        vector<vector<int>> g(n, vector<int>(n));
+        int k = 1;
+        for (int i = 0; i < n; ++i)
+            for (int j = 0; j < n; ++j) {
+                int v = k++;
+                if (v == b) v = a;
+                g[i][j] = v;
+            }
+        check(g, {a, b});
+    }
+    check({{9, 2, 3}, {4, 5, 6}, {7, 8, 9}}, {9, 1});                 // a > b, missing is 1
+    check({{1, 2, 3}, {4, 5, 6}, {7, 8, 1}}, {1, 9});                 // a < b, missing is m
+    puts("find-missing-and-repeated-values: ok");
+}
+#endif
